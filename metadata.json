@@ -1,0 +1,6 @@
+{
+  "name": "China Think Tank — Event Brochure",
+  "description": "A bilingual Persian and English digital event brochure for chinathinktank.com, designed for instant mobile NFC table access.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
