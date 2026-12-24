@@ -13,10 +13,12 @@ export interface InitiativeItem {
   body: BilingualText;
 }
 
+const ASSET_BASE = import.meta.env.BASE_URL;
+
 export const EVENT_INFO = {
-  logoPath: '/assets/images/ictt_logo.png',
-  enPdfPath: '/assets/aistudio/ICTT-Yalda-Programme-EN_69eee1fd.pdf',
-  faPdfPath: '/assets/aistudio/ICTT-Yalda-Programme-FA_2cc4f200.pdf',
+  logoPath: `${ASSET_BASE}assets/images/ictt_logo.png`,
+  enPdfPath: `${ASSET_BASE}assets/aistudio/ICTT-Yalda-Programme-EN_69eee1fd.pdf`,
+  faPdfPath: `${ASSET_BASE}assets/aistudio/ICTT-Yalda-Programme-FA_2cc4f200.pdf`,
   domain: 'chinathinktank.com',
   url: 'https://chinathinktank.com',
   email: 'info@chinathinktank.com',
