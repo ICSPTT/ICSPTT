@@ -9,7 +9,7 @@ export function downloadVCard(): void {
     `TITLE:${EVENT_INFO.orgName.fa}`,
     `EMAIL;TYPE=INTERNET:${EVENT_INFO.email}`,
     `URL:${EVENT_INFO.url}`,
-    `NOTE:Yalda 2026 — Culture, women and a shared future | ${EVENT_INFO.domain}`,
+    `NOTE:Yalda 2026 — Culture, Women and a Shared Future | ${EVENT_INFO.domain} | ${EVENT_INFO.tradeDomain}`,
     'END:VCARD',
   ].join('\r\n');
 

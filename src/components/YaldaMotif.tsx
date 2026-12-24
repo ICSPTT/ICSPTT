@@ -38,7 +38,6 @@ export function YaldaMotif({ compact = false }: YaldaMotifProps) {
           </pattern>
         </defs>
 
-        {/* Deep pine diamond lattice background */}
         <rect
           x="0"
           y="0"
@@ -47,7 +46,6 @@ export function YaldaMotif({ compact = false }: YaldaMotifProps) {
           fill={`url(#${compact ? 'yaldaLatticeCompact' : 'yaldaLatticeFull'})`}
         />
 
-        {/* Horizontal antique gold ground lines */}
         <line x1="0" y1="286" x2="900" y2="286" stroke="#B08D57" strokeWidth="1.2" strokeOpacity="0.7" />
         <line x1="0" y1="296" x2="900" y2="296" stroke="#B08D57" strokeWidth="0.9" strokeOpacity="0.55" />
 
@@ -72,7 +70,6 @@ export function YaldaMotif({ compact = false }: YaldaMotifProps) {
 
         {/* Center Yalda Pomegranate */}
         <g transform="translate(450, 0)">
-          {/* Crown */}
           <path
             d="M -22 86 L -18 64 L -5 78 L 8 63 L 18 79 L 25 65 L 22 86 Z"
             fill="#94262A"
@@ -80,11 +77,8 @@ export function YaldaMotif({ compact = false }: YaldaMotifProps) {
             strokeWidth="1.4"
             strokeLinejoin="round"
           />
-          {/* Body */}
           <circle cx="0" cy="166" r="82" fill="#94262A" stroke="#D6B174" strokeWidth="1.6" />
-          {/* Inner cream/gold rind arc */}
           <circle cx="0" cy="166" r="65" fill="none" stroke="#E0BE86" strokeWidth="1.8" strokeOpacity="0.9" />
-          {/* Pomegranate seeds grid */}
           {SEED_ROWS.map((row) =>
             row.xs.map((x, idx) => (
               <ellipse
@@ -111,20 +105,75 @@ export function YaldaMotif({ compact = false }: YaldaMotifProps) {
 
         {/* Right: Chinese Pagoda Pavilion */}
         <g stroke="#B89B64" fill="none" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-          {/* Upper roof */}
           <path d="M 712 126 L 732 104 L 818 104 L 838 126 Z" />
-          {/* Lower roof eaves */}
           <path d="M 692 152 Q 718 138 730 126 L 820 126 Q 832 138 858 152 Z" />
-          {/* Columns */}
           <line x1="712" y1="152" x2="712" y2="296" />
           <line x1="738" y1="152" x2="738" y2="296" />
           <line x1="775" y1="152" x2="775" y2="296" />
           <line x1="812" y1="152" x2="812" y2="296" />
           <line x1="838" y1="152" x2="838" y2="296" />
-          {/* Balustrade bar */}
           <line x1="696" y1="256" x2="854" y2="256" strokeOpacity="0.8" />
         </g>
       </svg>
     </div>
+  );
+}
+
+const ROSETTE_SEEDS: Array<{ x: number; y: number }> = [
+  { x: -12, y: -14 }, { x: 0, y: -16 }, { x: 12, y: -14 },
+  { x: -19, y: -4 }, { x: -6, y: -5 }, { x: 6, y: -5 }, { x: 19, y: -4 },
+  { x: -22, y: 7 }, { x: -10, y: 7 }, { x: 2, y: 7 }, { x: 14, y: 7 }, { x: 23, y: 7 },
+  { x: -17, y: 18 }, { x: -5, y: 18 }, { x: 7, y: 18 }, { x: 18, y: 18 },
+  { x: -9, y: 27 }, { x: 3, y: 27 }, { x: 12, y: 27 },
+];
+
+export function YaldaBackRosette() {
+  const petals = Array.from({ length: 24 }, (_, i) => i * 15);
+  return (
+    <svg
+      viewBox="-110 -110 220 220"
+      className="w-36 h-36 sm:w-44 sm:h-44 mx-auto select-none"
+      aria-hidden="true"
+    >
+      {/* Ring of 24 geometric antique-gold teardrop petals with center dots */}
+      {petals.map((angle) => (
+        <g key={angle} transform={`rotate(${angle})`}>
+          <path
+            d="M 0 -98 Q 10 -80 8 -60 Q 0 -55 -8 -60 Q -10 -80 0 -98 Z"
+            fill="none"
+            stroke="#C9AA6E"
+            strokeWidth="1.25"
+            strokeOpacity="0.92"
+          />
+          <circle cx="0" cy="-76" r="2.1" fill="#C9AA6E" fillOpacity="0.9" />
+        </g>
+      ))}
+      {/* Subtle inner gold halo ring */}
+      <circle cx="0" cy="0" r="54" fill="none" stroke="#C9AA6E" strokeWidth="1.1" strokeOpacity="0.7" />
+      {/* Center pomegranate */}
+      <g transform="translate(0, 2)">
+        <path
+          d="M -13 -39 L -11 -53 L -3 -43 L 4 -54 L 11 -42 L 15 -51 L 13 -39 Z"
+          fill="#96242C"
+          stroke="#E0BE86"
+          strokeWidth="1.3"
+          strokeLinejoin="round"
+        />
+        <circle cx="0" cy="5" r="44" fill="#96242C" stroke="#E0BE86" strokeWidth="1.5" />
+        <g transform="translate(0, 2)">
+          {ROSETTE_SEEDS.map((pt, idx) => (
+            <ellipse
+              key={idx}
+              cx={pt.x}
+              cy={pt.y}
+              rx="3.4"
+              ry="4.8"
+              fill={idx % 2 === 0 ? '#E0B973' : '#CFA05A'}
+              transform={`rotate(${(pt.x / 25) * 18} ${pt.x} ${pt.y})`}
+            />
+          ))}
+        </g>
+      </g>
+    </svg>
   );
 }

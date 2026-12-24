@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { QRCodeSVG } from 'qrcode.react';
 import { Check, Copy, Share2, X } from 'lucide-react';
-import { Language } from '../data/yaldaGuests';
+import { Language } from '../data/yaldaTypes';
 import { EVENT_INFO, UTILITY_COPY } from '../data/yaldaProgramme';
 import { copyToClipboard } from '../utils/vcard';
 
@@ -77,21 +77,21 @@ export function ShareModal({ lang, isOpen, onClose }: ShareModalProps) {
         </div>
 
         <div className="px-6 py-4 flex items-center justify-between border-b border-[#D8CFC0]">
-          <h3 className="font-display text-xl font-bold text-[#7B1C24]">
-            {lang === 'en' ? 'Share Yalda Program' : 'اشتراک‌گذاری دفترچه یلدا'}
+          <h3 className="font-display text-lg font-bold text-[#7B1C24]">
+            {UTILITY_COPY.shareTitle[lang]}
           </h3>
           <button
             type="button"
             onClick={onClose}
             className="min-h-[44px] min-w-[44px] -me-2 flex items-center justify-center text-[#29473E] hover:text-[#7B1C24] transition-colors"
-            aria-label={lang === 'en' ? 'Close' : 'بستن'}
+            aria-label={UTILITY_COPY.close[lang]}
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
         <div className="px-6 py-6 flex flex-col items-center text-center space-y-5">
-          <div className="p-4 bg-white border border-[#D8CFC0] rounded-sm">
+          <div className="p-4 bg-white border border-[#D8CFC0] rounded-xs">
             <QRCodeSVG
               value={shareUrl}
               size={184}
@@ -102,16 +102,14 @@ export function ShareModal({ lang, isOpen, onClose }: ShareModalProps) {
           </div>
 
           <p className="text-xs leading-relaxed text-[#565B57] max-w-[30ch]">
-            {lang === 'en'
-              ? 'Scan this code to open the official bilingual program on another phone.'
-              : 'برای باز کردن دفترچه دوزبانه روی گوشی دیگر، این کد را اسکن کنید.'}
+            {UTILITY_COPY.shareHint[lang]}
           </p>
 
           <div className="w-full space-y-2.5 pt-1">
             <button
               type="button"
               onClick={handleCopy}
-              className="w-full min-h-[46px] px-4 inline-flex items-center justify-center gap-2 text-sm font-medium bg-[#29473E] text-[#F6F1E7] hover:bg-[#7B1C24] transition-colors rounded-sm"
+              className="font-ui w-full min-h-[46px] px-4 inline-flex items-center justify-center gap-2 text-sm font-medium bg-[#29473E] text-[#F6F1E7] hover:bg-[#7B1C24] transition-colors rounded-xs"
             >
               {copied ? (
                 <>
@@ -129,10 +127,10 @@ export function ShareModal({ lang, isOpen, onClose }: ShareModalProps) {
             <button
               type="button"
               onClick={handleNativeShare}
-              className="w-full min-h-[46px] px-4 inline-flex items-center justify-center gap-2 text-sm font-medium bg-transparent text-[#29473E] border border-[#C2B6A3] hover:border-[#29473E] transition-colors rounded-sm"
+              className="font-ui w-full min-h-[46px] px-4 inline-flex items-center justify-center gap-2 text-sm font-medium bg-transparent text-[#29473E] border border-[#C2B6A3] hover:border-[#29473E] transition-colors rounded-xs"
             >
               <Share2 className="w-4 h-4" />
-              <span>{lang === 'en' ? 'Share via device' : 'ارسال از طریق دستگاه'}</span>
+              <span>{UTILITY_COPY.shareDevice[lang]}</span>
             </button>
           </div>
         </div>

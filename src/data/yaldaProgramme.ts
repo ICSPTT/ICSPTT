@@ -1,743 +1,1750 @@
-import { BilingualText, Language } from './yaldaGuests';
-
-export interface ProgramItem {
-  num: number;
-  title: BilingualText;
-  body: BilingualText;
-}
-
-export interface InitiativeItem {
-  num: number;
-  group: 'education' | 'science' | 'media';
-  title: BilingualText;
-  body: BilingualText;
-}
+import { LocalizedText } from './yaldaTypes';
 
 const ASSET_BASE = import.meta.env.BASE_URL;
 
 export const EVENT_INFO = {
   logoPath: `${ASSET_BASE}assets/images/ictt_logo.png`,
+  fullPdfPath: `${ASSET_BASE}assets/aistudio/ICTT-Yalda-1405-Sequential-Review__3__536df279.pdf`,
   enPdfPath: `${ASSET_BASE}assets/aistudio/ICTT-Yalda-Programme-EN_69eee1fd.pdf`,
   faPdfPath: `${ASSET_BASE}assets/aistudio/ICTT-Yalda-Programme-FA_2cc4f200.pdf`,
-  domain: 'chinathinktank.com',
-  url: 'https://chinathinktank.com',
-  email: 'info@chinathinktank.com',
+  domain: 'www.iranchinathinktank.com',
+  url: 'https://www.iranchinathinktank.com',
+  tradeDomain: 'iranchinagroup.com',
+  tradeUrl: 'https://iranchinagroup.com',
+  email: 'info@iranchinathinktank.com',
   orgName: {
-    en: 'Iran-China Think Tank for Strategic Studies',
     fa: 'اندیشکده مطالعات راهبردی ایران و چین',
-  },
+    en: 'Iran–China Strategic Studies Think Tank',
+    zh: '伊朗—中国战略研究智库',
+    ur: 'ایران چین ادارہ برائے تزویراتی مطالعات',
+    tg: 'Маркази таҳқиқоти стратегии Эрон ва Чин',
+  } as LocalizedText,
   orgShort: {
-    en: 'ICTT · Yalda 2026',
-    fa: 'آیین بین‌المللی یلدا ۱۴۰۵',
-  },
-  kicker: {
-    en: 'International cultural and diplomatic gathering',
-    fa: 'آیین بین‌المللی و دیپلماتیک',
-  },
+    fa: 'اندیشکده ایران و چین',
+    en: 'Iran–China Think Tank',
+    zh: '伊中战略研究智库',
+    ur: 'ایران چین تھنک ٹینک',
+    tg: 'Маркази Эрон ва Чин',
+  } as LocalizedText,
+  tradeCenterName: {
+    fa: 'مرکز توسعه تجارت ایران و چین',
+    en: 'Iran–China Trade Development Centre',
+    zh: '伊朗—中国贸易促进中心',
+    ur: 'ایران چین مرکز برائے فروغ تجارت',
+    tg: 'Маркази рушди тиҷорати Эрон ва Чин',
+  } as LocalizedText,
+  editionTag: {
+    fa: 'یلدا ۱۴۰۵',
+    en: 'YALDA 2026',
+    zh: '雅尔达 2026',
+    ur: 'یلدا ۲۰۲۶',
+    tg: 'Ялдо 2026',
+  } as LocalizedText,
   title: {
-    en: 'YALDA',
     fa: 'یلدا',
-  },
+    en: 'YALDA',
+    zh: '雅尔达',
+    ur: 'یلدا',
+    tg: 'Ялдо',
+  } as LocalizedText,
   subtitle: {
-    en: 'Culture, women and a shared future',
     fa: 'پیوند آینده، فرهنگ و زنان',
-  },
-  editionLabel: {
-    en: 'Official program and guest directory',
-    fa: 'دفترچه رسمی برنامه جشن و معرفی مدعوین',
-  },
+    en: 'Culture, Women and a Shared Future',
+    zh: '联结未来、文化与女性',
+    ur: 'مستقبل، ثقافت اور خواتین کا باہمی رشتہ',
+    tg: 'Пайванди оянда, фарҳанг ва занон',
+  } as LocalizedText,
   dateLine: {
-    en: 'Saturday, December 26, 2026 | 5 Dey 1405',
-    fa: 'شنبه ۵ دی‌ماه ۱۴۰۵ | ۲۶ دسامبر ۲۰۲۶',
-  },
+    fa: 'شنبه ۵ دی‌ماه ۱۴۰۵  |  ۲۶ دسامبر ۲۰۲۶',
+    en: 'Saturday, December 26, 2026  |  5 Dey 1405',
+    zh: '2026年12月26日（星期六）',
+    ur: 'ہفتہ، ۲۶ دسمبر ۲۰۲۶ء',
+    tg: 'Шанбе, 26 декабри соли 2026',
+  } as LocalizedText,
   timeVenueLine: {
-    en: '17:00–19:00 Tehran time | Café Tarikh, Tehran',
-    fa: 'ساعت ۱۷:۰۰ تا ۱۹:۰۰ | کافه تاریخ، تهران',
-  },
-  footerLeft: {
-    en: 'December 26, 2026 | Tehran',
-    fa: '۵ دی‌ماه ۱۴۰۵ | تهران',
-  },
-  footerRight: {
-    en: 'With thanks for your participation',
+    fa: 'ساعت ۱۷:۰۰ تا ۱۹:۰۰  |  کافه تاریخ، تهران',
+    en: '17:00–19:00 Tehran time  |  Café Tarikh, Tehran',
+    zh: '德黑兰 · Café Tarikh  17:00 – 19:00',
+    ur: 'کیفے تاریخ، تہران  ۱۷:۰۰ تا ۱۹:۰۰',
+    tg: '«Кафе Таърих», Теҳрон  17:00 – 19:00',
+  } as LocalizedText,
+  coverGuestsHeading: {
+    fa: 'مهمانان و سخنرانان',
+    en: 'Invited guests and speakers',
+    zh: '与会嘉宾及致辞嘉宾',
+    ur: 'مہمان اور مقررین',
+    tg: 'Меҳмонон ва суханронон',
+  } as LocalizedText,
+  coverGuestsDesc: {
+    fa: 'از دیپلمات‌ها، دانشگاهیان، هنرمندان و کارآفرینان ایران، چین، پاکستان، تاجیکستان و افغانستان برای شرکت در این آیین دعوت شده است.',
+    en: 'Diplomats, academics, artists and entrepreneurs from Iran, China, Pakistan, Tajikistan and Afghanistan have been invited.',
+    zh: '受邀嘉宾来自伊朗、中国、巴基斯坦、塔吉克斯坦和阿富汗的外交界、学术界、艺术界和工商界。',
+    ur: 'ایران، چین، پاکستان، تاجکستان اور افغانستان کے سفارتی نمائندوں، اہلِ علم، فن کاروں اور کاروباری شخصیات کو مدعو کیا گیا ہے۔',
+    tg: 'Ба ҷашн дипломатҳои Эрон, Чин, Покистон, Тоҷикистон ва Афғонистон, инчунин олимон, ҳунармандон ва соҳибкорони ин кишварҳо даъват шудаанд.',
+  } as LocalizedText,
+  coverSpeakersLine: {
+    fa: 'حسین قاهری، دکتر حسین دهباشی، دکتر مسعود کرباسیان و رایزن فرهنگی سفارت جمهوری خلق چین',
+    en: "Hossein Qaheri, Dr Hossein Dehbashi, Dr Masoud Karbasian and the Cultural Counsellor of the Embassy of the People's Republic of China.",
+    zh: 'Hossein Qaheri、Hossein Dehbashi 博士、Masoud Karbasian 博士、中国驻伊朗大使馆文化参赞',
+    ur: 'حسین قاہری، ڈاکٹر حسین دہباشی، ڈاکٹر مسعود کرباسیان، عوامی جمہوریہ چین کے سفارت خانے کے ثقافتی قونصلر',
+    tg: 'Ҳусейн Қоҳирӣ, д-р Ҳусейн Деҳбошӣ, д-р Масъуд Карбосиён, Мушовири фарҳангии Сафорати Ҷумҳурии Мардумии Чин',
+  } as LocalizedText,
+  backCoverHeading: {
     fa: 'با سپاس از همراهی شما',
-  },
+    en: 'Thank You for Joining Us',
+    zh: '感谢各位莅临',
+    ur: 'آپ کی شرکت کا شکریہ',
+    tg: 'Аз ҳузури шумо сипосгузорем',
+  } as LocalizedText,
+  backCoverBody: {
+    fa: 'از شما دعوت می‌کنیم پس از جشن به اندیشکده بیایید و با گروه‌های تخصصی ما دربارهٔ همکاری در زمینه‌های آموزش، پژوهش، هنر و تجارت گفت‌وگو کنید.',
+    en: 'We invite you to visit the Think Tank after the gathering and discuss opportunities for cooperation in education, research, art and trade with our specialist working groups.',
+    zh: '诚邀各位会后到访智库，与各专题工作组洽谈教育、科研、艺术和经贸领域的合作。',
+    ur: 'تقریب کے بعد بھی ادارے میں آپ کا خیرمقدم ہے۔ ہم آپ کو دعوت دیتے ہیں کہ ہمارے ماہرین کے ساتھ تعلیم، تحقیق، فن اور تجارت میں تعاون کے امکانات پر تبادلۂ خیال کریں۔',
+    tg: 'Пас аз ҷашн низ дарҳои марказ ба рӯйи шумо бозанд. Аз шумо даъват мекунем, ки бо гурӯҳҳои тахассусии мо роҳҳои ҳамкориро дар соҳаҳои маориф, илм, ҳунар ва тиҷорат баррасӣ кунед.',
+  } as LocalizedText,
+  relaunchNote: {
+    fa: 'در دست راه‌اندازی مجدد',
+    en: 'Currently being relaunched.',
+    zh: '正在恢复运营',
+    ur: 'دوباره آغاز کی تیاریاں جاری ہیں',
+    tg: 'Омодагӣ ба азсаргирии фаъолият идома дорад',
+  } as LocalizedText,
 };
 
 export const NAV_COPY = {
-  guests: { en: 'Guests', fa: 'مهمانان' },
-  about: { en: 'About', fa: 'معرفی' },
-  program: { en: 'Program', fa: 'برنامه' },
-  initiatives: { en: 'Initiatives', fa: 'طرح‌ها' },
-  club: { en: 'Club', fa: 'باشگاه تجار' },
-};
-
-export const ABOUT_SECTION = {
-  kicker: { en: '02 | About the gathering', fa: '۰۲ | معرفی آیین' },
-  title: {
-    en: 'Yalda: From shared heritage to future cooperation',
-    fa: 'یلدا؛ از میراث مشترک تا همکاری آینده',
-  },
-  lead: {
-    en: 'Yalda celebrates intergenerational connection, dialogue, hope and hospitality. This gathering draws on that cultural heritage to foster lasting academic, social and economic cooperation.',
-    fa: 'یلدا یادآور پیوند نسل‌ها، گفت‌وگو، امید و مهمان‌نوازی است. آیین امسال می‌کوشد این ظرفیت فرهنگی را به نقطه آغاز مناسبات علمی، اجتماعی و اقتصادی پایدار تبدیل کند.',
-  },
-  pullQuote: {
-    en: 'One evening for new connections; a longer path for lasting cooperation.',
-    fa: 'یک شب برای آشنایی؛ یک مسیر برای همکاری پایدار.',
-  },
-  body: {
-    en: 'With Iran and China at its core, and with representatives from Pakistan, Tajikistan and Afghanistan, the event creates a setting in which people from different sectors can meet and identify common interests. Women entrepreneurs, particularly those from Sistan and Baluchestan, are central to this effort, including their access to education, markets and networks of cooperation.',
-    fa: 'این گردهمایی با محوریت ایران و چین و با دعوت از نمایندگان پاکستان، تاجیکستان و افغانستان، فضایی برای آشنایی و گفت‌وگو میان صاحبان تجربه فراهم می‌کند. در مرکز این مسیر، زنان کارآفرین، به‌ویژه زنان سیستان و بلوچستان، و فرصت‌های دسترسی آنان به آموزش، بازار و شبکه‌های همکاری قرار دارند.',
-  },
-  pillars: [
-    {
-      title: { en: 'Culture and civilization', fa: 'فرهنگ و تمدن' },
-      body: {
-        en: 'Promote mutual understanding, share cultural heritage and support intergenerational engagement.',
-        fa: 'شناخت متقابل، روایت میراث و فعالیت‌های فرهنگی میان نسل‌ها.',
-      },
-    },
-    {
-      title: { en: 'Women and entrepreneurship', fa: 'زنان و کارآفرینی' },
-      body: {
-        en: "Explore a joint women's cooperative, access to handicraft markets and stronger economic opportunities.",
-        fa: 'گفت‌وگو برای شکل‌گیری تعاونی مشترک، عرضه صنایع دستی و توسعه ظرفیت اقتصادی.',
-      },
-    },
-    {
-      title: { en: 'Universities and industry', fa: 'دانشگاه و صنعت' },
-      body: {
-        en: 'Connect research, skills and technology with the practical needs of businesses.',
-        fa: 'پیوند پژوهش، مهارت، فناوری و نیازهای عملی کسب‌وکار.',
-      },
-    },
-    {
-      title: { en: 'Diplomacy and trade', fa: 'دیپلماسی و تجارت' },
-      body: {
-        en: 'Build lasting professional networks and facilitate private-sector cooperation.',
-        fa: 'ایجاد شبکه ارتباطی پایدار و زمینه‌سازی برای همکاری بخش خصوصی.',
-      },
-    },
-  ],
-  unescoNote: {
-    en: "Yalda/Chella was inscribed on UNESCO's Representative List of the Intangible Cultural Heritage of Humanity in 2022, jointly for Iran and Afghanistan.",
-    fa: 'یلدا/چله در سال ۲۰۲۲ در فهرست میراث فرهنگی ناملموس یونسکو به نام ایران و افغانستان ثبت شد.',
-  },
-};
-
-export const HOSTING_SECTION = {
-  kicker: { en: '03 | Hosting the gathering', fa: '۰۳ | میزبانی' },
-  title: {
-    en: 'Café Tarikh: A space for dialogue',
-    fa: 'کافه تاریخ؛ میزبان گفت‌وگو',
-  },
-  lead: {
-    en: 'The Think Tank extends its appreciation to Hossein Dehbashi and the Café Tarikh team, cultural hosts and principal co-organizers of the Yalda gathering.',
-    fa: 'با سپاس از حسین دهباشی و تیم کافه تاریخ، از میزبانان و برگزارکنندگان اصلی آیین یلدا.',
-  },
-  body: {
-    en: "By bringing historical narratives, collective memory and hospitality into one cultural space, Café Tarikh offers a distinctive setting for intercultural exchange. Its team and the Think Tank will guide guests through the program and introduce them to aspects of Iranian cultural heritage.",
-    fa: 'کافه تاریخ، با پیوند میان روایت تاریخی، حافظه جمعی و تجربه حضور در یک فضای فرهنگی، زمینه مناسبی برای گفت‌وگوهای میان‌فرهنگی فراهم می‌کند. در این جشن، میزبانی فرهنگی کافه تاریخ به همراه تیم اندیشکده، فرصت آشنایی نزدیک‌تر مهمانان با ظرفیت‌های فرهنگی ایران را فراهم می‌سازد.',
-  },
-  cards: [
-    {
-      title: { en: 'Cultural hosting', fa: 'میزبانی فرهنگی' },
-      body: {
-        en: 'Welcome guests, introduce the venue and support dialogue and cultural engagement.',
-        fa: 'استقبال و معرفی فضای کافه تاریخ، همراهی در تجربه فرهنگی و گفت‌وگوی مهمانان.',
-      },
-    },
-    {
-      title: { en: 'Hospitality and support', fa: 'پذیرایی و همراهی' },
-      body: {
-        en: "Coordinate reception and refreshments with the Think Tank's event team.",
-        fa: 'همکاری تیم کافه تاریخ با تیم اجرایی اندیشکده برای برگزاری منظم برنامه.',
-      },
-    },
-  ],
-  coordinatorsTitle: {
-    en: 'Event hosts and guest coordinators',
-    fa: 'میزبانان اجرایی و هدایت‌کنندگان مراسم',
-  },
-  coordinators: {
-    en: 'Hossein Zamani • Amir Mohammad Hamdollahi • Danial Radfar • Amir Hossein Ardestani • Amir Arabi • Pouya Ahmadi • Artin Darikvandi',
-    fa: 'حسین زمانی • امیرمحمد حمدالهی • دانیال رادفر • امیرحسین اردستانی • امیر عربی • پویا احمدی • آرتین دریک‌وندی',
-  },
-  note: {
-    en: 'The event team will assist guests throughout the gathering, from arrival and orientation to introductions at the discussion areas.',
-    fa: 'تیم میزبانان اجرایی در تمام مراحل، از استقبال و هدایت مهمانان تا معرفی میزهای گفت‌وگو، در کنار شما خواهد بود.',
-  },
-};
-
-export const ORGANIZATION_SECTION = {
-  kicker: {
-    en: '04 | Event concept and organization',
-    fa: '۰۴ | ایده‌پرداز و برگزارکننده جشن',
-  },
-  title: {
-    en: 'Iran-China Think Tank for Strategic Studies',
-    fa: 'اندیشکده مطالعات راهبردی ایران و چین',
-  },
-  lead: {
-    en: 'The Think Tank developed the concept for the Yalda gathering and is one of its principal organizers. It studies China and bilateral relations, fosters research and policy dialogue, and connects academic, industrial, cultural and commercial expertise to advance practical and sustained cooperation.',
-    fa: 'اندیشکده، طراح مفهومی آیین یلدا و یکی از برگزارکنندگان اصلی آن است. این مجموعه با تمرکز بر شناخت راهبردی چین و مناسبات دو کشور، در پی ایجاد بستری برای پژوهش، آموزش، گفت‌وگوی نخبگانی و پیوند ظرفیت‌های دانشگاه، صنعت، فرهنگ و تجارت است. هدف، تبدیل شناخت و تعامل علمی به طرح‌های عملی و همکاری پایدار است.',
-  },
-  leadershipTitle: {
-    en: 'Leadership and administration',
-    fa: 'هیئت راهبری و مدیریت',
-  },
-  leadership: [
-    { role: { en: 'President', fa: 'رئیس اندیشکده' }, name: { en: 'Hossein Qaheri', fa: 'حسین قاهری' } },
-    { role: { en: 'Secretary-General', fa: 'دبیرکل' }, name: { en: 'Farshad Adel', fa: 'فرشاد عادل' } },
-    { role: { en: 'Executive Director', fa: 'مدیر اجرایی' }, name: { en: 'Atefeh Namdari', fa: 'عاطفه نامداری' } },
-  ],
-  deputiesTitle: { en: 'Deputy offices', fa: 'معاونت‌ها' },
-  deputies: [
-    { role: { en: 'International Affairs', fa: 'معاونت امور بین‌الملل' }, name: { en: 'Hamzeh', fa: 'حمزه' } },
-    { role: { en: 'Social Affairs', fa: 'معاونت امور اجتماعی' }, name: { en: 'Hamdollahi', fa: 'حمدالهی' } },
-    { role: { en: 'Media Affairs', fa: 'معاونت امور رسانه' }, name: { en: 'Zamani', fa: 'زمانی' } },
-  ],
-  workingGroupsTitle: {
-    en: 'Specialized research working groups',
-    fa: 'کارگروه‌های تخصصی و پژوهشی',
-  },
-  workingGroups: [
-    { group: { en: 'Law and Arbitration', fa: 'حقوق و داوری' }, lead: { en: 'Dr. Sohrabi', fa: 'دکتر سهرابی' } },
-    { group: { en: 'Energy', fa: 'انرژی' }, lead: { en: 'Dr. Raoufi', fa: 'دکتر رئوفی' } },
-    { group: { en: 'Environment', fa: 'محیط زیست' }, lead: { en: 'Dr. Alamouti', fa: 'دکتر الموتی' } },
-    { group: { en: 'Political Affairs', fa: 'سیاسی' }, lead: { en: 'Dr. Khorsand', fa: 'دکتر خرسند' } },
-    { group: { en: 'Science and Culture', fa: 'علمی و فرهنگی' }, lead: { en: 'Salehi', fa: 'صالحی' } },
-    { group: { en: 'Economics and Trade', fa: 'اقتصادی و تجاری' }, lead: { en: 'Radfar', fa: 'رادفر' } },
-    { group: { en: 'Silk Road', fa: 'جاده ابریشم' }, lead: { en: 'Dr. Hadavi', fa: 'دکتر هادوی' } },
-  ],
-  approachTitle: { en: 'Our research approach', fa: 'رویکرد اندیشکده' },
-  approachBody: {
-    en: 'Financial architecture and geoeconomics; political intelligence and geopolitics; and authoritative scholarship and strategic knowledge. These priorities are translated into policy recommendations and practical initiatives through collaboration with scholars, universities and industry.',
-    fa: 'معماری مالی و ژئواکونومیک؛ هوشمندی سیاسی و ژئوپلیتیک؛ مرجعیت علمی و تولید دانش راهبردی. این محورها با همکاری نخبگان، دانشگاه‌ها و صنعت به توصیه سیاستی و راهکار اجرایی تبدیل می‌شوند.',
-  },
-  sourceNote: {
-    en: "Organizational structure based on the Think Tank's website and subsequent updates provided by its management.",
-    fa: 'ساختار سازمانی بر مبنای وبگاه اندیشکده و به‌روزرسانی اعلامی مدیریت.',
-  },
-};
-
-export const PROGRAM_SECTION = {
-  kicker: { en: '05 | Program', fa: '۰۵ | برنامه جشن' },
-  title: { en: 'The guest experience', fa: 'مسیر تجربه مهمانان' },
-  lead: {
-    en: 'The gathering begins with arrivals at Café Tarikh and develops into cultural experiences, strategic dialogue and an introduction to joint initiatives.',
-    fa: 'برنامه از لحظه ورود در فضای کافه تاریخ آغاز می‌شود و به گفت‌وگوهای تخصصی و معرفی طرح‌های مشترک می‌رسد.',
-  },
-  privacyTitle: {
-    en: 'Guest privacy and media policy',
-    fa: 'حریم خصوصی مهمانان',
-  },
-  privacyBody: {
-    en: "No domestic media outlets will attend to provide independent coverage. Photographs and videos will be recorded exclusively by the Think Tank's private in-house team and shared confidentially with guests after the gathering. Guests' preferences regarding photography and the receipt of images will be respected.",
-    fa: 'هیچ رسانه داخلی برای پوشش مستقل مراسم حضور نخواهد داشت. تصویربرداری و فیلم‌برداری صرفاً به‌وسیله تیم خصوصی و داخلی اندیشکده انجام می‌شود و تصاویر پس از جشن به‌صورت محرمانه در اختیار مهمانان قرار می‌گیرد. رعایت تمایل مهمانان درباره ثبت و دریافت تصویر ضروری است.',
-  },
-  footnote: {
-    en: "The program sequence is announced in advance; individual timings will be managed in accordance with the event's proceedings.",
-    fa: 'توالی برنامه اعلامی است؛ زمان‌بندی جزئی بر اساس تشریفات و جریان مراسم مدیریت خواهد شد.',
-  },
-};
-
-export const PROGRAM_ITEMS: ProgramItem[] = [
-  {
-    num: 1,
-    title: { en: 'Arrival and welcome', fa: 'ورود و خوشامدگویی' },
-    body: {
-      en: 'The event team welcomes guests, provides orientation and introduces the program.',
-      fa: 'استقبال از مهمانان توسط تیم اجرایی، همراهی و معرفی مسیر حضور در برنامه.',
-    },
-  },
-  {
-    num: 2,
-    title: { en: 'Commemorative photographs in the courtyard', fa: 'عکاسی در حیاط کافه تاریخ' },
-    body: {
-      en: 'Guests are invited to the courtyard for commemorative photographs and an initial introduction to the venue.',
-      fa: 'هدایت مهمانان برای ثبت تصاویر یادگاری و آشنایی اولیه با فضای مراسم.',
-    },
-  },
-  {
-    num: 3,
-    title: { en: 'Introduction to Café Tarikh and entry to the assembly hall', fa: 'معرفی کافه تاریخ و ورود به سالن اجتماعات' },
-    body: {
-      en: 'The hosts introduce the cultural setting and guide guests to the hall for the formal opening.',
-      fa: 'معرفی فضای فرهنگی و هدایت مهمانان به سالن برای آغاز رسمی مراسم.',
-    },
-  },
-  {
-    num: 4,
-    title: { en: 'Keynote addresses', fa: 'سخنرانی‌های اصلی' },
-    body: {
-      en: "Addresses by Hossein Qaheri, Hossein Dehbashi, the Cultural Counselor of the Embassy of the People's Republic of China, and Dr. Masoud Karbasian (Senior Adviser to Iran's Special Representative for China Affairs; former Minister of Economic Affairs and Finance), in accordance with the event program.",
-      fa: 'سخنرانی حسین قاهری، حسین دهباشی، رایزن فرهنگی سفارت جمهوری خلق چین و دکتر مسعود کرباسیان (مشاور عالی نماینده ویژه ایران در امور چین؛ وزیر پیشین امور اقتصادی و دارایی)، مطابق برنامه و تشریفات مراسم.',
-    },
-  },
-  {
-    num: 5,
-    title: { en: 'Tai and Kai: Cultural Ambassadors of Iran and China (two minutes)', fa: 'رونمایی از «تای و کای» | دو دقیقه' },
-    body: {
-      en: "Immediately following the keynote addresses, a short animation introduces a long-term educational and cultural initiative promoting bilateral understanding. Through storytelling and animation, Tai and Kai present the Think Tank's programs and seek to create a platform for sustainable cultural development between Iran and China.",
-      fa: 'پخش انیمیشن معرفی طرح سفیر فرهنگی ملل ایران و چین پس از سخنرانی‌ها. این طرح بلندمدت، آموزش فرهنگی مناسبات دو کشور و معرفی برنامه‌های اندیشکده از طریق زبان داستان و تصویر را دنبال می‌کند و به‌دنبال فراهم کردن بستر توسعه پایدار فرهنگی است.',
-    },
-  },
-  {
-    num: 6,
-    title: { en: 'Cultural program in the lower halls', fa: 'ادامه مراسم در سالن‌های پایین' },
-    body: {
-      en: "Guests are invited to continue the celebration with traditional music from Sistan and Baluchestan, an introduction to its cultural heritage and women's handicrafts, and refreshments.",
-      fa: 'دعوت مهمانان به ادامه جشن، اجرای موسیقی سنتی سیستان و بلوچستان، معرفی فرهنگ و صنایع دستی زنان این منطقه و پذیرایی.',
-    },
-  },
-  {
-    num: 7,
-    title: { en: 'Strategic dialogue and networking', fa: 'گفت‌وگوهای تخصصی و شبکه‌سازی' },
-    body: {
-      en: "The Think Tank presents practical bilateral initiatives and facilitates direct discussions among guests, with particular attention to a joint women's cooperative involving the participating countries and a joint platform for Iran-China strategic cooperation.",
-      fa: 'معرفی برنامه‌های اجرایی و راهبردی ایران و چین، گفت‌وگوی مستقیم مهمانان و رایزنی ویژه برای شکل‌گیری تعاونی مشترک زنان کشورهای حاضر و اتاق مشترک همکاری‌های راهبردی.',
-    },
-  },
-  {
-    num: 8,
-    title: { en: 'Gamma Group product unveiling', fa: 'رونمایی محصول گروه شرکت‌های گاما' },
-    body: {
-      en: 'Gamma, an enterprise connecting universities and industry, introduces its product and its capacity to serve businesses of different sizes across Iran. The presentation addresses artificial intelligence, financial technology, bilateral research and development teams, and the proposed research hub linking foundational industries with academic and think tank networks in Iran and China.',
-      fa: 'معرفی ظرفیت یک مجموعه کارآفرین پیونددهنده دانشگاه و صنعت، با محور توسعه هوش مصنوعی و فناوری مالی، خدمت‌رسانی به بخش‌های خرد و کلان، و همکاری تیم‌های تحقیق و توسعه ایران و چین. هدف، ایجاد بستری پژوهشی در حوزه صنایع مادر و اتصال به بدنه دانشگاهی و اندیشکده‌ای دو کشور است.',
-    },
-  },
-  {
-    num: 9,
-    title: { en: 'Closing presentation by the Think Tank', fa: 'جمع‌بندی تیم اندیشکده' },
-    body: {
-      en: "The team presents joint initiatives and invites guests to contribute to shared national and international goals. The presentation introduces the proposed joint advisory group and strategic cooperation platform, the Iran-China Traders and Economic Stakeholders Club for non-state and private-sector participants, and the Think Tank's new website.",
-      fa: 'معرفی مسیر طرح‌های مشترک و دعوت از هر مهمان برای نقش‌آفرینی در تحقق اهداف ملی و بین‌المللی؛ زمینه‌سازی برای اتاق مشترک و گروه مشاوران ایران و چین ذیل اندیشکده و رونمایی از باشگاه تاجران و فعالان اقتصادی ایران و چین و معرفی سایت جدید اندیشکده، برای پیوند دانشگاه، صنعت و تاجران دو کشور.',
-    },
-  },
-  {
-    num: 10,
-    title: { en: 'Closing of the gathering', fa: 'پایان آیین' },
-    body: {
-      en: 'The organizers thank guests, sponsors and hosts and invite continued dialogue and cooperation after the event.',
-      fa: 'سپاس از مهمانان، حامیان و میزبانان و دعوت به استمرار گفت‌وگو و همکاری پس از جشن.',
-    },
-  },
-];
-
-export const INITIATIVES_SECTION = {
-  kicker: { en: '06 | Strategic initiatives', fa: '۰۶ | طرح‌های راهبردی اندیشکده' },
-  title: {
-    en: 'Short- and long-term partnership initiatives',
-    fa: 'برنامه‌های کوتاه‌مدت و بلندمدت همکاری',
-  },
-  lead: {
-    en: "The Think Tank's short- and long-term initiatives are intended to support practical and lasting partnerships. They constitute invitations to collaborate, not a representation that every proposed agreement has already been concluded.",
-    fa: 'برنامه‌های کوتاه‌مدت و بلندمدت اندیشکده، برای شکل‌گیری همکاری‌های اجرایی و پایدار طراحی شده‌اند. فهرست زیر فراخوان مشارکت است و به معنای انعقاد نهایی همه تفاهم‌ها نیست.',
-  },
-  groups: [
-    {
-      id: 'all' as const,
-      label: { en: 'All 16', fa: 'همه ۱۶ طرح' },
-    },
-    {
-      id: 'education' as const,
-      label: { en: 'Education & Industry', fa: 'آموزش و صنعت' },
-    },
-    {
-      id: 'science' as const,
-      label: { en: 'Science & Trade', fa: 'علوم، فناوری و تجارت' },
-    },
-    {
-      id: 'media' as const,
-      label: { en: 'Media, Women & Policy', fa: 'رسانه، زنان و سیاست‌پژوهی' },
-    },
-  ],
-  inviteTitle: { en: 'An invitation to participate', fa: 'مشارکت مهمانان' },
-  inviteBody: {
-    en: 'The Think Tank welcomes the expertise, experience and institutional capacities of each guest to help translate these objectives into action.',
-    fa: 'برای تبدیل این اهداف به اقدام، از تجربه، تخصص و ظرفیت نهادی هر یک از مهمانان دعوت به همکاری می‌کنیم.',
-  },
-};
-
-export const STRATEGIC_INITIATIVES: InitiativeItem[] = [
-  {
-    num: 1,
-    group: 'education',
-    title: { en: 'Specialized Doctor of Business Administration (DBA) programs', fa: 'دوره‌های تخصصی DBA' },
-    body: {
-      en: 'Develop business administration programs with Andisheh Moein Institute of Higher Education, focusing on the practical needs of Iranian and Chinese industry and strengthening university-industry cooperation.',
-      fa: 'برگزاری دوره‌های مدیریت کسب‌وکار با مؤسسه آموزش عالی آزاد اندیشه معین؛ حمایت از پیوند دانشگاه و صنعت، با تمرکز بر نیازهای ایران و چین.',
-    },
-  },
-  {
-    num: 2,
-    group: 'education',
-    title: { en: 'Specialized school of China studies', fa: 'مدرسه تخصصی چین‌شناسی' },
-    body: {
-      en: "Begin with specialist courses through the Think Tank's summer school and develop a dedicated school for understanding China's civilizational and modern approaches, strategic sectors and the country's role in the wider world. The initiative supports informed understanding among the public and institutions.",
-      fa: 'آغاز از دوره‌های تخصصی مدرسه تابستانه اندیشکده و حرکت به سمت مدرسه‌ای برای شناخت رویکردهای تمدنی و مدرن چین، حوزه‌های کلان راهبردی و آشنایی دقیق‌تر جامعه و نهادها با چین.',
-    },
-  },
-  {
-    num: 3,
-    group: 'education',
-    title: { en: 'Iran-China commercial law', fa: 'حقوق تجاری ایران و چین' },
-    body: {
-      en: "Offer specialist courses at Shahid Beheshti University in cooperation with its Law Students' Scientific Association, connecting legal knowledge with international trade and private-sector needs.",
-      fa: 'برگزاری دوره‌های تخصصی حقوق تجاری در دانشگاه شهید بهشتی با همکاری انجمن علمی دانشجویی حقوق؛ پیوند دانش حقوقی با تجارت و نیازهای بخش خصوصی.',
-    },
-  },
-  {
-    num: 4,
-    group: 'education',
-    title: { en: 'Specialized Chinese language and business school', fa: 'مدرسه تخصصی زبان چینی کسب‌وکار' },
-    body: {
-      en: "Provide Chinese-language courses in culture, media, commerce and international affairs, with particular attention to educational opportunities for women. Pursue a specialized business Chinese school with Allameh Tabataba'i University.",
-      fa: 'دوره‌های زبان چینی در فرهنگ، رسانه، تجارت و روابط بین‌الملل با توجه ویژه به فرصت‌های آموزشی زنان؛ حرکت به‌سوی مدرسه زبان تخصصی کسب‌وکار با همکاری دانشگاه علامه طباطبائی.',
-    },
-  },
-  {
-    num: 5,
-    group: 'education',
-    title: { en: 'School of culture, arts and media', fa: 'مدرسه فرهنگ، هنر و رسانه' },
-    body: {
-      en: "Develop a cultural and media collaboration hub at multiple levels, promoting understanding of bilateral priorities while taking account of China's 15th Five-Year Plan for 2026–2030.",
-      fa: 'توسعه مرکز همکاری رسانه‌ای و فرهنگی در سطوح خرد و کلان، با تمرکز بر شناخت راهبردهای دو کشور و توجه به برنامه پنج‌ساله پانزدهم توسعه چین (۲۰۲۶ تا ۲۰۳۰).',
-    },
-  },
-  {
-    num: 6,
-    group: 'science',
-    title: { en: 'Specialized journal of philosophy of science', fa: 'فصلنامه تخصصی فلسفه علم' },
-    body: {
-      en: 'Establish a research platform for philosophy of science and its relationship to the needs of foundational industries and smaller industries in Iran and China, with proposed cooperation from the University of Tehran and Tehran University of Medical Sciences.',
-      fa: 'ایجاد بستری برای پژوهش فلسفه علم و ارتباط آن با نیازهای صنایع مادر و خرد ایران و چین، با همکاری پیشنهادی دانشگاه تهران و دانشگاه علوم پزشکی تهران.',
-    },
-  },
-  {
-    num: 7,
-    group: 'science',
-    title: { en: 'Specialized courses in the basic sciences', fa: 'دوره‌های تخصصی علوم پایه' },
-    body: {
-      en: "Link basic-science education to industrial applications and prepare students for business and research opportunities connected with Iran and China, with university associations at Shahid Beheshti, Tehran, Tarbiat Modares, Islamic Azad and Allameh Tabataba'i universities.",
-      fa: 'آموزش پیونددهنده علوم پایه و صنعت، برای ورود دانشجویان به فعالیت‌های کسب‌وکار و پژوهش مرتبط با ایران و چین؛ با همکاری انجمن‌های دانشگاه شهید بهشتی، دانشگاه تهران، تربیت مدرس، آزاد اسلامی و علامه طباطبائی.',
-    },
-  },
-  {
-    num: 8,
-    group: 'science',
-    title: { en: 'Joint museum of the history of medicine', fa: 'موزه مشترک تاریخ پزشکی ایران و چین' },
-    body: {
-      en: 'Explore a joint Iran-China medical history museum with scholars and members of the National Museum of Medical Sciences History and the University of Tehran, showcasing medical heritage and supporting scientific and cultural exchange.',
-      fa: 'پیگیری ایده تأسیس موزه مشترک تاریخ پزشکی با بهره از همکاری استادان و اعضای موزه ملی تاریخ علوم پزشکی و دانشگاه تهران؛ معرفی میراث پزشکی و گسترش مبادلات علمی و فرهنگی.',
-    },
-  },
-  {
-    num: 9,
-    group: 'science',
-    title: { en: 'Industrial research and innovation network', fa: 'شبکه پژوهش و نوآوری صنعتی' },
-    body: {
-      en: 'Connect bilateral research and development teams with academic and think tank networks, emphasizing foundational industries, financial technology and artificial intelligence.',
-      fa: 'ایجاد بستر ارتباط تیم‌های تحقیق و توسعه دو کشور و بدنه دانشگاهی و اندیشکده‌ای، با توجه ویژه به صنایع مادر، فناوری مالی و هوش مصنوعی.',
-    },
-  },
-  {
-    num: 10,
-    group: 'science',
-    title: { en: 'Iran-China Traders and Economic Stakeholders Club', fa: 'باشگاه تاجران و فعالان اقتصادی ایران و چین' },
-    body: {
-      en: 'Bring together private-sector and non-state economic actors to assess trade needs, identify cooperation opportunities, build professional networks and link business with knowledge and technology.',
-      fa: 'گردهم‌آوردن فعالان غیردولتی و بخش خصوصی دو کشور برای نیازسنجی تجاری، شناسایی ظرفیت‌های همکاری، شبکه‌سازی و پیوند کسب‌وکار با دانش و فناوری.',
-    },
-  },
-  {
-    num: 11,
-    group: 'media',
-    title: { en: 'Training cultural bloggers and influencers', fa: 'تربیت بلاگر و اینفلوئنسر فرهنگی' },
-    body: {
-      en: 'Develop specialist training for content creators to strengthen cultural and social identity, establish a professional media talent pipeline, foster informed mutual understanding, and address inaccurate perceptions of Iran and China.',
-      fa: 'دوره آموزشی تولیدکنندگان محتوا با هدف هویت‌بخشی فرهنگی و اجتماعی، ارتقای شناخت متقابل ایران و چین، اصلاح برداشت‌های نادقیق و پرورش نیروی حرفه‌ای در حوزه رسانه.',
-    },
-  },
-  {
-    num: 12,
-    group: 'media',
-    title: { en: 'Specialized Iran-China publications', fa: 'ویژه‌نامه‌های تخصصی ایران و چین' },
-    body: {
-      en: 'Produce thematic publications on practical areas of joint interest, with proposed participation from the China Studies Center of Islamic Azad University.',
-      fa: 'تولید ویژه‌نامه‌های تخصصی و کاربردی پیرامون حوزه‌های مشترک دو کشور، با مشارکت پیشنهادی مرکز مطالعات چین دانشگاه آزاد اسلامی.',
-    },
-  },
-  {
-    num: 13,
-    group: 'media',
-    title: { en: 'Education, academic journals and China policy papers', fa: 'آموزش، فصلنامه و سیاست‌نامه چین' },
-    body: {
-      en: 'Develop specialized courses, journals, policy papers and an education and research hub to advance rigorous understanding of China in bilateral strategic affairs, with proposed cooperation from the Ministry of Foreign Affairs and IPIS.',
-      fa: 'برگزاری دوره‌های خاص، تدوین فصلنامه و سیاست‌نامه و ایجاد بستری آموزشی و پژوهشی برای شناخت علمی چین در معادلات راهبردی دو کشور؛ با همکاری پیشنهادی وزارت امور خارجه و مرکز مطالعات سیاسی و بین‌المللی آن.',
-    },
-  },
-  {
-    num: 14,
-    group: 'media',
-    title: { en: "Joint women's cooperative", fa: 'تعاونی مشترک زنان' },
-    body: {
-      en: 'Explore a cooperative network of women entrepreneurs from the participating countries, with particular attention to women of Sistan and Baluchestan, market access for handicrafts and other products, and educational capacity-building.',
-      fa: 'گفت‌وگو و زمینه‌سازی برای پیوند کارآفرینان زن کشورهای حاضر، مشارکت زنان سیستان و بلوچستان، توسعه بازار صنایع دستی و محصولات و ظرفیت‌سازی آموزشی.',
-    },
-  },
-  {
-    num: 15,
-    group: 'media',
-    title: { en: 'Joint Iran-China advisory group and cooperation platform', fa: 'اتاق مشترک و گروه مشاوران ایران و چین' },
-    body: {
-      en: "Build a network of scholars, cultural practitioners, industry representatives, traders and specialists to design and pursue joint initiatives, with roles tailored to participants' expertise and interests.",
-      fa: 'ایجاد شبکه‌ای از اهل علم، فرهنگ، صنعت، بازرگانان و متخصصان برای طراحی و پیگیری پروژه‌های مشترک؛ پذیرش نقش‌آفرینی مهمانان در چارچوب تخصص و علاقه آنان.',
-    },
-  },
-  {
-    num: 16,
-    group: 'media',
-    title: { en: "Unveiling the Think Tank's new website", fa: 'رونمایی از سایت جدید اندیشکده' },
-    body: {
-      en: 'Introduce a new website designed to facilitate interaction among universities, industry and economic stakeholders. A dedicated section, the Iran-China Traders and Economic Stakeholders Club, will enable participants to register needs, present capabilities and pursue cooperation.',
-      fa: 'معرفی سایت جدید با هدف برقراری تعامل مؤثرتر و پیوند دانشگاه، صنعت و تاجران. بخش اختصاصی «باشگاه تاجران و فعالان اقتصادی ایران و چین» برای ثبت نیازها، معرفی ظرفیت‌ها و پیگیری ارتباطات طراحی خواهد شد.',
-    },
-  },
-];
-
-export const CLOSING_SECTION = {
-  kicker: { en: '07 | Closing remarks', fa: '۰۷ | سخن پایانی' },
-  title: {
-    en: 'The gathering concludes; cooperation begins',
-    fa: 'پایان جشن، آغاز همکاری',
-  },
-  quote: {
-    en: 'From new connections this evening to a shared future.',
-    fa: 'از آشنایی امشب تا ساختن آینده‌ای مشترک',
-  },
-  p1: {
-    en: 'The Iran-China Think Tank for Strategic Studies sincerely thanks you for joining this celebration. Through the gathering, participants from academia, culture, industry, commerce and diplomacy have an opportunity to exchange perspectives and explore practical collaboration.',
-    fa: 'اندیشکده مطالعات راهبردی ایران و چین از همراهی ارزشمند شما در این آیین سپاسگزار است. این جشن فرصتی است تا صاحبان تجربه متفاوت، از دانشگاه و فرهنگ تا صنعت، اقتصاد و دیپلماسی، درباره مسائل و ظرفیت‌های مشترک گفت‌وگو کنند و برای همکاری‌های ملموس زمینه بسازند.',
-  },
-  p2: {
-    en: 'We warmly invite you to visit the Think Tank following the event, meet its specialist teams, discuss short- and long-term initiatives, and join the Iran-China cooperation network in an area suited to your interests and expertise.',
-    fa: 'از شما دعوت می‌کنیم پس از جشن نیز در اندیشکده حضور یابید؛ با تیم‌های تخصصی آشنا شوید، درباره طرح‌های کوتاه‌مدت و بلندمدت گفت‌وگو کنید و در حوزه متناسب با تخصص و علاقه خود به شبکه همکاری ایران و چین بپیوندید.',
-  },
-  cards: [
-    {
-      title: { en: 'Dialogue and advice', fa: 'گفت‌وگو و مشاوره' },
-      body: {
-        en: 'Contribute expertise and practical insights to specialized working groups.',
-        fa: 'همراهی با گروه‌های تخصصی، ارائه دیدگاه و تجربه اجرایی.',
-      },
-    },
-    {
-      title: { en: 'Institutional cooperation', fa: 'همکاری نهادی' },
-      body: {
-        en: 'Strengthen connections among universities, industry, media and cultural institutions.',
-        fa: 'توسعه ارتباط دانشگاه، صنعت، رسانه و نهادهای فرهنگی.',
-      },
-    },
-    {
-      title: { en: 'Economic and social participation', fa: 'مشارکت اقتصادی و اجتماعی' },
-      body: {
-        en: 'Engage in women-focused initiatives, private-sector trade and regional capacity-building.',
-        fa: 'همراهی با طرح‌های زنان، تجارت خصوصی و ظرفیت‌سازی منطقه‌ای.',
-      },
-    },
-    {
-      title: { en: 'Practical follow-up', fa: 'پیگیری عملی' },
-      body: {
-        en: 'Define collaborative projects and pursue next steps through dialogue with the Think Tank.',
-        fa: 'تعریف کار مشترک و پیشبرد گام‌های بعدی در گفت‌وگو با اندیشکده.',
-      },
-    },
-  ],
-  signoff: {
-    en: 'With appreciation and respect,',
-    fa: 'با سپاس و احترام،',
-  },
-};
-
-export const CLUB_FORM_COPY = {
-  kicker: {
-    en: 'Trade cooperation and business matchmaking | Initial intake',
-    fa: 'فرم شناسایی و تطبیق فرصت‌های همکاری تجاری | نسخه اولیه',
-  },
-  title: {
-    en: 'Iran-China Traders and Economic Stakeholders Club',
-    fa: 'باشگاه تاجران و فعالان اقتصادی ایران و چین',
-  },
-  subtitle: {
-    en: 'Identifying needs and building sustainable trade partnerships.',
-    fa: 'از شناخت نیازها تا همکاری‌های تجاری پایدار',
-  },
-  intro: {
-    en: "This form will be referred to the Joint Iran-China Traders' Chamber to identify suitable partners and follow-up opportunities based on needs, capabilities and implementation criteria. A dedicated club section on the Think Tank's new website will also support ongoing registration and cooperation.",
-    fa: 'این فرم به اتاق مشترک تاجران ایران و چین ارجاع می‌شود تا بر مبنای نیازها، ظرفیت‌ها و معیارهای اجرایی، شریک مناسب و مسیر پیگیری شناسایی شود. بخش اختصاصی باشگاه در سایت جدید اندیشکده نیز برای ثبت و تداوم همکاری طراحی خواهد شد.',
-  },
-  sec1: { en: '1  Applicant and business profile', fa: '۱  شناسه متقاضی و فعالیت اقتصادی' },
-  repName: { en: "Representative's name and title / individual applicant", fa: 'نام و سمت نماینده / نام شخص حقیقی' },
-  company: { en: 'Registered company or organization name', fa: 'نام رسمی شرکت یا مجموعه' },
-  location: { en: 'Country, city and main market', fa: 'کشور و شهر / بازار اصلی' },
-  sector: { en: 'Sector / website', fa: 'حوزه فعالیت / وب‌سایت' },
-  contact: { en: 'Business telephone / email', fa: 'شماره تماس / رایانامه کاری' },
-  sec2: { en: '2  Cross-border cooperation profile (select all that apply)', fa: '۲  نمایه همکاری فرامرزی (انتخاب چند مورد)' },
-  coopOptions: [
-    { id: 'exports', en: 'Exports to China', fa: 'صادرات به چین' },
-    { id: 'imports', en: 'Imports from China', fa: 'واردات از چین' },
-    { id: 'joint_prod', en: 'Joint production', fa: 'تولید مشترک' },
-    { id: 'investment', en: 'Investment', fa: 'سرمایه‌گذاری' },
-    { id: 'tech', en: 'Technology transfer / R&D', fa: 'انتقال فناوری و تحقیق' },
-    { id: 'logistics', en: 'Services / logistics / distribution', fa: 'خدمات، حمل و توزیع' },
-  ],
-  priorBiz: { en: 'Prior business with China (none / yes, describe)', fa: 'سابقه فعالیت با چین (ندارد / دارد؛ شرح)' },
-  targetMarket: { en: 'Target market / province in China or Iran', fa: 'بازار یا استان هدف در چین / ایران' },
-  sec3: { en: '3  Trade needs and capabilities', fa: '۳  نیاز تجاری و ظرفیت قابل عرضه' },
-  primaryNeed: {
-    en: 'Primary need: product or service, technical specifications, target market, indicative volume and HS code if available.',
-    fa: 'نیاز اصلی: کالا یا خدمت، مشخصات فنی، بازار هدف و حجم تقریبی (در صورت امکان کد HS)',
-  },
-  offering: {
-    en: 'Offering: product, service, production, technology, licenses or distribution network; indicative capacity.',
-    fa: 'ظرفیت قابل ارائه: کالا، خدمت، تولید، فناوری، مجوز یا شبکه توزیع؛ مقیاس تقریبی',
-  },
-  sec4: { en: '4  Partner criteria and implementation requirements', fa: '۴  معیار تطبیق شریک و الزامات اجرایی' },
-  partnerSought: {
-    en: 'Partner sought (manufacturer, distributor, investor, etc.)',
-    fa: 'نوع شریک مطلوب (تولیدکننده، توزیع‌کننده، سرمایه‌گذار و...)',
-  },
-  timeline: {
-    en: 'Target timeline / indicative value or volume (optional)',
-    fa: 'زمان هدف / ارزش یا حجم تقریبی (اختیاری)',
-  },
-  constraints: {
-    en: 'Constraints or support required: standards, licensing, logistics, lawful payment, market information, negotiations, etc.',
-    fa: 'موانع و نیاز به حمایت: استاندارد/مجوز، حمل‌ونقل، پرداخت قانونی، اطلاعات بازار، مذاکره یا سایر موارد',
-  },
-  sec5: { en: '5  Specific request and follow-up', fa: '۵  درخواست مشخص از اتاق مشترک و پیگیری' },
-  followUpOptions: [
-    { id: 'intro', en: 'Qualified partner introduction', fa: 'معرفی شریک معتبر' },
-    { id: 'info', en: 'Market information', fa: 'اطلاعات و شناخت بازار' },
-    { id: 'b2b', en: 'Specialist or B2B meeting', fa: 'جلسه تخصصی یا B2B' },
-  ],
-  requestedAction: {
-    en: 'Requested action / priority (urgent, short-term, long-term)',
-    fa: 'اقدام مورد انتظار / اولویت پیگیری (فوری، کوتاه‌مدت، بلندمدت)',
-  },
-  consent: {
-    en: "Information will be used by the Joint Iran-China Traders' Chamber solely for assessment, matchmaking and follow-up. Submitting this form does not guarantee a transaction. By submitting, I consent to this assessment.",
-    fa: 'اطلاعات صرفاً برای نیازسنجی، ارزیابی و پیگیری در اتاق مشترک استفاده می‌شود؛ ثبت فرم تضمین معامله نیست. با تکمیل و تحویل، رضایت خود را برای این بررسی اعلام می‌کنم.',
-  },
-  submit: { en: 'Submit Intake Form', fa: 'ثبت فرم باشگاه تاجران' },
-  submitting: { en: 'Sending…', fa: 'در حال ارسال…' },
-  error: {
-    en: 'Please provide your name and business telephone or email.',
-    fa: 'لطفاً نام متقاضی و شماره تماس یا رایانامه کاری را وارد کنید.',
-  },
-  networkError: {
-    en: 'Could not send your form right now. Please check your connection and try again.',
-    fa: 'ارسال فرم در حال حاضر انجام نشد. لطفاً اتصال اینترنت خود را بررسی کرده و دوباره تلاش کنید.',
-  },
-  unconfiguredError: {
-    en: 'Form submission is not connected yet. Set VITE_FORMSPREE_ENDPOINT to your Formspree URL and rebuild.',
-    fa: 'نشانی Formspree هنوز تنظیم نشده است. متغیر VITE_FORMSPREE_ENDPOINT را تنظیم کرده و دوباره بیلد بگیرید.',
-  },
-  successTitle: {
-    en: 'Your trade profile has been submitted.',
-    fa: 'فرم شناسایی و نیاز تجاری شما ارسال شد.',
-  },
-  successBody: {
-    en: "Thank you. Your submission has been sent for review and follow-up by the Joint Iran-China Traders' Chamber.",
-    fa: 'سپاسگزاریم. اطلاعات شما برای بررسی و پیگیری به اتاق مشترک تاجران ایران و چین ارسال شد.',
-  },
-  newSubmission: { en: 'Submit another profile', fa: 'ثبت فرم جدید' },
+  schedule: {
+    fa: 'جدول برنامه',
+    en: 'Schedule',
+    zh: '庆典日程',
+    ur: 'نظام الاوقات',
+    tg: 'Ҷадвал',
+  } as LocalizedText,
+  speakers: {
+    fa: 'سخنرانان',
+    en: 'Speakers',
+    zh: '致辞嘉宾',
+    ur: 'مقررین',
+    tg: 'Суханронон',
+  } as LocalizedText,
+  guests: {
+    fa: 'مهمانان',
+    en: 'Guests',
+    zh: '嘉宾名录',
+    ur: 'مہمان',
+    tg: 'Меҳмонон',
+  } as LocalizedText,
+  initiatives: {
+    fa: 'طرح‌ها',
+    en: 'Initiatives',
+    zh: '合作倡议',
+    ur: 'تجاویز',
+    tg: 'Пешниҳодҳо',
+  } as LocalizedText,
+  form: {
+    fa: 'فرم همکاری',
+    en: 'Cooperation',
+    zh: '商务意向',
+    ur: 'تجارتی فارم',
+    tg: 'Ҳамкорӣ',
+  } as LocalizedText,
+  openMenu: {
+    fa: 'باز کردن منو',
+    en: 'Open menu',
+    zh: '打开菜单',
+    ur: 'مینو کھولیں',
+    tg: 'Кушодани меню',
+  } as LocalizedText,
+  closeMenu: {
+    fa: 'بستن منو',
+    en: 'Close menu',
+    zh: '关闭菜单',
+    ur: 'مینو بند کریں',
+    tg: 'Бастани меню',
+  } as LocalizedText,
+  languageLabel: {
+    fa: 'زبان',
+    en: 'Language',
+    zh: '语言',
+    ur: 'زبان',
+    tg: 'Забон',
+  } as LocalizedText,
 };
 
 export const UTILITY_COPY = {
-  searchPlaceholder: {
-    en: 'Search name, institution or role…',
-    fa: 'جستجو در نام، نهاد یا سمت…',
-  },
-  guestDirectoryKicker: {
-    en: '01 | Confirmed guest directory',
-    fa: '۰۱ | فهرست مهمانان قطعی',
-  },
-  guestDirectoryTitle: {
-    en: '111 confirmed guests & representatives',
-    fa: 'فهرست ۱۱۱ مهمان و نماینده قطعی',
-  },
-  sponsorsKicker: {
-    en: '01 | Guests and partners',
-    fa: '۰۱ | مهمانان جشن',
-  },
-  sponsorsTitle: {
-    en: 'Guests of the Yalda gathering',
-    fa: 'مهمانان جشن',
-  },
-  sponsorsLead: {
-    en: 'Diplomatic, academic, industrial, cultural and civil society participants bring complementary experience to cross-border cooperation among Iran, China and the wider region.',
-    fa: 'حضور مدعوین از جامعه دیپلماتیک، دانشگاهی، صنعتی، فرهنگی و اجتماعی، زمینه‌ای برای پیوند همکاری‌های ایران و چین و کشورهای منطقه فراهم می‌کند.',
-  },
-  sponsorsSubheading: {
-    en: 'Sponsors, strategic partners and invited institutions',
-    fa: 'حامیان، شرکای راهبردی و نهادهای مدعو',
-  },
-  confirmedNote: {
-    en: 'Guest attendance has been confirmed by the event organizers.',
-    fa: 'حضور مهمانان جشن قطعی است.',
-  },
-  colNo: { en: 'No.', fa: 'ردیف' },
-  colName: { en: 'Name / institution', fa: 'نام / نهاد' },
-  colRole: { en: 'Role or affiliation', fa: 'حوزه فعالیت یا وابستگی' },
-  colPurpose: { en: 'Purpose of invitation', fa: 'زمینه دعوت و مشارکت' },
-  noResults: {
-    en: 'No matching guests found.',
-    fa: 'مهمانی با این جستجو یافت نشد.',
-  },
   downloadPdf: {
-    en: 'Download PDF Booklet',
-    fa: 'دریافت نسخه PDF دفترچه',
-  },
+    fa: 'دانلود دفترچه کامل (PDF)',
+    en: 'Full Booklet (PDF)',
+    zh: '下载完整手册 (PDF)',
+    ur: 'مکمل کتابچہ (PDF)',
+    tg: 'Китобчаи пурра (PDF)',
+  } as LocalizedText,
   saveContact: {
-    en: 'Save Contact (.vcf)',
-    fa: 'ذخیره مخاطب (.vcf)',
-  },
+    fa: 'ذخیره مخاطب',
+    en: 'Save Contact',
+    zh: '保存联系人',
+    ur: 'رابطہ محفوظ کریں',
+    tg: 'Захираи тамос',
+  } as LocalizedText,
   shareQr: {
-    en: 'Share / QR',
-    fa: 'اشتراک‌گذاری و QR',
-  },
+    fa: 'اشتراک و QR',
+    en: 'Share QR',
+    zh: '分享二维码',
+    ur: 'کیو آر شیئر کریں',
+    tg: 'Мубодилаи QR',
+  } as LocalizedText,
   copyLink: {
-    en: 'Copy Link',
     fa: 'کپی لینک',
-  },
+    en: 'Copy Link',
+    zh: '复制链接',
+    ur: 'لنک کاپی کریں',
+    tg: 'Нусхабардории пайванд',
+  } as LocalizedText,
   copied: {
-    en: 'Copied',
     fa: 'کپی شد',
-  },
+    en: 'Copied',
+    zh: '已复制',
+    ur: 'کاپی ہو گیا',
+    tg: 'Нусхабардорӣ шуд',
+  } as LocalizedText,
   printView: {
-    en: 'Print',
     fa: 'چاپ',
-  },
+    en: 'Print',
+    zh: '打印',
+    ur: 'پرنٹ',
+    tg: 'Чоп',
+  } as LocalizedText,
+  shareTitle: {
+    fa: 'اشتراک‌گذاری دفترچه یلدا',
+    en: 'Share Yalda Programme',
+    zh: '分享雅尔达庆典手册',
+    ur: 'یلدا کتابچہ شیئر کریں',
+    tg: 'Мубодилаи барномаи Ялдо',
+  } as LocalizedText,
+  shareHint: {
+    fa: 'برای باز کردن دفترچه پنج‌زبانه روی گوشی دیگر، این کد را اسکن کنید.',
+    en: 'Scan this code to open the official five-language programme on another phone.',
+    zh: '扫描此二维码即可在另一部手机上打开五语官方庆典手册。',
+    ur: 'دوسرے فون پر پانچ زبانوں پر مشتمل کتابچہ کھولنے کے لیے اس کوڈ کو اسکین کریں۔',
+    tg: 'Барои кушодани барномаи панҷзабона дар телефони дигар ин кодро скан кунед.',
+  } as LocalizedText,
+  shareDevice: {
+    fa: 'ارسال از طریق دستگاه',
+    en: 'Share via device',
+    zh: '通过设备分享',
+    ur: 'ڈیوائس سے شیئر کریں',
+    tg: 'Ирсол тавассути дастгоҳ',
+  } as LocalizedText,
+  close: {
+    fa: 'بستن',
+    en: 'Close',
+    zh: '关闭',
+    ur: 'بند کریں',
+    tg: 'Бастан',
+  } as LocalizedText,
+  guestDirectoryKicker: {
+    fa: 'مهمانان، نهادها و میزبانان',
+    en: 'Guest, Institution and Host Directory',
+    zh: '嘉宾、机构与接待人员名录',
+    ur: 'مہمان، ادارے اور میزبان',
+    tg: 'Меҳмонон, ниҳодҳо ва мизбонон',
+  } as LocalizedText,
+  guestDirectoryTitle: {
+    fa: 'فهرست ۱۱۳ مهمان، نهاد و میزبان',
+    en: 'Directory of 113 Guests, Institutions and Hosts',
+    zh: '113 位嘉宾、机构与接待人员名录',
+    ur: '۱۱۳ مہمانوں، اداروں اور میزبانوں کی فہرست',
+    tg: 'Феҳристи 113 меҳмон, ниҳод ва мизбон',
+  } as LocalizedText,
+  searchPlaceholder: {
+    fa: 'جستجو بر اساس نام، سمت، کشور یا شماره...',
+    en: 'Search by name, role, institution or number...',
+    zh: '按姓名、职务、机构或序号搜索...',
+    ur: 'نام، عہدہ، ادارہ یا نمبر کے ذریعے تلاش کریں...',
+    tg: 'Ҷустуҷӯ аз рӯи ном, вазифа, ниҳод ё рақам...',
+  } as LocalizedText,
+  colNo: {
+    fa: 'ردیف',
+    en: 'No.',
+    zh: '序号',
+    ur: 'نمبر',
+    tg: '№',
+  } as LocalizedText,
+  colName: {
+    fa: 'نام شخص یا نهاد',
+    en: 'Name or institution',
+    zh: '姓名或机构',
+    ur: 'نام یا ادارہ',
+    tg: 'Ном ё ниҳод',
+  } as LocalizedText,
+  colRole: {
+    fa: 'سمت، وابستگی یا زمینه همکاری',
+    en: 'Role, affiliation or area of cooperation',
+    zh: '职务、所属机构或合作领域',
+    ur: 'عہدہ، وابستگی یا شعبۂ تعاون',
+    tg: 'Вазифа, муассиса ё самти ҳамкорӣ',
+  } as LocalizedText,
+  noResults: {
+    fa: 'هیچ مهمانی با این جستجو یافت نشد.',
+    en: 'No matching guests found.',
+    zh: '未找到匹配的嘉宾。',
+    ur: 'اس تلاش سے کوئی مہمان نہیں ملا۔',
+    tg: 'Ягон меҳмони мувофиқ ёфт нашуд.',
+  } as LocalizedText,
+  showAll: {
+    fa: 'مشاهده تمام ۱۱۳ مهمان',
+    en: 'Show all 113 guests',
+    zh: '查看全部 113 位嘉宾',
+    ur: 'تمام ۱۱۳ مہمان دیکھیں',
+    tg: 'Намоиши ҳамаи 113 меҳмон',
+  } as LocalizedText,
+  showLess: {
+    fa: 'نمایش ۲۴ مورد اول',
+    en: 'Show first 24 guests',
+    zh: '仅显示前 24 位',
+    ur: 'پہلے ۲۴ نام دیکھیں',
+    tg: 'Намоиши 24 нафари аввал',
+  } as LocalizedText,
+  newlyAddedBadge: {
+    fa: 'افزوده‌شده جدید',
+    en: 'Updated entry',
+    zh: '新增条目',
+    ur: 'نیا اندراج',
+    tg: 'Сатри нав',
+  } as LocalizedText,
+  hostTeamFootnote: {
+    fa: 'میزبانان اجرایی مهمانان را به محل دیدارهای خصوصی و میزهای گفت‌وگو راهنمایی می‌کنند. پویا احمدی نیز از اعضای این گروه است. نام او در ردیف ۴۱ آمده است.',
+    en: 'The hosts will guide guests to private meeting areas and discussion tables. Pouya Ahmadi (entry 41) is also a member of this team.',
+    zh: '接待人员将引导各位前往会谈区和交流桌。名录第 41 项所列的 Pouya Ahmadi 也是接待团队成员。',
+    ur: 'میزبان نجی ملاقاتوں اور گفتگو کے لیے مختص جگہوں تک آپ کی رہنمائی کریں گے۔ پویا احمدی بھی میزبانوں میں شامل ہیں۔ ان کا نام فہرست میں نمبر ۴۱ پر درج ہے۔',
+    tg: 'Мизбонон шуморо ба маҳалли мулоқотҳои хусусӣ ва мизҳои суҳбат роҳнамоӣ мекунанд. Пуё Аҳмадӣ низ аз мизбонон аст. Номи ӯ дар сатри 41 омадааст.',
+  } as LocalizedText,
+  clearSearch: {
+    fa: 'پاک کردن جستجو',
+    en: 'Clear search',
+    zh: '清除搜索',
+    ur: 'تلاش صاف کریں',
+    tg: 'Пок кардани ҷустуҷӯ',
+  } as LocalizedText,
 };
 
-export function toPersianDigits(val: number | string, lang: Language): string {
-  const s = String(val);
-  if (lang === 'en') return s;
-  const map: Record<string, string> = {
-    '0': '۰',
-    '1': '۱',
-    '2': '۲',
-    '3': '۳',
-    '4': '۴',
-    '5': '۵',
-    '6': '۶',
-    '7': '۷',
-    '8': '۸',
-    '9': '۹',
-  };
-  return s.replace(/[0-9]/g, (d) => map[d] ?? d);
+export const ABOUT_SECTION = {
+  title: {
+    fa: 'یلدا و پیوند نسل‌ها',
+    en: 'Yalda and Intergenerational Bonds',
+    zh: '雅尔达与代际传承',
+    ur: 'یلدا اور نسلوں کا باہمی رشتہ',
+    tg: 'Ялдо ва пайванди наслҳо',
+  } as LocalizedText,
+  p1: {
+    fa: 'مهمانان گرامی، به کافه تاریخ خوش آمدید. در شب یلدا، چند نسل از یک خانواده گرد هم می‌آیند، قصه می‌گویند و شعر می‌خوانند. امشب این آیین را با همراهی مهمانانی از ایران، چین، پاکستان، تاجیکستان و افغانستان گرامی می‌داریم.',
+    en: 'Distinguished guests, welcome to Café Tarikh. On Yalda Night, generations of families gather to share stories and recite poetry. This evening, we celebrate this tradition with guests from Iran, China, Pakistan, Tajikistan and Afghanistan.',
+    zh: '各位嘉宾，欢迎莅临德黑兰的 Café Tarikh！每逢雅尔达之夜，一家几代人围坐在一起，讲故事、吟诗作乐。今晚，来自伊朗、中国、巴基斯坦、塔吉克斯坦和阿富汗的朋友欢聚一堂，共庆佳节。',
+    ur: 'معزز مہمانو، کیفے تاریخ میں خوش آمدید! شبِ یلدا کی روایت ہے کہ ایک ہی خاندان کی کئی نسلیں مل بیٹھتی ہیں، کہانیاں سناتی ہیں اور شعر پڑھتی ہیں۔ آج ہم ایران، چین، پاکستان، تاجکستان اور افغانستان سے آئے ہوئے مہمانوں کے ساتھ یہ تہوار منا رہے ہیں۔',
+    tg: 'Меҳмонони гиромӣ, ба «Кафе Таърих» хуш омадед! Шаби Ялдо чанд насли як хонавода гирди ҳам меоянд, қисса мегӯянд ва шеър мехонанд. Имшаб мо ин оинро бо меҳмонон аз Эрон, Чин, Покистон, Тоҷикистон ва Афғонистон таҷлил мекунем.',
+  } as LocalizedText,
+  p2: {
+    fa: 'در این نشست، زنان کارآفرین منطقه، به‌ویژه زنان سیستان و بلوچستان، از تجربه‌های خود می‌گویند. از هنرمندان، پژوهشگران و بازرگانان دعوت می‌کنیم در گفت‌وگو با آنان به سه پرسش بپردازند:',
+    en: 'Women entrepreneurs from the region, particularly from Sistan and Baluchestan, will share their experiences. We invite artists, researchers and business representatives to consider three questions with them:',
+    zh: '今晚，本地区的女性创业者将分享她们的经验，尤其关注伊朗锡斯坦和俾路支斯坦省女性的创业实践。诚邀艺术家、学者和工商界人士与她们共同探讨三个问题：',
+    ur: 'آج خطے کی کاروباری خواتین اپنے تجربات بیان کریں گی۔ اس نشست میں سیستان و بلوچستان کی خواتین کے تجربات پر خصوصی توجہ دی جائے گی۔ ہم فن کاروں، محققین اور تاجروں کو دعوت دیتے ہیں کہ وہ ان خواتین کے ساتھ تین سوالوں پر غور کریں:',
+    tg: 'Имшаб аз таҷрибаи занони соҳибкори минтақа, бахусус занони Систону Балуҷистон, хоҳем шунид. Аз ҳунармандон, пажӯҳишгарон ва тоҷирон даъват мекунем, ки ҳамроҳи онҳо се масъаларо баррасӣ кунанд:',
+  } as LocalizedText,
+  questions: [
+    {
+      fa: 'زنان کارآفرین به چه آموزش‌هایی نیاز دارند؟',
+      en: 'What training do women entrepreneurs need?',
+      zh: '创业者需要哪些培训？',
+      ur: 'کاروباری خواتین کو کس نوعیت کی تربیت درکار ہے؟',
+      tg: 'Занони соҳибкор ба чӣ гуна омӯзиш ниёз доранд?',
+    },
+    {
+      fa: 'چگونه می‌توان برای صنایع دستی آن‌ها بازارهای تازه یافت؟',
+      en: 'How can new markets be developed for their handicrafts?',
+      zh: '如何为手工艺品开拓新市场？',
+      ur: 'ان کی دستکاری کے لیے نئی منڈیاں کیسے تلاش کی جا سکتی ہیں؟',
+      tg: 'Чӣ тавр барои маҳсулоти ҳунарии онҳо бозорҳои нав пайдо кардан мумкин аст?',
+    },
+    {
+      fa: 'تشکیل تعاونی مشترک زنان چه امکاناتی می‌طلبد؟',
+      en: "What resources are required to establish a joint women's cooperative?",
+      zh: '联合组建妇女合作社需要具备哪些条件？',
+      ur: 'خواتین کی مشترکہ تعاونی تنظیم کے قیام کے لیے کن وسائل کی ضرورت ہے؟',
+      tg: 'Барои таъсиси кооперативи муштараки занон чӣ шароит зарур аст?',
+    },
+  ] as LocalizedText[],
+  unescoNote: {
+    fa: 'یونسکو در سال ۲۰۲۲ آیین «یلدا یا چله» را به پیشنهاد مشترک ایران و افغانستان در فهرست میراث فرهنگی ناملموس بشریت ثبت کرد.',
+    en: 'In 2022, UNESCO inscribed Yaldā/Chella on the Representative List of the Intangible Cultural Heritage of Humanity, following a joint nomination by Iran and Afghanistan.',
+    zh: '2022年，伊朗和阿富汗联合申报的“雅尔达之夜（切莱节）”被列入联合国教科文组织人类非物质文化遗产代表作名录。',
+    ur: '۲۰۲۲ء میں یونیسکو نے ایران اور افغانستان کی مشترکہ تجویز پر «یلدا یا چلہ» کو انسانیت کے غیر مادی ثقافتی ورثے کی نمائندہ فہرست میں شامل کیا۔',
+    tg: 'Соли 2022 ЮНЕСКО бо пешниҳоди муштараки Эрон ва Афғонистон оини «Ялдо ё Чилла»-ро ба Феҳристи намояндагии мероси фарҳангии ғайримоддии башарият ворид кард.',
+  } as LocalizedText,
+  tocTitle: {
+    fa: 'راهنمای دفترچه',
+    en: 'Contents',
+    zh: '目录',
+    ur: 'فہرستِ مضامین',
+    tg: 'Мундариҷа',
+  } as LocalizedText,
+  tocItems: [
+    {
+      href: '#schedule',
+      pages: '03',
+      label: {
+        fa: 'جدول زمان‌بندی جشن',
+        en: 'Programme schedule',
+        zh: '庆典日程',
+        ur: 'تقریب کا نظام الاوقات',
+        tg: 'Ҷадвали ҷашн',
+      },
+    },
+    {
+      href: '#speakers',
+      pages: '04',
+      label: {
+        fa: 'سخنرانان و برنامه‌های ویژه',
+        en: 'Speakers and special presentations',
+        zh: '致辞嘉宾与特别活动',
+        ur: 'مقررین اور خصوصی پروگرام',
+        tg: 'Суханронон ва барномаҳои вижа',
+      },
+    },
+    {
+      href: '#organisers',
+      pages: '05',
+      label: {
+        fa: 'برگزارکنندگان و میزبانان',
+        en: 'Organisers and hosts',
+        zh: '主办与接待团队',
+        ur: 'منتظمین اور میزبان',
+        tg: 'Баргузоркунандагон ва мизбонон',
+      },
+    },
+    {
+      href: '#sponsors',
+      pages: '06',
+      label: {
+        fa: 'حامیان، شرکا و نهادهای مدعو',
+        en: 'Sponsors, partners and invited institutions',
+        zh: '赞助方、合作伙伴与受邀机构',
+        ur: 'معاون ادارے، شراکت دار اور مدعو ادارے',
+        tg: 'Сарпарастон, шарикон ва ниҳодҳои даъватшуда',
+      },
+    },
+    {
+      href: '#guests',
+      pages: '07–18',
+      label: {
+        fa: 'مهمانان، نهادها و میزبانان',
+        en: 'Guest, institution and host directory',
+        zh: '嘉宾、机构与接待人员名录',
+        ur: 'مہمان، ادارے اور میزبان',
+        tg: 'Меҳмонон, ниҳодҳо ва мизбонон',
+      },
+    },
+    {
+      href: '#initiatives',
+      pages: '19–22',
+      label: {
+        fa: 'طرح‌های پیشنهادی همکاری',
+        en: 'Proposed cooperation initiatives',
+        zh: '合作倡议',
+        ur: 'تعاون کی تجاویز',
+        tg: 'Пешниҳодҳои ҳамкорӣ',
+      },
+    },
+    {
+      href: '#cooperation',
+      pages: '23',
+      label: {
+        fa: 'فرم درخواست همکاری تجاری',
+        en: 'Business cooperation request form',
+        zh: '商务合作意向表',
+        ur: 'تجارتی تعاون کی درخواست',
+        tg: 'Варақаи дархости ҳамкории тиҷоратӣ',
+      },
+    },
+  ],
+};
+
+export interface ScheduleRow {
+  row: number;
+  timeRange: string;
+  durationMin: number;
+  highlighted?: boolean;
+  description: LocalizedText;
 }
+
+export const SCHEDULE_SECTION = {
+  title: {
+    fa: 'جدول زمان‌بندی جشن',
+    en: 'Programme Schedule',
+    zh: '庆典日程',
+    ur: 'تقریب کا نظام الاوقات',
+    tg: 'Ҷадвали ҷашн',
+  } as LocalizedText,
+  colRow: {
+    fa: 'ردیف',
+    en: 'No.',
+    zh: '序号',
+    ur: 'نمبر',
+    tg: '№',
+  } as LocalizedText,
+  colTime: {
+    fa: 'زمان به وقت تهران',
+    en: 'Tehran time',
+    zh: '德黑兰时间',
+    ur: 'وقتِ تہران',
+    tg: 'Вақти Теҳрон',
+  } as LocalizedText,
+  colDuration: {
+    fa: 'مدت به دقیقه',
+    en: 'Duration (min)',
+    zh: '时长（分钟）',
+    ur: 'منٹ',
+    tg: 'Дақиқа',
+  } as LocalizedText,
+  colDescription: {
+    fa: 'شرح برنامه',
+    en: 'Programme item',
+    zh: '活动安排',
+    ur: 'تفصیل',
+    tg: 'Раванди ҷашн',
+  } as LocalizedText,
+  toConnector: {
+    fa: 'تا',
+    en: '–',
+    zh: '–',
+    ur: 'تا',
+    tg: '–',
+  } as LocalizedText,
+  rows: [
+    {
+      row: 1,
+      timeRange: '17:00–17:10',
+      durationMin: 10,
+      description: {
+        fa: 'استقبال از مهمانان و معرفی برنامه در ورودی کافه تاریخ',
+        en: 'Guest reception and programme briefing at the entrance.',
+        zh: '来宾签到及庆典流程介绍（场馆入口处）',
+        ur: 'کیفے تاریخ کے داخلی دروازے پر مہمانوں کا استقبال اور پروگرام کا تعارف',
+        tg: 'Пешвози меҳмонон ва муаррифии барнома дар даромадгоҳи «Кафе Таърих»',
+      },
+    },
+    {
+      row: 2,
+      timeRange: '17:10–17:20',
+      durationMin: 10,
+      description: {
+        fa: 'ثبت عکس یادگاری در حیاط با رضایت مهمانان',
+        en: 'Commemorative group photograph in the courtyard, subject to consent.',
+        zh: '庭院合影，来宾自愿参加',
+        ur: 'صحن میں مہمانوں کی رضامندی سے یادگاری تصویر',
+        tg: 'Акси хотиравӣ дар саҳни қаҳвахона бо ризояти меҳмонон',
+      },
+    },
+    {
+      row: 3,
+      timeRange: '17:20–17:25',
+      durationMin: 5,
+      description: {
+        fa: 'معرفی کافه تاریخ و همراهی مهمانان تا سالن اجتماعات',
+        en: 'Introduction to Café Tarikh and escort to the auditorium.',
+        zh: '介绍场馆，引导来宾进入礼堂就座',
+        ur: 'کیفے تاریخ کا تعارف اور مہمانوں کی ہال تک رہنمائی',
+        tg: 'Муаррифии «Кафе Таърих» ва роҳнамоии меҳмонон ба толори маҷлис',
+      },
+    },
+    {
+      row: 4,
+      timeRange: '17:25–17:55',
+      durationMin: 30,
+      description: {
+        fa: 'گشایش رسمی جشن و سخنرانی میزبانان و مهمانان ویژه در سالن اجتماعات',
+        en: 'Formal opening and addresses by hosts and distinguished guests.',
+        zh: '庆典开幕，主办方与特邀嘉宾在礼堂致辞',
+        ur: 'ہال میں تقریب کا باضابطہ افتتاح، میزبانوں اور خصوصی مہمانوں کے خطابات',
+        tg: 'Ифтитоҳи расмии ҷашн ва суханронии мизбонону меҳмонони вижа дар толор',
+      },
+    },
+    {
+      row: 5,
+      timeRange: '17:55–18:00',
+      durationMin: 5,
+      description: {
+        fa: 'همراهی مهمانان تا سالن‌های طبقهٔ پایین',
+        en: 'Escort to the downstairs reception rooms.',
+        zh: '引导来宾前往楼下活动厅',
+        ur: 'نچلی منزل کے ہالوں تک مہمانوں کی رہنمائی',
+        tg: 'Роҳнамоии меҳмонон ба толорҳои ошёнаи поён',
+      },
+    },
+    {
+      row: 6,
+      timeRange: '18:00–18:15',
+      durationMin: 15,
+      description: {
+        fa: 'پذیرایی، معرفی مهمانان و دیدارهای خصوصی، اجرای موسیقی و نمایش صنایع دستی سیستان و بلوچستان',
+        en: 'Refreshments, introductions, private meetings, music and handicrafts from Sistan and Baluchestan.',
+        zh: '茶叙、来宾介绍及小范围会谈，欣赏锡斯坦和俾路支斯坦省的音乐表演和手工艺品',
+        ur: 'ضیافت، مہمانوں کا تعارف اور نجی ملاقاتیں، سیستان و بلوچستان کی موسیقی اور دستکاری کی نمائش',
+        tg: 'Пазирой, шиносоӣ ва мулоқотҳои хусусӣ бо иҷрои мусиқӣ ва намоиши маҳсулоти ҳунарии Систону Балуҷистон',
+      },
+    },
+    {
+      row: 7,
+      timeRange: '18:15–18:30',
+      durationMin: 15,
+      description: {
+        fa: 'معرفی شرکای راهبردی، طرح تعاونی زنان و برنامه‌های همکاری دانشگاه و صنعت؛ نمایش پویانمایی «تای و کای»',
+        en: "Strategic partners, women's cooperative and university–industry initiatives; screening of Tai and Kai.",
+        zh: '介绍战略合作伙伴、妇女合作社倡议及产学合作项目，放映动画短片《泰与凯》',
+        ur: 'تزویراتی شراکت داروں، خواتین کی تعاونی تنظیم کی تجویز اور جامعات و صنعت کے مشترکہ منصوبوں کا تعارف اور مختصر فلم «تائی اور کائی» کی نمائش',
+        tg: 'Муаррифии шарикони стратегӣ, тарҳи кооперативи занон ва барномаҳои ҳамкории донишгоҳу саноат, намоиши филми тасвирии «Тай ва Кай»',
+      },
+    },
+    {
+      row: 8,
+      timeRange: '18:30–18:55',
+      durationMin: 25,
+      highlighted: true,
+      description: {
+        fa: 'معرفی شرکت گاما هوشمند و رونمایی از محصول آن',
+        en: 'GAMA Hooshmand company presentation and product launch.',
+        zh: 'GAMA Hooshmand 公司介绍及新品发布',
+        ur: 'گاما ہوشمند کا تعارف اور اس کی نئی پیش کش کی رونمائی',
+        tg: 'Муаррифии ширкати GAMA Hooshmand ва маҳсулоти нави он',
+      },
+    },
+    {
+      row: 9,
+      timeRange: '18:55–19:00',
+      durationMin: 5,
+      description: {
+        fa: 'جمع‌بندی گفت‌وگوها، اعلام شیوهٔ پیگیری پیشنهادها و قدردانی از مهمانان، حامیان و میزبانان',
+        en: 'Concluding remarks, follow-up arrangements and acknowledgements.',
+        zh: '总结交流成果，说明后续安排，向来宾、赞助方及东道主致谢',
+        ur: 'گفتگو کا خلاصہ، تجاویز پر آئندہ کارروائی کی وضاحت اور مہمانوں، معاونین اور میزبانوں کا شکریہ',
+        tg: 'Ҷамъбасти суҳбатҳо, шарҳи тартиби пайгирии пешниҳодҳо ва изҳори сипос ба меҳмонон, сарпарастон ва мизбонон',
+      },
+    },
+  ] as ScheduleRow[],
+  footnote: {
+    fa: 'زمان‌بندی بخش‌های میانی تقریبی است. رونمایی از محصول گاما ساعت ۱۸:۳۰ آغاز می‌شود و جشن ساعت ۱۹:۰۰ پایان می‌یابد.',
+    en: 'Middle session timings are approximate. The GAMA Hooshmand launch starts at 18:30 and the gathering concludes at 19:00.',
+    zh: '部分环节的时间可能略有调整。新品发布于 18:30 开始，庆典于 19:00 结束。',
+    ur: 'درمیانی حصوں کے اوقات میں معمولی تبدیلی ممکن ہے۔ رونمائی ۱۸:۳۰ بجے شروع ہوگی اور تقریب ۱۹:۰۰ بجے اختتام پذیر ہوگی۔',
+    tg: 'Вақти оғози баъзе бахшҳо метавонад андаке тағйир ёбад. Муаррифии маҳсулот соати 18:30 оғоз меёбад ва ҷашн соати 19:00 ба поён мерасад.',
+  } as LocalizedText,
+};
+
+export const SPEAKERS_SECTION = {
+  title: {
+    fa: 'سخنرانان و برنامه‌های ویژه',
+    en: 'Speakers and Special Presentations',
+    zh: '致辞嘉宾与特别活动',
+    ur: 'مقررین اور خصوصی پروگرام',
+    tg: 'Суханронон ва барномаҳои вижа',
+  } as LocalizedText,
+  openingHeading: {
+    fa: 'سخنرانان آیین گشایش',
+    en: 'Opening addresses',
+    zh: '致辞嘉宾',
+    ur: 'کلیدی مقررین',
+    tg: 'Суханронони асосӣ',
+  } as LocalizedText,
+  speakers: [
+    {
+      name: {
+        fa: 'حسین قاهری',
+        en: 'Hossein Qaheri',
+        zh: 'Hossein Qaheri',
+        ur: 'حسین قاہری',
+        tg: 'Ҳусейн Қоҳирӣ',
+      },
+    },
+    {
+      name: {
+        fa: 'دکتر حسین دهباشی',
+        en: 'Dr Hossein Dehbashi',
+        zh: 'Hossein Dehbashi 博士',
+        ur: 'ڈاکٹر حسین دہباشی',
+        tg: 'д-р Ҳусейн Деҳбошӣ',
+      },
+    },
+    {
+      name: {
+        fa: 'رایزن فرهنگی سفارت جمهوری خلق چین',
+        en: "Cultural Counsellor, Embassy of the People's Republic of China",
+        zh: '中国驻伊朗大使馆文化参赞',
+        ur: 'عوامی جمہوریہ چین کے سفارت خانے کے ثقافتی قونصلر',
+        tg: 'Мушовири фарҳангии Сафорати Ҷумҳурии Мардумии Чин',
+      },
+    },
+    {
+      name: {
+        fa: 'دکتر مسعود کرباسیان',
+        en: 'Dr Masoud Karbasian',
+        zh: 'Masoud Karbasian 博士',
+        ur: 'ڈاکٹر مسعود کرباسیان',
+        tg: 'д-р Масъуд Карбосиён',
+      },
+      role: {
+        fa: 'مشاور عالی نماینده ویژه ایران در امور چین · وزیر پیشین امور اقتصادی و دارایی',
+        en: "Senior Adviser to Iran's Special Representative for China Affairs; former Minister of Economic Affairs and Finance",
+        zh: '伊朗中国事务特别代表高级顾问、伊朗前经济与财政部长',
+        ur: 'چین کے امور کے لیے ایران کے خصوصی نمائندے کے اعلیٰ مشیر اور سابق وزیر اقتصادی امور و خزانہ',
+        tg: 'Мушовири аршади намояндаи махсуси Эрон дар умури Чин, собиқ вазири иқтисод ва дороӣ',
+      },
+      highlight: true,
+    },
+  ],
+  taiKaiTitle: {
+    fa: 'پویانمایی «تای و کای»',
+    en: 'Tai and Kai: animated short',
+    zh: '动画短片《泰与凯》',
+    ur: 'مختصر اینی میٹڈ فلم «تائی اور کائی»',
+    tg: 'Филми тасвирии «Тай ва Кай»',
+  } as LocalizedText,
+  taiKaiBody: {
+    fa: 'تای و کای، سفیران فرهنگی ایران و چین، در این پویانمایی کوتاه کودکان دو کشور را با آداب و رسوم یکدیگر آشنا می‌کنند. این فیلم دو دقیقه زمان دارد و در بخش معرفی طرح‌های اندیشکده نمایش داده می‌شود.',
+    en: "In this two-minute film, Tai and Kai serve as cultural ambassadors, introducing children in Iran and China to each other's customs. The film will be screened during the presentation of the Think Tank's initiatives.",
+    zh: '在这部时长两分钟的动画短片中，泰与凯担任伊中文化小使者，带领两国儿童了解彼此的风俗。短片将在智库介绍合作项目时放映。',
+    ur: 'دو منٹ کی اس فلم میں تائی اور کائی ایران اور چین کے ثقافتی سفیروں کا کردار ادا کرتے ہیں اور دونوں ملکوں کے بچوں کو ایک دوسرے کے رسم و رواج سے آشنا کرتے ہیں۔ فلم ادارے کے منصوبوں کے تعارف کے دوران دکھائی جائے گی۔',
+    tg: 'Дар ин филми дудақиқаӣ Тай ва Кай дар нақши сафирони фарҳангии Эрон ва Чин кӯдакони ду кишварро бо расму оинҳои ҳамдигар ошно мекунанд. Филм ҳангоми муаррифии тарҳҳои марказ намоиш дода мешавад.',
+  } as LocalizedText,
+  gamaTitle: {
+    fa: 'رونمایی از محصول گاما هوشمند',
+    en: 'GAMA Hooshmand product launch',
+    zh: 'GAMA Hooshmand 新品发布',
+    ur: 'گاما ہوشمند کی نئی پیش کش',
+    tg: 'Муаррифии маҳсулоти GAMA Hooshmand',
+  } as LocalizedText,
+  gamaBody: {
+    fa: 'شرکت گاما هوشمند در برنامه‌ای ۲۵ دقیقه‌ای از محصول خود رونمایی می‌کند. نمایندگان شرکت کاربردهای هوش مصنوعی و فناوری مالی را در بنگاه‌ها شرح می‌دهند و امکان تشکیل گروه‌های مشترک تحقیق و توسعه با دانشگاه‌ها را بررسی می‌کنند.',
+    en: 'During its 25-minute presentation, GAMA Hooshmand will unveil its product, discuss applications of artificial intelligence and financial technology in business, and explore joint research and development teams with universities.',
+    zh: '在 25 分钟的发布环节中，GAMA Hooshmand 将展示新产品，介绍人工智能和金融科技在企业中的应用，并探讨与高校联合组建研发团队的可能性。',
+    ur: 'اس ۲۵ منٹ کے دورانیے میں گاما ہوشمند اپنی نئی پیش کش متعارف کرائے گی۔ کمپنی کے نمائندے کاروباری اداروں میں مصنوعی ذہانت اور مالیاتی ٹیکنالوجی کے استعمال پر روشنی ڈالیں گے اور جامعات کے ساتھ تحقیق و ترقی کی مشترکہ ٹیمیں تشکیل دینے کے امکانات کا جائزہ لیں گے۔',
+    tg: 'Дар ин бахши 25-дақиқаӣ ширкати GAMA Hooshmand маҳсулоти нави худро муаррифӣ мекунад. Намояндагони ширкат истифодаи зеҳни сунъӣ ва технологияҳои молиявиро дар корхонаҳо шарҳ дода, имкони таъсиси гурӯҳҳои муштараки таҳқиқотиро бо донишгоҳҳо баррасӣ мекунанд.',
+  } as LocalizedText,
+  privacyTitle: {
+    fa: 'حریم خصوصی مهمانان',
+    en: 'Guest privacy',
+    zh: '来宾隐私与影像记录',
+    ur: 'مہمانوں کی رازداری',
+    tg: 'Ҳифзи ҳаёти хусусии меҳмонон',
+  } as LocalizedText,
+  privacyBody: {
+    fa: 'رسانه‌های داخلی این مراسم را به‌طور مستقل پوشش نمی‌دهند. فقط گروه تصویربرداری اندیشکده مجاز است با رضایت مهمانان از آنان عکس و فیلم بگیرد. پس از جشن، این گروه تصاویر را محرمانه و تنها برای مهمانانی می‌فرستد که مایل به دریافت آن‌ها هستند.',
+    en: "Domestic media will not independently cover the event. Only the Think Tank's designated photography and filming team may record guests, subject to their consent. Images will subsequently be shared confidentially with guests who wish to receive them.",
+    zh: '伊朗国内媒体不对本次活动作独立报道。现场摄影摄像由智库团队统一负责，拍摄前将征得相关来宾同意。活动结束后，团队将以保密方式向有意接收影像资料的来宾发送相关照片和视频。',
+    ur: 'ملکی ذرائع ابلاغ تقریب کی آزادانہ کوریج نہیں کریں گے۔ تصویر کشی اور ویڈیو ریکارڈنگ صرف ادارے کی ٹیم کرے گی۔ مہمانوں کی تصاویر اور ویڈیو ان کی رضامندی سے بنائی جائیں گی۔ تقریب کے بعد یہ مواد رازداری کے ساتھ صرف ان مہمانوں کو بھیجا جائے گا جو اسے حاصل کرنا چاہیں۔',
+    tg: 'Расонаҳои дохилӣ ҷашнро мустақилона инъикос намекунанд. Танҳо гурӯҳи наворбардории марказ бо ризояти меҳмонон акс ва навор мегирад. Пас аз ҷашн гурӯҳ ин маводро бо риояи махфият ба меҳмононе мефиристад, ки хоҳиши гирифтани онро доранд.',
+  } as LocalizedText,
+};
+
+export const ORGANISERS_SECTION = {
+  title: {
+    fa: 'برگزارکنندگان و میزبانان',
+    en: 'Organisers and Hosts',
+    zh: '主办与接待团队',
+    ur: 'منتظمین اور میزبان',
+    tg: 'Баргузоркунандагон ва мизбонон',
+  } as LocalizedText,
+  lead: {
+    fa: 'اندیشکده این آیین را طراحی کرده و یکی از برگزارکنندگان اصلی آن است. پژوهشگران اندیشکده مناسبات مالی و سیاسی ایران و چین و جغرافیای اقتصادی دو کشور را بررسی می‌کنند. این مجموعه برای تدوین برنامه‌های مشترک، پژوهشگران و صاحبان صنایع را گرد هم می‌آورد.',
+    en: 'The Think Tank conceived this gathering and is one of its principal organisers. Its researchers examine bilateral financial and political relations and economic geography, bringing together researchers and industry representatives to develop joint initiatives.',
+    zh: '伊朗—中国战略研究智库是本次庆典的策划方和主要主办方之一。智库从金融、经济地理和政治等角度研究两国关系，并推动两国学者与企业界人士共同拟订合作方案。',
+    ur: 'ایران چین ادارہ برائے تزویراتی مطالعات نے اس تقریب کا خاکہ تیار کیا ہے اور یہ اس کے بنیادی منتظمین میں شامل ہے۔ ادارہ مالیات، معاشی جغرافیے اور سیاست کے تناظر میں ایران اور چین کے تعلقات کا مطالعہ کرتا ہے۔ یہ مشترکہ منصوبوں کی تیاری کے لیے دونوں ملکوں کے محققین اور صنعت کاروں کو یکجا کرتا ہے۔',
+    tg: 'Маркази таҳқиқоти стратегии Эрон ва Чин ташаббускор ва яке аз баргузоркунандагони асосии ҷашн аст. Марказ муносибатҳои ду кишварро аз дидгоҳи молия, ҷуғрофиёи иқтисодӣ ва сиёсат меомӯзад ва барои таҳияи барномаҳои муштарак пажӯҳишгарону саноатчиёнро ба ҳам меорад.',
+  } as LocalizedText,
+  hostingCallout: {
+    fa: 'دکتر حسین دهباشی، پژوهشگر تاریخ شفاهی، میزبان بخش فرهنگی جشن است. خانم بهنام به نمایندگی از کافه تاریخ مدیریت داخلی جشن را بر عهده دارد و امور پذیرایی و استفاده از سالن‌ها را هماهنگ می‌کند.',
+    en: 'Dr Hossein Dehbashi, an oral history researcher, hosts the cultural programme. Ms Behnam represents Café Tarikh and coordinates on-site management, hospitality and use of the venue.',
+    zh: '口述史学者 Hossein Dehbashi 博士在 Café Tarikh 主持文化交流环节。Behnam 女士代表场地方负责庆典现场管理，统筹来宾接待及场地使用。',
+    ur: 'زبانی تاریخ کے محقق ڈاکٹر حسین دہباشی کیفے تاریخ میں تقریب کے ثقافتی حصے کی میزبانی کریں گے۔ محترمہ بہنام کیفے تاریخ کی نمائندہ اور تقریب کے داخلی انتظامات کی نگران ہیں۔ وہ مہمانوں کی تواضع اور مختلف حصوں کے استعمال میں ہم آہنگی بنائیں گی۔',
+    tg: 'Доктор Ҳусейн Деҳбошӣ, пажӯҳишгари таърихи шифоҳӣ, мизбони бахши фарҳангии ҷашн дар «Кафе Таърих» аст. Хонум Беҳном аз номи қаҳвахона корҳои дохилии ҷашнро идора карда, пазироии меҳмонон ва истифодаи толорҳоро ҳамоҳанг мекунад.',
+  } as LocalizedText,
+  leadershipTitle: {
+    fa: 'مدیریت اندیشکده',
+    en: 'Leadership',
+    zh: '智库管理团队',
+    ur: 'ادارے کی انتظامیہ',
+    tg: 'Роҳбарияти марказ',
+  } as LocalizedText,
+  leadership: [
+    {
+      role: {
+        fa: 'رئیس',
+        en: 'President',
+        zh: '负责人',
+        ur: 'سربراہ',
+        tg: 'Раис',
+      },
+      name: {
+        fa: 'حسین قاهری',
+        en: 'Hossein Qaheri',
+        zh: 'Hossein Qaheri',
+        ur: 'حسین قاہری',
+        tg: 'Ҳусейн Қоҳирӣ',
+      },
+    },
+    {
+      role: {
+        fa: 'دبیرکل',
+        en: 'Secretary-General',
+        zh: '秘书长',
+        ur: 'سیکرٹری جنرل',
+        tg: 'Дабири кулл',
+      },
+      name: {
+        fa: 'دکتر فرشاد عادل',
+        en: 'Dr Farshad Adel',
+        zh: 'Farshad Adel 博士',
+        ur: 'ڈاکٹر فرشاد عادل',
+        tg: 'доктор Фаршод Одил',
+      },
+    },
+    {
+      role: {
+        fa: 'مدیر اجرایی اندیشکده',
+        en: 'Executive Director',
+        zh: '执行主任',
+        ur: 'ایگزیکٹو ڈائریکٹر',
+        tg: 'Мудири иҷроия',
+      },
+      name: {
+        fa: 'عاطفه نامداری',
+        en: 'Atefeh Namdari',
+        zh: 'Atefeh Namdari',
+        ur: 'عاطفہ نامداری',
+        tg: 'Отифа Номдорӣ',
+      },
+    },
+  ],
+  departmentsTitle: {
+    fa: 'معاونت‌ها',
+    en: 'Departments',
+    zh: '职能部门',
+    ur: 'شعبے',
+    tg: 'Бахшҳо',
+  } as LocalizedText,
+  departments: [
+    {
+      role: {
+        fa: 'امور بین‌الملل',
+        en: 'International Affairs',
+        zh: '国际事务',
+        ur: 'بین الاقوامی امور',
+        tg: 'Умури байналмилалӣ',
+      },
+      name: {
+        fa: 'حمزه',
+        en: 'Hamzeh',
+        zh: 'Hamzeh',
+        ur: 'حمزہ',
+        tg: 'Ҳамза',
+      },
+    },
+    {
+      role: {
+        fa: 'امور اجتماعی',
+        en: 'Social Affairs',
+        zh: '社会事务',
+        ur: 'سماجی امور',
+        tg: 'Умури иҷтимоӣ',
+      },
+      name: {
+        fa: 'حمداللهی',
+        en: 'Hamdollahi',
+        zh: 'Hamdollahi',
+        ur: 'حمداللہی',
+        tg: 'Ҳамдуллоҳӣ',
+      },
+    },
+    {
+      role: {
+        fa: 'امور رسانه',
+        en: 'Media Affairs',
+        zh: '媒体事务',
+        ur: 'ذرائع ابلاغ',
+        tg: 'Расонаҳо',
+      },
+      name: {
+        fa: 'زمانی',
+        en: 'Zamani',
+        zh: 'Zamani',
+        ur: 'زمانی',
+        tg: 'Замонӣ',
+      },
+    },
+  ],
+  workingGroupsTitle: {
+    fa: 'کارگروه‌های تخصصی',
+    en: 'Specialist working groups',
+    zh: '专题工作组',
+    ur: 'تخصصی ورکنگ گروپ',
+    tg: 'Гурӯҳҳои тахассусӣ',
+  } as LocalizedText,
+  workingGroups: [
+    {
+      group: {
+        fa: 'حقوق و داوری',
+        en: 'Law and Arbitration',
+        zh: '法律与仲裁',
+        ur: 'قانون اور ثالثی',
+        tg: 'Ҳуқуқ ва ҳакамӣ',
+      },
+      lead: {
+        fa: 'دکتر سهرابی',
+        en: 'Dr Sohrabi',
+        zh: 'Sohrabi 博士',
+        ur: 'ڈاکٹر سہرابی',
+        tg: 'доктор Суҳробӣ',
+      },
+    },
+    {
+      group: {
+        fa: 'انرژی',
+        en: 'Energy',
+        zh: '能源',
+        ur: 'توانائی',
+        tg: 'Энергетика',
+      },
+      lead: {
+        fa: 'دکتر رئوفی',
+        en: 'Dr Raoufi',
+        zh: 'Raoufi 博士',
+        ur: 'ڈاکٹر رؤفی',
+        tg: 'доктор Рауфӣ',
+      },
+    },
+    {
+      group: {
+        fa: 'محیط زیست',
+        en: 'Environment',
+        zh: '环境',
+        ur: 'ماحولیات',
+        tg: 'Муҳити зист',
+      },
+      lead: {
+        fa: 'دکتر الموتی',
+        en: 'Dr Alamouti',
+        zh: 'Alamouti 博士',
+        ur: 'ڈاکٹر الموتی',
+        tg: 'доктор Аламутӣ',
+      },
+    },
+    {
+      group: {
+        fa: 'سیاست',
+        en: 'Politics',
+        zh: '政治',
+        ur: 'سیاسی امور',
+        tg: 'Сиёсат',
+      },
+      lead: {
+        fa: 'دکتر خرسند',
+        en: 'Dr Khorsand',
+        zh: 'Khorsand 博士',
+        ur: 'ڈاکٹر خورسند',
+        tg: 'доктор Хурсанд',
+      },
+    },
+    {
+      group: {
+        fa: 'علم و فرهنگ',
+        en: 'Science and Culture',
+        zh: '科学与文化',
+        ur: 'علم و ثقافت',
+        tg: 'Илм ва фарҳанг',
+      },
+      lead: {
+        fa: 'صالحی',
+        en: 'Salehi',
+        zh: 'Salehi',
+        ur: 'صالحی',
+        tg: 'Солеҳӣ',
+      },
+    },
+    {
+      group: {
+        fa: 'اقتصاد و تجارت',
+        en: 'Economics and Trade',
+        zh: '经济与贸易',
+        ur: 'معیشت اور تجارت',
+        tg: 'Иқтисод ва тиҷорат',
+      },
+      lead: {
+        fa: 'رادفر',
+        en: 'Radfar',
+        zh: 'Radfar',
+        ur: 'رادفر',
+        tg: 'Родфар',
+      },
+    },
+    {
+      group: {
+        fa: 'جاده ابریشم',
+        en: 'Silk Road',
+        zh: '丝绸之路',
+        ur: 'شاہراہِ ریشم',
+        tg: 'Роҳи абрешим',
+      },
+      lead: {
+        fa: 'دکتر هادوی',
+        en: 'Dr Hadavi',
+        zh: 'Hadavi 博士',
+        ur: 'ڈاکٹر ہادوی',
+        tg: 'доктор Ҳодавӣ',
+      },
+    },
+  ],
+};
+
+export const SPONSORS_TIERS = {
+  title: {
+    fa: 'حامیان، شرکا و نهادهای مدعو',
+    en: 'Sponsors, Partners and Invited Institutions',
+    zh: '赞助方、合作伙伴与受邀机构',
+    ur: 'معاون ادارے، شراکت دار اور مدعو ادارے',
+    tg: 'Сарпарастон, шарикон ва ниҳодҳои даъватшуда',
+  } as LocalizedText,
+  principalLabel: {
+    fa: 'حامی مالی اصلی',
+    en: 'Principal financial sponsor',
+    zh: '主要赞助方',
+    ur: 'مرکزی مالی معاون',
+    tg: 'Сарпарасти асосии молиявӣ',
+  } as LocalizedText,
+  principalName: {
+    fa: 'گروه صنایع غذایی فارسی',
+    en: 'Farsi Food Industries Group',
+    zh: 'Farsi 食品工业集团',
+    ur: 'فارسی فوڈ انڈسٹریز گروپ',
+    tg: 'Гурӯҳи саноати хӯроквории «Форсӣ»',
+  } as LocalizedText,
+  strategicSponsorLabel: {
+    fa: 'شریک راهبردی و حامی مالی',
+    en: 'Strategic partner and financial sponsor',
+    zh: '战略合作伙伴兼赞助方',
+    ur: 'تزویراتی شراکت دار اور مالی معاون',
+    tg: 'Шарики стратегӣ ва сарпарасти молиявӣ',
+  } as LocalizedText,
+  strategicSponsorName: {
+    fa: 'گروه شرکت‌های گاما',
+    en: 'GAMA Group',
+    zh: 'GAMA 集团',
+    ur: 'گاما گروپ آف کمپنیز',
+    tg: 'Гурӯҳи ширкатҳои GAMA',
+  } as LocalizedText,
+  eventSponsorsLabel: {
+    fa: 'حامیان جشن',
+    en: 'Event sponsors',
+    zh: '庆典赞助方',
+    ur: 'تقریب کے معاون ادارے',
+    tg: 'Сарпарастони ҷашн',
+  } as LocalizedText,
+  eventSponsorsNames: {
+    fa: 'پروتئین شریف • آجیل بین‌الملل',
+    en: 'Protein Sharif • Ajil Beynolmelal',
+    zh: 'Protein Sharif • Ajil Beynolmelal',
+    ur: 'پروٹین شریف • آجیل بین الملل',
+    tg: 'Protein Sharif • Ajil Beynolmelal',
+  } as LocalizedText,
+  strategicPartnersLabel: {
+    fa: 'شرکای راهبردی',
+    en: 'Strategic partners',
+    zh: '战略合作伙伴',
+    ur: 'تزویراتی شراکت دار',
+    tg: 'Шарикони стратегӣ',
+  } as LocalizedText,
+  strategicPartners: [
+    {
+      fa: 'کافه تاریخ، میزبان فرهنگی',
+      en: 'Café Tarikh (cultural host)',
+      zh: 'Café Tarikh（文化活动东道主）',
+      ur: 'کیفے تاریخ، ثقافتی میزبان',
+      tg: '«Кафе Таърих», мизбони бахши фарҳангӣ',
+    },
+    {
+      fa: 'اندیشکده مطالعات توسعهٔ ایران (بهارستان)',
+      en: 'Iran Development Studies Think Tank (Baharestan)',
+      zh: '伊朗发展研究智库（Baharestan）',
+      ur: 'ایران کے ترقیاتی مطالعات کا ادارہ (بہارستان)',
+      tg: 'Маркази омӯзиши рушди Эрон («Баҳористон»)',
+    },
+    {
+      fa: 'مؤسسهٔ فرهنگ و هنر طوسی',
+      en: 'Tousi Cultural and Arts Institute',
+      zh: 'Tousi 文化艺术机构',
+      ur: 'طوسی ادارہ برائے ثقافت و فن',
+      tg: 'Муассисаи фарҳанг ва ҳунари Тӯсӣ',
+    },
+    {
+      fa: 'انجمن علمی دانشجویی حقوق دانشگاه شهید بهشتی',
+      en: 'Student Law Association, Shahid Beheshti University',
+      zh: '沙希德·贝赫什提大学学生法学会',
+      ur: 'جامعہ شہید بہشتی کی طلبہ انجمن برائے قانون',
+      tg: 'Анҷумани илмии донишҷӯёни ҳуқуқи Донишгоҳи Шаҳид Биҳиштӣ',
+    },
+  ] as LocalizedText[],
+  logisticsLabel: {
+    fa: 'تجارت و حمل‌ونقل',
+    en: 'Trade and logistics',
+    zh: '贸易与物流',
+    ur: 'تجارت اور نقل و حمل',
+    tg: 'Савдо ва ҳамлу нақл',
+  } as LocalizedText,
+  logisticsValue: {
+    fa: 'اپکس (اوج راه گستر پارسیان) و شرکت پست هوایی بین‌المللی PSP EXPRESS',
+    en: 'Apex (Owj Rah Gostar Parsian); PSP EXPRESS, international air courier.',
+    zh: 'Apex (Owj Rah Gostar Parsian) 与国际航空快递公司 PSP EXPRESS',
+    ur: 'ایپکس (اوج راہ گستر پارسیان) اور بین الاقوامی فضائی ڈاک کی کمپنی PSP EXPRESS',
+    tg: 'Apex (Owj Rah Gostar Parsian) ва ширкати почтаи байналмилалии ҳавоии PSP EXPRESS',
+  } as LocalizedText,
+  invitedLabel: {
+    fa: 'نهادهای مدعو',
+    en: 'Invited institutions',
+    zh: '受邀机构',
+    ur: 'مدعو ادارے',
+    tg: 'Ниҳодҳои даъватшуда',
+  } as LocalizedText,
+  invitedGroups: [
+    {
+      fa: 'سفارتخانه‌های چین، پاکستان، تاجیکستان و افغانستان',
+      en: 'Embassies of China, Pakistan, Tajikistan and Afghanistan',
+      zh: '中国、巴基斯坦、塔吉克斯坦和阿富汗驻伊朗大使馆',
+      ur: 'چین، پاکستان، تاجکستان اور افغانستان کے سفارت خانے',
+      tg: 'Сафоратҳои Чин, Покистон, Тоҷикистон ва Афғонистон',
+    },
+    {
+      fa: 'مرکز مطالعات سیاسی و بین‌المللی و مرکز مطالعات چین دانشگاه آزاد اسلامی',
+      en: 'Institute for Political and International Studies (IPIS); China Studies Centre, Islamic Azad University',
+      zh: '伊朗政治与国际问题研究所、伊斯兰自由大学中国研究中心',
+      ur: 'ادارہ برائے سیاسی و بین الاقوامی مطالعات اور اسلامی آزاد یونیورسٹی کا مرکزِ مطالعاتِ چین',
+      tg: 'Маркази таҳқиқоти сиёсӣ ва байналмилалӣ ва Маркази чиншиносии Донишгоҳи озоди исломӣ',
+    },
+    {
+      fa: 'دانشگاه تهران، دانشگاه علوم پزشکی تهران، دانشگاه شهید بهشتی و دانشگاه علامه طباطبائی',
+      en: "University of Tehran; Tehran University of Medical Sciences; Shahid Beheshti University; Allameh Tabataba'i University",
+      zh: '德黑兰大学、德黑兰医科大学、沙希德·贝赫什提大学、阿拉梅·塔巴塔巴伊大学',
+      ur: 'جامعہ تہران، جامعہ علومِ پزشکی تہران، جامعہ شہید بہشتی اور جامعہ علامہ طباطبائی',
+      tg: 'Донишгоҳи Теҳрон, Донишгоҳи илмҳои тиббии Теҳрон, Донишгоҳи Шаҳид Биҳиштӣ ва Донишгоҳи Аллома Таботабоӣ',
+    },
+    {
+      fa: 'شرکت مهندسی و توسعه نفت و گاز محمدیان، گروه صنعتی ثانی پلاست و پلتفرم شیدا',
+      en: 'Mohammadian Oil and Gas Engineering and Development Company; Sani Plast Industrial Group; Sheyda platform',
+      zh: 'Mohammadian 油气工程与开发公司、Sani Plast 工业集团及 Sheyda 平台',
+      ur: 'محمدیان آئل اینڈ گیس انجینئرنگ اینڈ ڈیولپمنٹ، ثانی پلاسٹ صنعتی گروپ اور شیدا پلیٹ فارم',
+      tg: 'Ширкати муҳандисӣ ва рушди нафту гази Mohammadian, гурӯҳи саноатии Sani Plast ва платформаи Sheyda',
+    },
+  ] as LocalizedText[],
+};
+
+export interface InitiativeItem {
+  num: number;
+  group: 'education' | 'science' | 'trade' | 'women';
+  title: LocalizedText;
+  body: LocalizedText;
+}
+
+export const INITIATIVES_SECTION = {
+  kicker: {
+    fa: 'طرح‌های پیشنهادی همکاری',
+    en: 'Proposed Cooperation Initiatives',
+    zh: '合作倡议',
+    ur: 'تعاون کی تجاویز',
+    tg: 'Пешниҳодҳои ҳамкорӣ',
+  } as LocalizedText,
+  title: {
+    fa: '۱۶ طرح پیشنهادی همکاری',
+    en: '16 Proposed Cooperation Initiatives',
+    zh: '16 项合作倡议',
+    ur: 'تعاون کی ۱۶ تجاویز',
+    tg: '16 пешниҳоди ҳамкорӣ',
+  } as LocalizedText,
+  disclaimer: {
+    fa: 'اجرای هر یک از طرح‌های پیشنهادی به توافق طرف‌های آن بستگی دارد.',
+    en: 'Implementation of each proposed initiative is subject to agreement among the relevant parties.',
+    zh: '以下倡议由智库提出，供各位嘉宾讨论。具体实施事宜由相关各方商定。',
+    ur: 'ادارہ یہ تجاویز مہمانوں کے غور و خوض کے لیے پیش کرتا ہے۔ ہر تجویز پر عمل متعلقہ فریقوں کے اتفاق سے ہوگا۔',
+    tg: 'Марказ ин тарҳҳоро барои баррасӣ ба меҳмонон пешниҳод мекунад. Амалӣ шудани ҳар тарҳ ба мувофиқаи тарафҳо вобаста аст.',
+  } as LocalizedText,
+  groups: [
+    {
+      id: 'all' as const,
+      label: {
+        fa: 'همه (۱۶)',
+        en: 'All (16)',
+        zh: '全部 (16)',
+        ur: 'تمام (۱۶)',
+        tg: 'Ҳама (16)',
+      },
+    },
+    {
+      id: 'education' as const,
+      label: {
+        fa: 'آموزش و دانشگاه',
+        en: 'Education & Industry',
+        zh: '教育与产学合作',
+        ur: 'تعلیم و صنعت',
+        tg: 'Маориф ва саноат',
+      },
+    },
+    {
+      id: 'science' as const,
+      label: {
+        fa: 'علم، رسانه و پزشکی',
+        en: 'Science, Media & Health',
+        zh: '科学、媒体与医学遗产',
+        ur: 'سائنس، ابلاغ اور طب',
+        tg: 'Илм, расона ва тиб',
+      },
+    },
+    {
+      id: 'trade' as const,
+      label: {
+        fa: 'نوآوری، تجارت و نشر',
+        en: 'Innovation, Trade & Publishing',
+        zh: '创新、贸易与出版',
+        ur: 'اختراع، تجارت اور اشاعت',
+        tg: 'Навоварӣ, савдо ва нашриёт',
+      },
+    },
+    {
+      id: 'women' as const,
+      label: {
+        fa: 'زنان و نهادها',
+        en: 'Women & Institutions',
+        zh: '女性发展与机构合作',
+        ur: 'خواتین اور ادارے',
+        tg: 'Занон ва ниҳодҳо',
+      },
+    },
+  ],
+  items: [
+    {
+      num: 1,
+      group: 'education',
+      title: {
+        fa: 'دوره‌های تخصصی مدیریت کسب‌وکار',
+        en: 'Specialised Business Administration Programmes',
+        zh: '工商管理专题课程',
+        ur: 'کاروباری نظم و نسق کے تخصصی کورس',
+        tg: 'Давраҳои тахассусии идораи соҳибкорӣ',
+      },
+      body: {
+        fa: 'اندیشکده از مؤسسهٔ آموزش عالی آزاد اندیشهٔ معین دعوت می‌کند دوره‌های تخصصی مدیریت کسب‌وکار (DBA) را بر اساس نیازهای صنایع ایران و چین طراحی کند.',
+        en: 'The Think Tank invites Andisheh Moein Institute of Higher Education to design specialised business administration (DBA) programmes based on the needs of Iranian and Chinese industries.',
+        zh: '智库建议与 Andisheh Moein 高等教育学院合作，以伊中两国产业面临的实际问题为案例，设计工商管理（DBA）专题课程。',
+        ur: 'ادارے کی تجویز ہے کہ اندیشہ معین کے ادارۂ اعلیٰ تعلیم کے ساتھ مل کر ایران اور چین کی صنعتوں کے عملی مسائل کی بنیاد پر کاروباری نظم و نسق کے تخصصی کورس (ڈی بی اے) تیار کیے جائیں۔',
+        tg: 'Марказ пешниҳод мекунад, ки дар ҳамкорӣ бо муассисаи таҳсилоти олии «Андешаи Муин» дар асоси масъалаҳои амалии саноати ду кишвар давраҳои тахассусии идораи соҳибкорӣ (DBA) таҳия шаванд.',
+      },
+    },
+    {
+      num: 2,
+      group: 'education',
+      title: {
+        fa: 'مدرسهٔ چین‌شناسی',
+        en: 'School of China Studies',
+        zh: '中国研究学堂',
+        ur: 'مطالعاتِ چین کا اسکول',
+        tg: 'Мактаби чиншиносӣ',
+      },
+      body: {
+        fa: 'پیشنهاد می‌شود مدرسهٔ تابستانی اندیشکده کار خود را با دوره‌هایی دربارهٔ تمدن چین، جامعهٔ معاصر این کشور و جایگاه صنایع راهبردی آن در اقتصاد جهان آغاز کند.',
+        en: "The proposed summer school would begin with courses on Chinese civilisation, contemporary Chinese society and the role of China's strategic industries in the global economy.",
+        zh: '建议先在智库暑期学校开设系列课程，介绍中华文明、当代中国社会以及中国战略性产业在世界经济中的地位。',
+        ur: 'پہلے مرحلے میں ادارے کا سمر اسکول چینی تہذیب، معاصر چینی معاشرے اور عالمی معیشت میں چین کی تزویراتی صنعتوں کے مقام پر کورس پیش کر سکتا ہے۔',
+        tg: 'Дар марҳалаи аввал мактаби тобистонаи марказ метавонад дар бораи тамаддуни Чин, ҷомеаи муосири он ва мавқеи соҳаҳои стратегии саноати Чин дар иқтисоди ҷаҳон давраҳои омӯзишӣ баргузор кунад.',
+      },
+    },
+    {
+      num: 3,
+      group: 'education',
+      title: {
+        fa: 'حقوق تجارت ایران و چین',
+        en: 'Iran–China Commercial Law',
+        zh: '伊中商事法律',
+        ur: 'ایران اور چین کے درمیان تجارت کے قانونی پہلو',
+        tg: 'Ҳуқуқи тиҷоратии Эрон ва Чин',
+      },
+      body: {
+        fa: 'اندیشکده پیشنهاد می‌کند با همکاری انجمن علمی دانشجویی حقوق دانشگاه شهید بهشتی، دوره‌هایی دربارهٔ مسائل حقوقی تجارت ایران و چین برای بازرگانان بخش خصوصی برگزار شود.',
+        en: 'The Think Tank proposes courses on the legal aspects of bilateral trade for private-sector business representatives, in cooperation with the Student Law Association of Shahid Beheshti University.',
+        zh: '智库提议与沙希德·贝赫什提大学学生法学会合作，围绕民营企业在伊中贸易中遇到的法律问题开设课程。',
+        ur: 'ادارہ جامعہ شہید بہشتی کی طلبہ انجمن برائے قانون کے ساتھ ایسے کورس منعقد کرنے کی تجویز پیش کرتا ہے جن میں ایران اور چین کے درمیان تجارت میں نجی شعبے کو پیش آنے والے قانونی مسائل کا جائزہ لیا جائے۔',
+        tg: 'Марказ ба анҷумани илмии донишҷӯёни ҳуқуқи Донишгоҳи Шаҳид Биҳиштӣ пешниҳод мекунад, ки дар бораи мушкилоти ҳуқуқии тоҷирони бахши хусусӣ дар тиҷорати Эрону Чин давраҳои омӯзишӣ баргузор кунанд.',
+      },
+    },
+    {
+      num: 4,
+      group: 'education',
+      title: {
+        fa: 'آموزش زبان چینی برای کسب‌وکار',
+        en: 'Chinese Language for Business',
+        zh: '商务中文与专业中文教学',
+        ur: 'کاروبار کے لیے چینی زبان کی تدریس',
+        tg: 'Омӯзиши забони чинӣ барои соҳибкорон',
+      },
+      body: {
+        fa: 'اندیشکده به دانشگاه علامه طباطبائی پیشنهاد می‌کند امکان تأسیس مدرسه‌ای برای آموزش زبان چینی به بازرگانان را بررسی کند. آموزش زنان شاغل در حوزه‌های تجارت، فرهنگ، رسانه و روابط بین‌الملل از اولویت‌های این طرح است.',
+        en: "The Think Tank invites Allameh Tabataba'i University to explore establishing a Chinese language school for business professionals, prioritising women working in trade, culture, media and international affairs.",
+        zh: '智库邀请阿拉梅·塔巴塔巴伊大学探讨设立商务中文学校的可行性，优先为从事经贸、文化、传媒和国际事务工作的女性提供中文培训。',
+        ur: 'ادارہ جامعہ علامہ طباطبائی کو دعوت دیتا ہے کہ وہ کاروباری مقاصد کے لیے چینی زبان سکھانے کے اسکول کے قیام کا جائزہ لے۔ تجارت، ثقافت، ابلاغ اور بین الاقوامی امور سے وابستہ خواتین کی تربیت کو ترجیح حاصل ہوگی۔',
+        tg: 'Марказ аз Донишгоҳи Аллома Таботабоӣ даъват мекунад, ки имкони таъсиси мактаби забони чиниро барои соҳибкорон омӯзад. Омӯзиши забон ба занони соҳаҳои савдо, фарҳанг, расона ва умури байналмилалӣ аз самтҳои афзалиятноки тарҳ аст.',
+      },
+    },
+    {
+      num: 5,
+      group: 'science',
+      title: {
+        fa: 'مدرسهٔ فرهنگ، هنر و رسانه',
+        en: 'School of Culture, Arts and Media',
+        zh: '文化艺术与传媒学堂',
+        ur: 'ثقافت، فن اور ابلاغ کا اسکول',
+        tg: 'Мактаби фарҳанг, санъат ва расона',
+      },
+      body: {
+        fa: 'هدف این طرح برگزاری دوره‌های مشترک برای هنرمندان و فعالان رسانه‌ای ایران و چین است. اندیشکده پیشنهاد می‌کند طراحان این دوره‌ها اولویت‌های پانزدهمین برنامهٔ پنج‌سالهٔ چین (۲۰۲۶ تا ۲۰۳۰) را در نظر بگیرند.',
+        en: "This initiative envisages joint courses for Iranian and Chinese artists and media professionals. The Think Tank recommends considering the priorities of China's 15th Five-Year Plan (2026–2030) in curriculum design.",
+        zh: '本项目旨在为伊中两国艺术家和媒体从业者举办联合培训。智库建议课程设计者参考中国“十五五”规划（2026—2030年）的重点任务。',
+        ur: 'اس منصوبے کا مقصد ایران اور چین کے فن کاروں اور ابلاغ کے شعبے سے وابستہ افراد کی مشترکہ تربیت ہے۔ ادارے کی تجویز ہے کہ نصاب بناتے وقت چین کے پندرھویں پانچ سالہ منصوبے (۲۰۲۶ء تا ۲۰۳۰ء) کی ترجیحات کو مدنظر رکھا جائے۔',
+        tg: 'Ҳадафи тарҳ ташкили давраҳои муштараки омӯзишӣ барои ҳунармандон ва кормандони расонаҳои Эрону Чин аст. Марказ пешниҳод мекунад, ки ҳангоми таҳияи барнома афзалиятҳои нақшаи панҷсолаи понздаҳуми Чин (2026–2030) ба назар гирифта шаванд.',
+      },
+    },
+    {
+      num: 6,
+      group: 'science',
+      title: {
+        fa: 'نشریهٔ تخصصی فلسفهٔ علم',
+        en: 'Journal of Philosophy of Science',
+        zh: '科学哲学专业期刊',
+        ur: 'فلسفۂ سائنس کا تحقیقی مجلہ',
+        tg: 'Маҷаллаи тахассусии фалсафаи илм',
+      },
+      body: {
+        fa: 'اندیشکده از دانشگاه تهران و دانشگاه علوم پزشکی تهران دعوت می‌کند در انتشار نشریه‌ای تخصصی همکاری کنند. این نشریه به بررسی پیوند فلسفهٔ علم با نیازهای صنایع پایه و بنگاه‌های کوچک می‌پردازد.',
+        en: 'The Think Tank invites the University of Tehran and Tehran University of Medical Sciences to collaborate on a specialist journal examining links between philosophy of science and the needs of basic industries and small enterprises.',
+        zh: '智库邀请德黑兰大学和德黑兰医科大学共同创办专业期刊，探讨科学哲学与基础工业及小型企业实际需求之间的联系。',
+        ur: 'ادارہ جامعہ تہران اور جامعہ علومِ پزشکی تہران کو ایک تحقیقی مجلے کی اشاعت میں تعاون کی دعوت دیتا ہے۔ مجلے میں فلسفۂ سائنس اور بنیادی صنعتوں اور چھوٹے کاروباروں کی ضروریات کے باہمی تعلق کا جائزہ لیا جائے گا۔',
+        tg: 'Марказ аз Донишгоҳи Теҳрон ва Донишгоҳи илмҳои тиббии Теҳрон даъват мекунад, ки дар нашри маҷаллаи тахассусӣ ҳамкорӣ кунанд. Мавзӯи маҷалла робитаи фалсафаи илм бо ниёзҳои саноати бунёдӣ ва корхонаҳои хурд аст.',
+      },
+    },
+    {
+      num: 7,
+      group: 'science',
+      title: {
+        fa: 'کاربرد علوم پایه در صنعت',
+        en: 'Industrial Applications of Basic Sciences',
+        zh: '基础科学的产业应用',
+        ur: 'صنعت میں بنیادی علوم کا اطلاق',
+        tg: 'Татбиқи илмҳои бунёдӣ дар саноат',
+      },
+      body: {
+        fa: 'انجمن‌های علمی دانشگاه‌های شهید بهشتی، تهران، تربیت مدرس، آزاد اسلامی و علامه طباطبائی می‌توانند با همکاری یکدیگر دوره‌هایی دربارهٔ کاربرد علوم پایه در صنعت طراحی کنند.',
+        en: "Academic associations at Shahid Beheshti University, the University of Tehran, Tarbiat Modares University, Islamic Azad University and Allameh Tabataba'i University could jointly develop courses on industrial applications of basic sciences.",
+        zh: '沙希德·贝赫什提大学、德黑兰大学、塔比亚特莫达雷斯大学、伊斯兰自由大学和阿拉梅·塔巴塔巴伊大学的学术社团可共同开发基础科学在工业领域的应用课程。',
+        ur: 'شہید بہشتی، تہران، تربیت مدرس، اسلامی آزاد اور علامہ طباطبائی جامعات کی علمی انجمنیں مل کر صنعت میں بنیادی علوم کے اطلاق پر کورس تیار کر سکتی ہیں۔',
+        tg: 'Анҷуманҳои илмии донишгоҳҳои Шаҳид Биҳиштӣ, Теҳрон, Тарбияти мударрис, Озоди исломӣ ва Аллома Таботабоӣ метавонанд якҷоя давраҳои омӯзиширо оид ба татбиқи илмҳои бунёдӣ дар саноат таҳия кунанд.',
+      },
+    },
+    {
+      num: 8,
+      group: 'science',
+      title: {
+        fa: 'موزهٔ مشترک تاریخ پزشکی',
+        en: 'Joint Museum of Medical History',
+        zh: '伊中医学史博物馆',
+        ur: 'تاریخِ طب کا مشترکہ عجائب گھر',
+        tg: 'Осорхонаи муштараки таърихи тиб',
+      },
+      body: {
+        fa: 'اندیشکده از پژوهشگران موزهٔ ملی تاریخ علوم پزشکی ایران و دانشگاه تهران دعوت می‌کند امکان تأسیس موزه‌ای مشترک را برای معرفی میراث پزشکی ایران و چین بررسی کنند.',
+        en: 'The Think Tank invites researchers from the National Museum of Medical Sciences History of Iran and the University of Tehran to explore establishing a joint museum showcasing Iranian and Chinese medical heritage.',
+        zh: '智库邀请伊朗国家医学史博物馆和德黑兰大学的学者探讨共建博物馆的可行性，以展示伊中两国的医学遗产。',
+        ur: 'ادارہ ایران کے قومی عجائب گھر برائے تاریخِ طب اور جامعہ تہران کے محققین کو دعوت دیتا ہے کہ وہ دونوں ملکوں کا طبی ورثہ پیش کرنے کے لیے مشترکہ عجائب گھر کے قیام کا جائزہ لیں۔',
+        tg: 'Марказ аз пажӯҳишгарони Осорхонаи миллии таърихи илмҳои тиббии Эрон ва Донишгоҳи Теҳрон даъват мекунад, ки имкони таъсиси осорхонаи муштаракро барои муаррифии мероси тиббии ду кишвар баррасӣ кунанд.',
+      },
+    },
+    {
+      num: 9,
+      group: 'trade',
+      title: {
+        fa: 'شبکهٔ پژوهش و نوآوری صنعتی',
+        en: 'Industrial Research and Innovation Network',
+        zh: '产业研发与创新网络',
+        ur: 'صنعتی تحقیق اور جدت کا نیٹ ورک',
+        tg: 'Шабакаи таҳқиқот ва навоварии саноатӣ',
+      },
+      body: {
+        fa: 'این شبکه زمینهٔ همکاری گروه‌های تحقیق و توسعهٔ بنگاه‌ها را با دانشگاه‌ها و اندیشکده‌های ایران و چین فراهم می‌کند. صنایع پایه، فناوری مالی و هوش مصنوعی در اولویت قرار دارند.',
+        en: 'The proposed network would facilitate collaboration between corporate research and development teams, universities and think tanks in Iran and China, prioritising basic industries, financial technology and artificial intelligence.',
+        zh: '拟建立合作网络，推动企业研发团队与两国高校及智库开展联合研究，优先关注基础工业、金融科技和人工智能。',
+        ur: 'اس نیٹ ورک کا مقصد کمپنیوں کی تحقیق و ترقی کی ٹیموں اور دونوں ملکوں کی جامعات اور تحقیقی اداروں کے درمیان تعاون ہے۔ بنیادی صنعتوں، مالیاتی ٹیکنالوجی اور مصنوعی ذہانت کو ترجیح دی جائے گی۔',
+        tg: 'Ҳадафи таъсиси шабака рушди ҳамкории гурӯҳҳои таҳқиқотии корхонаҳо бо донишгоҳҳо ва марказҳои таҳлилии Эрону Чин аст. Саноати бунёдӣ, технологияҳои молиявӣ ва зеҳни сунъӣ самтҳои афзалиятноканд.',
+      },
+    },
+    {
+      num: 10,
+      group: 'trade',
+      title: {
+        fa: 'باشگاه تاجران و فعالان اقتصادی ایران و چین',
+        en: 'Iran–China Business Club',
+        zh: '伊中工商界俱乐部',
+        ur: 'ایران اور چین کے تاجروں اور کاروباری افراد کا کلب',
+        tg: 'Маҳфили тоҷирон ва фаъолони иқтисодии Эрону Чин',
+      },
+      body: {
+        fa: 'بازرگانان و بنگاه‌های غیردولتی می‌توانند نیازها و توانمندی‌های خود را در فرم همکاری تجاری ثبت کنند. اتاق مشترک تاجران ایران و چین با بررسی این اطلاعات به متقاضیان کمک می‌کند شریک تجاری مناسبی بیابند.',
+        en: 'Traders and non-governmental enterprises may record their needs and capabilities on the Business Cooperation Request Form below. The Iran–China Joint Business Platform would review this information and assist applicants in identifying suitable business partners.',
+        zh: '商户和非国有企业可在下方商务合作意向表中填写业务需求和可提供的资源。伊中商界联合工作平台将根据这些信息协助申请人寻找合适的合作伙伴。',
+        ur: 'تاجر اور غیر سرکاری کاروباری ادارے نیچے دیے گئے فارم میں اپنی ضروریات اور صلاحیتیں درج کر سکتے ہیں۔ ایران اور چین کے تاجروں کا مشترکہ ایوان ان معلومات کی بنیاد پر مناسب کاروباری شراکت دار تلاش کرنے میں مدد دے گا۔',
+        tg: 'Тоҷирон ва корхонаҳои ғайридавлатӣ метавонанд ниёзҳо ва имконоти худро дар варақаи дархости поён сабт кунанд. Утоқи муштараки тоҷирони Эрону Чин дар асоси ин маълумот ба дархосткунандагон дар пайдо кардани шарики тиҷоратӣ кумак мекунад.',
+      },
+    },
+    {
+      num: 11,
+      group: 'trade',
+      title: {
+        fa: 'آموزش تولیدکنندگان محتوای فرهنگی',
+        en: 'Training for Cultural Content Creators',
+        zh: '文化内容创作者培训',
+        ur: 'ثقافتی مواد تیار کرنے والوں کی تربیت',
+        tg: 'Омӯзиши таҳиягарони маводи фарҳангӣ',
+      },
+      body: {
+        fa: 'نویسندگان و تولیدکنندگان محتوای دو کشور در این کارگاه‌ها به بررسی روایت‌های رایج دربارهٔ جامعهٔ یکدیگر می‌پردازند و راه‌های اصلاح برداشت‌های نادرست را به بحث می‌گذارند.',
+        en: "Workshops would bring together writers and content creators from both countries to examine prevailing narratives about each other's societies and discuss ways to address misconceptions.",
+        zh: '拟邀请两国作者和内容创作者参加工作坊，共同审视有关对方社会的常见叙述，探讨澄清误解的办法。',
+        ur: 'مجوزہ تربیتی نشستوں میں دونوں ملکوں کے لکھنے والے اور ثقافتی مواد تیار کرنے والے ایک دوسرے کے معاشروں کے بارے میں رائج تصورات کا جائزہ لیں گے اور غلط فہمیاں دور کرنے کے طریقے تلاش کریں گے۔',
+        tg: 'Дар машғулиятҳои пешниҳодшуда нависандагон ва таҳиягарони маводи фарҳангии ду кишвар тасаввуроти маъмулро дар бораи ҷомеаи якдигар баррасӣ карда, роҳҳои рафъи нофаҳмиҳоро меҷӯянд.',
+      },
+    },
+    {
+      num: 12,
+      group: 'trade',
+      title: {
+        fa: 'ویژه‌نامه‌های ایران و چین',
+        en: 'Iran–China Special Publications',
+        zh: '伊中专题出版物',
+        ur: 'ایران اور چین پر خصوصی اشاعتیں',
+        tg: 'Шумораҳои вижа дар бораи Эрон ва Чин',
+      },
+      body: {
+        fa: 'اندیشکده از مرکز مطالعات چین دانشگاه آزاد اسلامی دعوت می‌کند در تدوین ویژه‌نامه‌هایی دربارهٔ مسائل مشترک ایران و چین و راه‌های حل آن‌ها مشارکت کند.',
+        en: 'The Think Tank invites the China Studies Centre of Islamic Azad University to collaborate on special publications addressing shared challenges and possible solutions.',
+        zh: '智库邀请伊斯兰自由大学中国研究中心合作编写专刊，分析两国共同面临的问题并探讨解决办法。',
+        ur: 'ادارہ اسلامی آزاد یونیورسٹی کے مرکزِ مطالعاتِ چین کو دعوت دیتا ہے کہ وہ دونوں ملکوں کے مشترکہ مسائل اور ان کے حل پر خصوصی شمارے مرتب کرنے میں تعاون کرے۔',
+        tg: 'Марказ аз Маркази чиншиносии Донишгоҳи озоди исломӣ даъват мекунад, ки дар таҳияи шумораҳои вижа оид ба масъалаҳои муштараки ду кишвар ва роҳҳои ҳалли онҳо саҳм гузорад.',
+      },
+    },
+    {
+      num: 13,
+      group: 'women',
+      title: {
+        fa: 'آموزش و سیاست‌پژوهی در حوزهٔ چین',
+        en: 'China Studies and Policy Research',
+        zh: '中国研究与政策分析',
+        ur: 'مطالعاتِ چین اور پالیسی تحقیق',
+        tg: 'Чиншиносӣ ва таҳлили сиёсат',
+      },
+      body: {
+        fa: 'اندیشکده به وزارت امور خارجه و مرکز مطالعات سیاسی و بین‌المللی پیشنهاد می‌کند در برگزاری دوره‌های تخصصی، انتشار فصلنامه و تدوین گزارش‌های سیاستی دربارهٔ چین همکاری کنند.',
+        en: 'The Think Tank proposes cooperation with the Ministry of Foreign Affairs and IPIS on specialist courses, a quarterly journal and policy reports on China.',
+        zh: '智库提议与伊朗外交部及其政治与国际问题研究所合作，开设专题课程、出版中国研究季刊并撰写政策报告。',
+        ur: 'ادارہ وزارت خارجہ اور اس کے ادارہ برائے سیاسی و بین الاقوامی مطالعات کو چین کے بارے میں تخصصی کورس منعقد کرنے، سہ ماہی مجلہ شائع کرنے اور پالیسی رپورٹیں تیار کرنے میں تعاون کی دعوت دیتا ہے۔',
+        tg: 'Марказ ба Вазорати корҳои хориҷӣ ва Маркази таҳқиқоти сиёсӣ ва байналмилалӣ пешниҳод мекунад, ки дар баргузории давраҳои чиншиносӣ, нашри фаслнома ва таҳияи гузоришҳои сиёсӣ ҳамкорӣ кунанд.',
+      },
+    },
+    {
+      num: 14,
+      group: 'women',
+      title: {
+        fa: 'تعاونی مشترک زنان',
+        en: "Joint Women's Cooperative",
+        zh: '妇女联合合作社',
+        ur: 'خواتین کی مشترکہ تعاونی تنظیم',
+        tg: 'Кооперативи муштараки занон',
+      },
+      body: {
+        fa: 'اندیشکده از زنان کارآفرین کشورهای شرکت‌کننده، به‌ویژه زنان سیستان و بلوچستان، دعوت می‌کند دربارهٔ نیازهای آموزشی، راه‌های فروش صنایع دستی و شیوهٔ ادارهٔ تعاونی مشترک همفکری کنند.',
+        en: 'The Think Tank invites women entrepreneurs from participating countries, particularly women in Sistan and Baluchestan, to discuss training needs, handicraft sales channels and governance arrangements for a joint cooperative.',
+        zh: '智库诚邀与会各国的女性创业者，特别是锡斯坦和俾路支斯坦省的女性，共商培训需求、手工艺品销售渠道和合作社管理方式。',
+        ur: 'ادارہ شریک ملکوں کی کاروباری خواتین، بالخصوص سیستان و بلوچستان کی خواتین، کو دعوت دیتا ہے کہ وہ تربیتی ضروریات، دستکاری کی فروخت اور مشترکہ تعاونی تنظیم کے انتظام پر تبادلۂ خیال کریں۔',
+        tg: 'Марказ аз занони соҳибкори кишварҳои иштирокчӣ, бахусус занони Систону Балуҷистон, даъват мекунад, ки ниёзҳои омӯзишӣ, роҳҳои фурӯши маҳсулоти ҳунарӣ ва тарзи идораи кооперативи муштаракро баррасӣ кунанд.',
+      },
+    },
+    {
+      num: 15,
+      group: 'women',
+      title: {
+        fa: 'اتاق مشترک و گروه مشاوران ایران و چین',
+        en: 'Iran–China Joint Platform and Advisory Group',
+        zh: '伊中联合工作平台与顾问组',
+        ur: 'ایران اور چین کا مشترکہ ایوان اور مشاورتی گروپ',
+        tg: 'Утоқи муштарак ва гурӯҳи мушовирони Эрону Чин',
+      },
+      body: {
+        fa: 'پژوهشگران، هنرمندان، صنعتگران و بازرگانان می‌توانند در این اتاق موضوع هر طرح را مشخص کنند، مسئول پیگیری آن را برگزینند و دربارهٔ نخستین اقدام به توافق برسند.',
+        en: 'Researchers, artists, industrialists and business representatives could use this platform to define project topics, designate follow-up leads and agree on initial actions.',
+        zh: '学者、艺术家、实业家和商界人士可通过这一平台共同确定各项目的合作主题，指定跟进负责人，并商定首项行动。',
+        ur: 'محققین، فن کار، صنعت کار اور تاجر اس ایوان میں ہر منصوبے کا موضوع طے کر سکتے ہیں، اس کی پیروی کے لیے ذمہ دار فرد منتخب کر سکتے ہیں اور پہلے عملی قدم پر اتفاق کر سکتے ہیں۔',
+        tg: 'Пажӯҳишгарон, ҳунармандон, саноатчиён ва тоҷирон метавонанд дар ин утоқ мавзӯи ҳар тарҳро муайян кунанд, масъули пайгириро интихоб намоянд ва дар бораи иқдоми нахустин ба мувофиқа расанд.',
+      },
+    },
+    {
+      num: 16,
+      group: 'women',
+      title: {
+        fa: 'وب‌سایت جدید اندیشکده',
+        en: 'New Think Tank Website',
+        zh: '智库新网站',
+        ur: 'ادارے کی نئی ویب سائٹ',
+        tg: 'Сомонаи нави марказ',
+      },
+      body: {
+        fa: 'در طرح وب‌سایت جدید اندیشکده، بخشی به باشگاه تاجران اختصاص دارد. اعضا می‌توانند در این بخش نیازهای خود را ثبت کنند و روند همکاری با دانشگاه‌ها و بنگاه‌ها را پی بگیرند.',
+        en: 'The proposed website would include a Business Club section where members could register their needs and follow the progress of cooperation with universities and enterprises.',
+        zh: '智库拟在新网站设置工商界俱乐部专区，供会员登记需求并跟进与高校和企业的合作。',
+        ur: 'ادارے کی تجویز ہے کہ نئی ویب سائٹ پر کاروباری کلب کے لیے ایک حصہ مختص کیا جائے تاکہ اراکین اپنی ضروریات درج کر سکیں اور جامعات اور کاروباری اداروں کے ساتھ تعاون کی پیش رفت دیکھ سکیں۔',
+        tg: 'Марказ пешниҳод мекунад, ки дар сомонаи нав барои маҳфили тоҷирон бахше ҷудо шавад, то аъзо ниёзҳои худро сабт карда, рафти ҳамкориро бо донишгоҳҳо ва корхонаҳо пайгирӣ кунанд.',
+      },
+    },
+  ] as InitiativeItem[],
+};
+
+export const COOP_FORM_COPY = {
+  title: {
+    fa: 'فرم درخواست همکاری تجاری',
+    en: 'Business Cooperation Request Form',
+    zh: '商务合作意向表',
+    ur: 'تجارتی تعاون کی درخواست',
+    tg: 'Варақаи дархости ҳамкории тиҷоратӣ',
+  } as LocalizedText,
+  intro: {
+    fa: 'لطفاً فرم تکمیل‌شده را ارسال کنید. اتاق مشترک تاجران ایران و چین درخواست شما را بررسی می‌کند.',
+    en: 'Please submit the completed form. The Iran–China Joint Business Platform will review your request.',
+    zh: '请填写并提交以下表格。伊中商界联合工作平台将评估您的合作需求。',
+    ur: 'براہِ کرم مکمل فارم جمع کرائیں۔ ایران اور چین کے تاجروں کا مشترکہ ایوان آپ کی درخواست کا جائزہ لے گا۔',
+    tg: 'Лутфан, варақаи пуршударо ирсол намоед. Утоқи муштараки тоҷирони Эрону Чин дархости шуморо баррасӣ мекунад.',
+  } as LocalizedText,
+  applicantName: {
+    fa: 'نام متقاضی یا نام و سمت نمایندهٔ او',
+    en: "Applicant's name, or representative's name and position",
+    zh: '申请人姓名或代表姓名及职务',
+    ur: 'درخواست گزار کا نام یا نمائندے کا نام اور عہدہ',
+    tg: 'Номи дархосткунанда ё ному вазифаи намоянда',
+  } as LocalizedText,
+  companySector: {
+    fa: 'نام رسمی شرکت و حوزهٔ فعالیت',
+    en: 'Registered company name and business sector',
+    zh: '企业全称与业务领域',
+    ur: 'کمپنی کا مکمل نام اور شعبہ',
+    tg: 'Номи расмии ширкат ва соҳа',
+  } as LocalizedText,
+  countryCityMarket: {
+    fa: 'کشور، شهر و بازار اصلی',
+    en: 'Country, city and principal market',
+    zh: '国家、城市及主要市场',
+    ur: 'ملک، شہر اور بنیادی منڈی',
+    tg: 'Кишвар, шаҳр ва бозори асосӣ',
+  } as LocalizedText,
+  contactInfo: {
+    fa: 'تلفن، نشانی پست الکترونیکی و وب‌سایت',
+    en: 'Telephone, email and website',
+    zh: '电话、电子邮箱与网站',
+    ur: 'فون، ای میل اور ویب سائٹ',
+    tg: 'Телефон, почтаи электронӣ ва сомона',
+  } as LocalizedText,
+  coopAreasHeading: {
+    fa: 'زمینه‌های همکاری (انتخاب چند گزینه امکان‌پذیر است)',
+    en: 'Areas of cooperation (select all that apply)',
+    zh: '合作方向（可多选）',
+    ur: 'تعاون کے شعبے (ایک سے زیادہ کا انتخاب ممکن ہے)',
+    tg: 'Самтҳои ҳамкорӣ (метавонед чанд мавридро интихоб кунед)',
+  } as LocalizedText,
+  coopOptions: [
+    {
+      id: 'export_china',
+      fa: 'صادرات به چین',
+      en: 'Exports to China',
+      zh: '对华出口',
+      ur: 'چین کو برآمد',
+      tg: 'Содирот ба Чин',
+    },
+    {
+      id: 'import_china',
+      fa: 'واردات از چین',
+      en: 'Imports from China',
+      zh: '从中国进口',
+      ur: 'چین سے درآمد',
+      tg: 'Воридот аз Чин',
+    },
+    {
+      id: 'joint_production',
+      fa: 'تولید مشترک',
+      en: 'Joint production',
+      zh: '联合生产',
+      ur: 'مشترکہ پیداوار',
+      tg: 'Истеҳсоли муштарак',
+    },
+    {
+      id: 'investment',
+      fa: 'سرمایه‌گذاری',
+      en: 'Investment',
+      zh: '投资',
+      ur: 'سرمایہ کاری',
+      tg: 'Сармоягузорӣ',
+    },
+    {
+      id: 'research_tech',
+      fa: 'پژوهش و انتقال فناوری',
+      en: 'Research and technology transfer',
+      zh: '研究与技术转让',
+      ur: 'تحقیق اور ٹیکنالوجی کی منتقلی',
+      tg: 'Таҳқиқ ва интиқоли технология',
+    },
+    {
+      id: 'logistics',
+      fa: 'حمل‌ونقل و توزیع',
+      en: 'Logistics and distribution',
+      zh: '运输与分销',
+      ur: 'نقل و حمل اور تقسیم',
+      tg: 'Нақлиёт ва тақсимот',
+    },
+  ] as Array<{ id: string } & LocalizedText>,
+  prevCoopTarget: {
+    fa: 'پیشینهٔ همکاری با چین و بازار یا استان مورد نظر در ایران یا چین',
+    en: 'Previous cooperation with China; target market or province in Iran or China',
+    zh: '对华合作经验及在伊朗或中国的目标市场或省份',
+    ur: 'چین کے ساتھ سابقہ کام اور ایران یا چین میں مطلوبہ منڈی یا صوبہ',
+    tg: 'Таҷрибаи ҳамкорӣ бо Чин ва бозор ё устони мавриди назар дар Эрон ё Чин',
+  } as LocalizedText,
+  goodsSpecs: {
+    fa: 'کالا یا خدمت مورد نیاز، مشخصات، مقدار و کد تعرفه (در صورت امکان)',
+    en: 'Required goods or services, specifications, quantity and tariff code (if available)',
+    zh: '所需产品或服务、规格、数量及海关编码（如有）',
+    ur: 'مطلوبہ سامان یا خدمت، تفصیل، مقدار اور اگر دستیاب ہو تو ٹیرف کوڈ',
+    tg: 'Мол ё хидмати зарурӣ, мушаххасот, ҳаҷм ва рамзи гумрукӣ (агар бошад)',
+  } as LocalizedText,
+  supplyCapacity: {
+    fa: 'ظرفیت عرضه، فناوری، مجوزها و شبکهٔ توزیع',
+    en: 'Supply capacity, technology, licences and distribution network',
+    zh: '供应能力、技术、资质与分销渠道',
+    ur: 'فراہمی کی صلاحیت، ٹیکنالوجی، اجازت نامے اور تقسیم کا نظام',
+    tg: 'Иқтидори таъминот, технология, иҷозатнома ва шабакаи фурӯш',
+  } as LocalizedText,
+  partnerProfile: {
+    fa: 'ویژگی‌های شریک تجاری، زمان‌بندی، ارزش تقریبی معامله و موانع احتمالی',
+    en: 'Preferred partner profile, timeline, estimated transaction value and potential barriers',
+    zh: '对合作方的要求、时间安排、预计交易金额及潜在障碍',
+    ur: 'مطلوبہ شراکت دار کی خصوصیات، مدت، سودے کی تخمینی مالیت اور ممکنہ رکاوٹیں',
+    tg: 'Хусусиятҳои шарики матлуб, муҳлат, маблағи тахминии муомила ва монеаҳои эҳтимолӣ',
+  } as LocalizedText,
+  requestedServiceHeading: {
+    fa: 'نوع خدمت درخواستی',
+    en: 'Requested service',
+    zh: '所需服务',
+    ur: 'مطلوبہ خدمت',
+    tg: 'Хидмати дархостӣ',
+  } as LocalizedText,
+  serviceOptions: [
+    {
+      id: 'partner_intro',
+      fa: 'معرفی شریک',
+      en: 'Partner introduction',
+      zh: '推荐合作伙伴',
+      ur: 'شراکت دار کا تعارف',
+      tg: 'Муаррифии шарик',
+    },
+    {
+      id: 'market_info',
+      fa: 'اطلاعات بازار',
+      en: 'Market information',
+      zh: '市场信息',
+      ur: 'منڈی کی معلومات',
+      tg: 'Маълумоти бозор',
+    },
+    {
+      id: 'business_meeting',
+      fa: 'نشست تجاری',
+      en: 'Business meeting',
+      zh: '商务洽谈',
+      ur: 'کاروباری ملاقات',
+      tg: 'Мулоқоти корӣ',
+    },
+  ] as Array<{ id: string } & LocalizedText>,
+  detailsPriority: {
+    fa: 'شرح درخواست و اولویت پیگیری',
+    en: 'Request details and follow-up priority',
+    zh: '具体需求及优先程度',
+    ur: 'مخصوص درخواست اور ترجیح',
+    tg: 'Дархости мушаххас ва дараҷаи авлавият',
+  } as LocalizedText,
+  consent: {
+    fa: 'با تحویل این فرم به اتاق مشترک اجازه می‌دهم از اطلاعات من فقط برای بررسی و پیگیری درخواستم استفاده کند. ثبت درخواست به معنای تضمین انجام معامله نیست.',
+    en: 'By submitting this form, I consent to the use of my information solely for assessment and follow-up of this request. Submission does not guarantee a transaction.',
+    zh: '本人提交此表即同意联合工作平台仅将所填信息用于评估和跟进本次申请。提交申请并不保证交易达成。',
+    ur: 'فارم جمع کراتے وقت میں اس بات سے اتفاق کرتا ہوں کہ مشترکہ ایوان میری معلومات صرف درخواست کے جائزے اور اس پر مزید کارروائی کے لیے استعمال کرے۔ درخواست جمع کرانا کسی سودے کی ضمانت نہیں ہے۔',
+    tg: 'Бо супоридани ин варақа розӣ мешавам, ки утоқи муштарак маълумоти маро танҳо барои баррасӣ ва пайгирии дархостам истифода барад. Пешниҳоди дархост ба анҷом ёфтани муомила кафолат намедиҳад.',
+  } as LocalizedText,
+  submit: {
+    fa: 'ارسال درخواست همکاری',
+    en: 'Submit Cooperation Request',
+    zh: '提交合作意向表',
+    ur: 'درخواست جمع کرائیں',
+    tg: 'Ирсоли дархост',
+  } as LocalizedText,
+  submitting: {
+    fa: 'در حال ارسال...',
+    en: 'Submitting...',
+    zh: '正在提交...',
+    ur: 'بھیجا جا رہا ہے...',
+    tg: 'Дар ҳоли ирсол...',
+  } as LocalizedText,
+  validationError: {
+    fa: 'لطفاً نام متقاضی/نماینده و اطلاعات تماس را وارد کنید.',
+    en: "Please enter the applicant/representative's name and contact details.",
+    zh: '请填写申请人/代表姓名及联系方式。',
+    ur: 'براہِ کرم درخواست گزار/نمائندے کا نام اور رابطے کی معلومات درج کریں۔',
+    tg: 'Лутфан, номи дархосткунанда/намоянда ва маълумоти тамосро ворид кунед.',
+  } as LocalizedText,
+  unconfiguredError: {
+    fa: 'نشانی Formspree هنوز تنظیم نشده است (VITE_FORMSPREE_ENDPOINT).',
+    en: 'Formspree endpoint is not configured yet (VITE_FORMSPREE_ENDPOINT).',
+    zh: '尚未配置 Formspree 提交地址 (VITE_FORMSPREE_ENDPOINT)。',
+    ur: 'فارم اسپری اینڈپوائنٹ ابھی سیٹ نہیں کیا گیا (VITE_FORMSPREE_ENDPOINT)۔',
+    tg: 'Суроғаи Formspree ҳанӯз танзим нашудааст (VITE_FORMSPREE_ENDPOINT).',
+  } as LocalizedText,
+  networkError: {
+    fa: 'ارسال درخواست با خطا مواجه شد. لطفاً دوباره تلاش کنید.',
+    en: 'Could not send your request right now. Please try again.',
+    zh: '暂时无法提交申请，请稍后重试。',
+    ur: 'اس وقت درخواست ارسال نہیں ہو سکی۔ براہِ کرم دوبارہ کوشش کریں۔',
+    tg: 'Ҳоло ирсоли дархост имконпазир нест. Лутфан, дубора кӯшиш кунед.',
+  } as LocalizedText,
+  successTitle: {
+    fa: 'درخواست شما با موفقیت ثبت شد',
+    en: 'Your request has been received',
+    zh: '您的合作意向表已成功提交',
+    ur: 'آپ کی درخواست موصول ہو گئی ہے',
+    tg: 'Дархости шумо бо муваффақият қабул шуд',
+  } as LocalizedText,
+  successBody: {
+    fa: 'اطلاعات شما برای دبیرخانه ارسال شد و توسط اتاق مشترک تاجران ایران و چین بررسی خواهد شد.',
+    en: 'Your details have been sent to the Secretariat and will be reviewed by the Iran–China Joint Business Platform.',
+    zh: '您的信息已发送至秘书处，将由伊中商界联合工作平台进行评估和跟进。',
+    ur: 'آپ کی معلومات سیکرٹریٹ کو ارسال کر دی گئی ہیں اور مشترکہ ایوان اس کا جائزہ لے گا۔',
+    tg: 'Маълумоти шумо ба дабирхона фиристода шуд ва аз ҷониби утоқи муштарак баррасӣ хоҳад шуд.',
+  } as LocalizedText,
+  newSubmission: {
+    fa: 'ثبت درخواست جدید',
+    en: 'Submit another request',
+    zh: '填写新的申请',
+    ur: 'نئی درخواست درج کریں',
+    tg: 'Ирсоли дархости нав',
+  } as LocalizedText,
+};
