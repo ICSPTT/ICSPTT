@@ -1,7 +1,11 @@
 import { FormEvent, useState } from 'react';
-import { Check } from 'lucide-react';
+import { Check, Loader2 } from 'lucide-react';
 import { Language } from '../data/yaldaGuests';
 import { CLUB_FORM_COPY, toPersianDigits } from '../data/yaldaProgramme';
+
+const FORMSPREE_ENDPOINT = (
+  import.meta.env.VITE_FORMSPREE_ENDPOINT as string | undefined
+)?.trim();
 
 interface ClubFormSectionProps {
   lang: Language;
@@ -23,7 +27,9 @@ export function ClubFormSection({ lang }: ClubFormSectionProps) {
   const [constraints, setConstraints] = useState('');
   const [followUps, setFollowUps] = useState<string[]>([]);
   const [requestedAction, setRequestedAction] = useState('');
+  const [honeypot, setHoneypot] = useState('');
   const [error, setError] = useState('');
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
 
   const toggleItem = (
@@ -34,39 +40,94 @@ export function ClubFormSection({ lang }: ClubFormSectionProps) {
     setter(list.includes(id) ? list.filter((x) => x !== id) : [...list, id]);
   };
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     if (!repName.trim() || !contact.trim()) {
       setError(CLUB_FORM_COPY.error[lang]);
       return;
     }
-    setError('');
-    try {
-      window.localStorage.setItem(
-        'ictt_yalda_club_draft',
-        JSON.stringify({
-          repName,
-          company,
-          location,
-          sector,
-          contact,
-          coopTypes,
-          priorBiz,
-          targetMarket,
-          primaryNeed,
-          offering,
-          partnerSought,
-          timeline,
-          constraints,
-          followUps,
-          requestedAction,
-          submittedAt: new Date().toISOString(),
-        })
-      );
-    } catch {
-      // Ignore storage errors
+
+    if (honeypot) {
+      setSubmitted(true);
+      return;
     }
-    setSubmitted(true);
+
+    if (!FORMSPREE_ENDPOINT) {
+      setError(CLUB_FORM_COPY.unconfiguredError[lang]);
+      return;
+    }
+
+    const coopLabels = CLUB_FORM_COPY.coopOptions
+      .filter((opt) => coopTypes.includes(opt.id))
+      .map((opt) => opt.en);
+    const followUpLabels = CLUB_FORM_COPY.followUpOptions
+      .filter((opt) => followUps.includes(opt.id))
+      .map((opt) => opt.en);
+
+    setError('');
+    setIsSubmitting(true);
+
+    try {
+      const response = await fetch(FORMSPREE_ENDPOINT, {
+        method: 'POST',
+        headers: {
+          Accept: 'application/json',
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          _subject: `Yalda 2026 Club Intake — ${repName.trim()}${
+            company.trim() ? ` (${company.trim()})` : ''
+          }`,
+          language: lang === 'fa' ? 'Persian (FA)' : 'English (EN)',
+          representative_name: repName.trim(),
+          organization: company.trim(),
+          country_city_market: location.trim(),
+          sector_website: sector.trim(),
+          business_contact: contact.trim(),
+          cooperation_profile: coopLabels.join(', '),
+          prior_business_with_china: priorBiz.trim(),
+          target_market: targetMarket.trim(),
+          primary_need: primaryNeed.trim(),
+          offering: offering.trim(),
+          partner_sought: partnerSought.trim(),
+          target_timeline: timeline.trim(),
+          constraints_or_support: constraints.trim(),
+          requested_follow_up: followUpLabels.join(', '),
+          requested_action: requestedAction.trim(),
+        }),
+      });
+
+      if (!response.ok) {
+        const data = await response.json().catch(() => null);
+        const serverMsg =
+          data && Array.isArray(data.errors) && data.errors[0]?.message
+            ? String(data.errors[0].message)
+            : CLUB_FORM_COPY.networkError[lang];
+        setError(serverMsg);
+        return;
+      }
+
+      setRepName('');
+      setCompany('');
+      setLocation('');
+      setSector('');
+      setContact('');
+      setCoopTypes([]);
+      setPriorBiz('');
+      setTargetMarket('');
+      setPrimaryNeed('');
+      setOffering('');
+      setPartnerSought('');
+      setTimeline('');
+      setConstraints('');
+      setFollowUps([]);
+      setRequestedAction('');
+      setSubmitted(true);
+    } catch {
+      setError(CLUB_FORM_COPY.networkError[lang]);
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const handleReset = () => {
@@ -130,6 +191,17 @@ export function ClubFormSection({ lang }: ClubFormSectionProps) {
           </div>
         ) : (
           <form onSubmit={handleSubmit} className="space-y-6" noValidate>
+            {/* Anti-spam honeypot field */}
+            <input
+              type="text"
+              name="_gotcha"
+              tabIndex={-1}
+              autoComplete="off"
+              value={honeypot}
+              onChange={(e) => setHoneypot(e.target.value)}
+              className="hidden"
+              aria-hidden="true"
+            />
             {/* Section 1 */}
             <div className="space-y-3">
               {sectionBar(1, CLUB_FORM_COPY.sec1[lang])}
@@ -365,9 +437,15 @@ export function ClubFormSection({ lang }: ClubFormSectionProps) {
 
             <button
               type="submit"
-              className="min-h-[48px] px-8 bg-[#7B1C24] text-[#F6F1E7] text-sm font-semibold hover:bg-[#29473E] transition-colors rounded-xs"
+              disabled={isSubmitting}
+              className="min-h-[48px] px-8 bg-[#7B1C24] text-[#F6F1E7] text-sm font-semibold hover:bg-[#29473E] disabled:opacity-65 disabled:cursor-not-allowed transition-colors rounded-xs inline-flex items-center justify-center gap-2"
             >
-              {CLUB_FORM_COPY.submit[lang]}
+              {isSubmitting && <Loader2 className="w-4 h-4 animate-spin" />}
+              <span>
+                {isSubmitting
+                  ? CLUB_FORM_COPY.submitting[lang]
+                  : CLUB_FORM_COPY.submit[lang]}
+              </span>
             </button>
           </form>
         )}

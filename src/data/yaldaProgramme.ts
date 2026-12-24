@@ -633,17 +633,26 @@ export const CLUB_FORM_COPY = {
     fa: 'اطلاعات صرفاً برای نیازسنجی، ارزیابی و پیگیری در اتاق مشترک استفاده می‌شود؛ ثبت فرم تضمین معامله نیست. با تکمیل و تحویل، رضایت خود را برای این بررسی اعلام می‌کنم.',
   },
   submit: { en: 'Submit Intake Form', fa: 'ثبت فرم باشگاه تاجران' },
+  submitting: { en: 'Sending…', fa: 'در حال ارسال…' },
   error: {
     en: 'Please provide your name and business telephone or email.',
     fa: 'لطفاً نام متقاضی و شماره تماس یا رایانامه کاری را وارد کنید.',
   },
+  networkError: {
+    en: 'Could not send your form right now. Please check your connection and try again.',
+    fa: 'ارسال فرم در حال حاضر انجام نشد. لطفاً اتصال اینترنت خود را بررسی کرده و دوباره تلاش کنید.',
+  },
+  unconfiguredError: {
+    en: 'Form submission is not connected yet. Set VITE_FORMSPREE_ENDPOINT to your Formspree URL and rebuild.',
+    fa: 'نشانی Formspree هنوز تنظیم نشده است. متغیر VITE_FORMSPREE_ENDPOINT را تنظیم کرده و دوباره بیلد بگیرید.',
+  },
   successTitle: {
-    en: 'Your trade profile has been recorded.',
-    fa: 'فرم شناسایی و نیاز تجاری شما ثبت شد.',
+    en: 'Your trade profile has been submitted.',
+    fa: 'فرم شناسایی و نیاز تجاری شما ارسال شد.',
   },
   successBody: {
-    en: "Saved locally for preview on this device. You can also download a copy of the PDF program or save our contact card below.",
-    fa: 'اطلاعات شما جهت پیش‌نمایش در این دستگاه ذخیره شد. می‌توانید فایل PDF برنامه یا کارت مخاطب اندیشکده را از بخش پایین دریافت کنید.',
+    en: "Thank you. Your submission has been sent for review and follow-up by the Joint Iran-China Traders' Chamber.",
+    fa: 'سپاسگزاریم. اطلاعات شما برای بررسی و پیگیری به اتاق مشترک تاجران ایران و چین ارسال شد.',
   },
   newSubmission: { en: 'Submit another profile', fa: 'ثبت فرم جدید' },
 };
