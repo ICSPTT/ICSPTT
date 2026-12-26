@@ -41,13 +41,13 @@ import { copyToClipboard, downloadVCard } from './utils/vcard';
 const STORAGE_LANG_KEY = 'ictt_yalda_lang';
 
 function getInitialLang(): Language {
-  if (typeof window === 'undefined') return 'fa';
+  if (typeof window === 'undefined') return 'en';
   const params = new URLSearchParams(window.location.search);
   const queryLang = params.get('lang');
   if (isValidLang(queryLang)) return queryLang;
   const saved = window.localStorage.getItem(STORAGE_LANG_KEY);
   if (isValidLang(saved)) return saved;
-  return 'fa';
+  return 'en';
 }
 
 function formatTimeRange(range: string, lang: Language): string {

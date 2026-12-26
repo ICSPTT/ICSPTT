@@ -9,9 +9,21 @@ interface ShareModalProps {
   lang: Language;
   isOpen: boolean;
   onClose: () => void;
+  titleOverride?: string;
+  hintOverride?: string;
+  shareTitleOverride?: string;
+  shareTextOverride?: string;
 }
 
-export function ShareModal({ lang, isOpen, onClose }: ShareModalProps) {
+export function ShareModal({
+  lang,
+  isOpen,
+  onClose,
+  titleOverride,
+  hintOverride,
+  shareTitleOverride,
+  shareTextOverride,
+}: ShareModalProps) {
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
@@ -34,6 +46,9 @@ export function ShareModal({ lang, isOpen, onClose }: ShareModalProps) {
   const shareUrl =
     typeof window !== 'undefined' ? window.location.href : EVENT_INFO.url;
 
+  const modalTitle = titleOverride ?? UTILITY_COPY.shareTitle[lang];
+  const modalHint = hintOverride ?? UTILITY_COPY.shareHint[lang];
+
   const handleCopy = async () => {
     const ok = await copyToClipboard(shareUrl);
     if (ok) {
@@ -46,8 +61,10 @@ export function ShareModal({ lang, isOpen, onClose }: ShareModalProps) {
     if (typeof navigator !== 'undefined' && navigator.share) {
       try {
         await navigator.share({
-          title: `${EVENT_INFO.title[lang]} — ${EVENT_INFO.orgName[lang]}`,
-          text: EVENT_INFO.subtitle[lang],
+          title:
+            shareTitleOverride ??
+            `${EVENT_INFO.title[lang]} — ${EVENT_INFO.orgName[lang]}`,
+          text: shareTextOverride ?? EVENT_INFO.subtitle[lang],
           url: shareUrl,
         });
       } catch {
@@ -63,7 +80,7 @@ export function ShareModal({ lang, isOpen, onClose }: ShareModalProps) {
       className="fixed inset-0 z-50 flex items-end md:items-center justify-center p-0 md:p-6"
       role="dialog"
       aria-modal="true"
-      aria-label={UTILITY_COPY.shareQr[lang]}
+      aria-label={modalTitle}
     >
       <div
         className="absolute inset-0 bg-[#1F2421]/55 backdrop-blur-xs sheet-backdrop"
@@ -78,7 +95,7 @@ export function ShareModal({ lang, isOpen, onClose }: ShareModalProps) {
 
         <div className="px-6 py-4 flex items-center justify-between border-b border-[#D8CFC0]">
           <h3 className="font-display text-lg font-bold text-[#7B1C24]">
-            {UTILITY_COPY.shareTitle[lang]}
+            {modalTitle}
           </h3>
           <button
             type="button"
@@ -102,7 +119,7 @@ export function ShareModal({ lang, isOpen, onClose }: ShareModalProps) {
           </div>
 
           <p className="text-xs leading-relaxed text-[#565B57] max-w-[30ch]">
-            {UTILITY_COPY.shareHint[lang]}
+            {modalHint}
           </p>
 
           <div className="w-full space-y-2.5 pt-1">
