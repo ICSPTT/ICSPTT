@@ -380,8 +380,8 @@ export function ThinkTankBrochurePage() {
                 <span className="text-[#565B57]">
                   {BROCHURE_META.partnersIntro[lang]}:{' '}
                   {lang === 'fa'
-                    ? 'بهارستان · گاما · کافه تاریخ · نونما · اندیشه معین'
-                    : 'Baharestan · GAMA · Café Tarikh · NouNama · Andisheh Moein'}
+                    ? 'بهارستان · گاما · کافه تاریخ · نونما · اندیشه معین · چهار خانه'
+                    : 'Baharestan · GAMA · Café Tarikh · NouNama · Andisheh Moein · Chaharkhaneh'}
                 </span>
               </div>
             </div>
@@ -861,11 +861,11 @@ export function ThinkTankBrochurePage() {
                 </p>
               </div>
 
-              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 items-center">
+              <div className="flex flex-wrap justify-center gap-3 items-stretch">
                 {CONTACT_SECTION.partners.map((partner) => (
                   <div
                     key={partner.name.en}
-                    className={`h-24 p-3 flex items-center justify-center border border-[#D8CFC0] rounded-xs ${
+                    className={`h-24 basis-[calc(50%-0.375rem)] sm:basis-[calc(25%-0.5625rem)] lg:basis-0 lg:flex-1 p-3 flex items-center justify-center border border-[#D8CFC0] rounded-xs ${
                       partner.darkBadge ? 'bg-[#171514]' : 'bg-[#FFFFFF]'
                     }`}
                     title={partner.name[lang]}

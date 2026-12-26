@@ -6,7 +6,7 @@ const ASSET_BASE = import.meta.env.BASE_URL;
 
 export const BROCHURE_ASSETS = {
   logo: `${ASSET_BASE}assets/images/ictt_logo.png`,
-  pdf: `${ASSET_BASE}assets/aistudio/Yalda_Ceremony_second_step_e116bf57.pdf`,
+  pdf: `${ASSET_BASE}assets/aistudio/Yalda_Ceremony_final_61c16c77.pdf`,
   calendarPdf: `${ASSET_BASE}assets/aistudio/Iran-China-2027-Strategic-Calendar-Yalda-Press-Edition_fbaebe98.pdf`,
   shenzhenPdfEn: `${ASSET_BASE}assets/aistudio/Shenzhen-EN-Reviewed-With-Original-Covers__1__73ac3979.pdf`,
   shenzhenPdfFa: `${ASSET_BASE}assets/aistudio/Shenzhen-FA-Academic-Editorial-Review_c74daa84.pdf`,
@@ -22,6 +22,7 @@ export const BROCHURE_ASSETS = {
   logoMoein: `${ASSET_BASE}assets/images/brochure/logo_moein.png`,
   logoNounama: `${ASSET_BASE}assets/images/brochure/logo_nounama.png`,
   logoTusi: `${ASSET_BASE}assets/images/brochure/logo_tusi.png`,
+  logoChaharkhaneh: `${ASSET_BASE}assets/images/brochure/logo_chaharkhaneh.png`,
 };
 
 export const BROCHURE_META = {
@@ -51,8 +52,8 @@ export const BROCHURE_META = {
     fa: 'با مشارکت و همراهی راهبردی',
   } as BiStr,
   partnersSummary: {
-    en: 'Baharestan Think Tank · GAMA · Café Tarikh · Center for Middle East Strategic Studies · Andisheh Moein Institute of Higher Education · NouNama Cultural & Art Studio',
-    fa: 'اندیشکده بهارستان · گاما · کافه تاریخ · مرکز مطالعات استراتژیک خاورمیانه · مؤسسه آموزش آزاد اندیشه معین · استودیو فرهنگی و هنری نونما',
+    en: 'Baharestan Think Tank · GAMA · Café Tarikh · Center for Middle East Strategic Studies · Andisheh Moein Institute of Higher Education · NouNama Cultural & Art Studio · Chaharkhaneh',
+    fa: 'اندیشکده بهارستان · گاما · کافه تاریخ · مرکز مطالعات استراتژیک خاورمیانه · مؤسسه آموزش آزاد اندیشه معین · استودیو فرهنگی و هنری نونما · چهار خانه',
   } as BiStr,
   editorialReviewCta: {
     en: 'Download Shenzhen Editorial Review',
@@ -447,6 +448,11 @@ export const CONTACT_SECTION = {
     {
       src: BROCHURE_ASSETS.logoNounama,
       name: { en: 'NouNama Studio', fa: 'استودیو نونما' },
+      darkBadge: false,
+    },
+    {
+      src: BROCHURE_ASSETS.logoChaharkhaneh,
+      name: { en: 'Chaharkhaneh', fa: 'چهار خانه' },
       darkBadge: false,
     },
   ],
