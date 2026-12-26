@@ -1,22 +1,36 @@
 import { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import App from './App.tsx';
+import { ThinkTankBrochurePage } from './pages/ThinkTankBrochurePage.tsx';
 import { ResearchCenterPage } from './pages/ResearchCenterPage.tsx';
 import './index.css';
 
-function isResearchCenterRoute(): boolean {
-  if (typeof window === 'undefined') return false;
+type ActiveRoute = 'brochure' | 'yalda' | 'research-center';
+
+function resolveRoute(): ActiveRoute {
+  if (typeof window === 'undefined') return 'brochure';
   const params = new URLSearchParams(window.location.search);
-  if (params.get('page') === 'research-center') return true;
+  const page = params.get('page');
   const hash = window.location.hash.toLowerCase();
-  return hash === '#/research-center' || hash === '#research-center';
+
+  if (
+    page === 'research-center' ||
+    hash === '#/research-center' ||
+    hash === '#research-center'
+  ) {
+    return 'research-center';
+  }
+  if (page === 'yalda' || hash === '#/yalda' || hash === '#yalda') {
+    return 'yalda';
+  }
+  return 'brochure';
 }
 
 function Root() {
-  const [showProposal, setShowProposal] = useState<boolean>(isResearchCenterRoute);
+  const [route, setRoute] = useState<ActiveRoute>(resolveRoute);
 
   useEffect(() => {
-    const syncRoute = () => setShowProposal(isResearchCenterRoute());
+    const syncRoute = () => setRoute(resolveRoute());
     window.addEventListener('hashchange', syncRoute);
     window.addEventListener('popstate', syncRoute);
     return () => {
@@ -25,7 +39,9 @@ function Root() {
     };
   }, []);
 
-  return showProposal ? <ResearchCenterPage /> : <App />;
+  if (route === 'research-center') return <ResearchCenterPage />;
+  if (route === 'yalda') return <App />;
+  return <ThinkTankBrochurePage />;
 }
 
 createRoot(document.getElementById('root')!).render(<Root />);

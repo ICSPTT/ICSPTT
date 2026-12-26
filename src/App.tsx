@@ -259,6 +259,22 @@ export default function App() {
           <div className="bg-[#EBE5D9] border-b border-[#D8CFC0] no-print">
             <div className="max-w-5xl mx-auto px-4 md:px-8 py-3.5 flex flex-wrap items-center justify-center gap-2.5">
               <a
+                href={`./?lang=${lang === 'fa' ? 'fa' : 'en'}`}
+                className="font-ui inline-flex items-center gap-1.5 min-h-[40px] px-3.5 bg-[#F6F1E7] text-[#29473E] border border-[#C2B6A3] text-xs font-semibold hover:border-[#29473E] hover:text-[#7B1C24] transition-colors rounded-xs whitespace-nowrap"
+              >
+                <span>
+                  {lang === 'fa'
+                    ? '→ بروشور اندیشکده'
+                    : lang === 'zh'
+                    ? '← 智库手册'
+                    : lang === 'ur'
+                    ? '→ تھنک ٹینک بروشر'
+                    : lang === 'tg'
+                    ? '← Брошураи марказ'
+                    : '← Think Tank Brochure'}
+                </span>
+              </a>
+              <a
                 href={EVENT_INFO.fullPdfPath}
                 download
                 className="font-ui inline-flex items-center gap-1.5 min-h-[40px] px-4 bg-[#29473E] text-[#F6F1E7] text-xs font-semibold hover:bg-[#7B1C24] transition-colors rounded-xs whitespace-nowrap"
@@ -1004,6 +1020,22 @@ export default function App() {
                 </button>
               );
             })}
+          </div>
+          <div className="no-print">
+            <a
+              href={`./?lang=${lang === 'fa' ? 'fa' : 'en'}`}
+              className="font-ui text-xs text-[#D4B57B] hover:text-white underline underline-offset-4 transition-colors"
+            >
+              {lang === 'fa'
+                ? 'بازگشت به بروشور اندیشکده مطالعات راهبردی ایران و چین'
+                : lang === 'zh'
+                ? '返回伊朗—中国战略研究智库手册'
+                : lang === 'ur'
+                ? 'ایران چین تھنک ٹینک بروشر پر واپس جائیں'
+                : lang === 'tg'
+                ? 'Бозгашт ба брошураи марказ'
+                : 'Back to Iran–China Think Tank Brochure'}
+            </a>
           </div>
         </div>
       </footer>

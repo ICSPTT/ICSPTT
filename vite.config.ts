@@ -44,6 +44,7 @@ export default defineConfig(() => {
       rollupOptions: {
         input: {
           main: path.resolve(__dirname, 'index.html'),
+          yalda: path.resolve(__dirname, 'yalda.html'),
           researchCenter: path.resolve(__dirname, 'research-center.html'),
         },
       },
