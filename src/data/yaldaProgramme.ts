@@ -1145,11 +1145,11 @@ export const SPONSORS_TIERS = {
       tg: 'Донишгоҳи Теҳрон, Донишгоҳи илмҳои тиббии Теҳрон, Донишгоҳи Шаҳид Биҳиштӣ ва Донишгоҳи Аллома Таботабоӣ',
     },
     {
-      fa: 'شرکت مهندسی و توسعه نفت و گاز محمدیان، گروه صنعتی ثانی پلاست و پلتفرم شیدا',
-      en: 'Mohammadian Oil and Gas Engineering and Development Company; Sani Plast Industrial Group; Sheyda platform',
-      zh: 'Mohammadian 油气工程与开发公司、Sani Plast 工业集团及 Sheyda 平台',
-      ur: 'محمدیان آئل اینڈ گیس انجینئرنگ اینڈ ڈیولپمنٹ، ثانی پلاسٹ صنعتی گروپ اور شیدا پلیٹ فارم',
-      tg: 'Ширкати муҳандисӣ ва рушди нафту гази Mohammadian, гурӯҳи саноатии Sani Plast ва платформаи Sheyda',
+      fa: 'شرکت مهندسی و توسعه نفت و گاز محمدیان و گروه صنعتی ثانی پلاست',
+      en: 'Mohammadian Oil and Gas Engineering and Development Company; Sani Plast Industrial Group',
+      zh: 'Mohammadian 油气工程与开发公司、Sani Plast 工业集团',
+      ur: 'محمدیان آئل اینڈ گیس انجینئرنگ اینڈ ڈیولپمنٹ اور ثانی پلاسٹ صنعتی گروپ',
+      tg: 'Ширкати муҳандисӣ ва рушди нафту гази Mohammadian ва гурӯҳи саноатии Sani Plast',
     },
   ] as LocalizedText[],
 };
