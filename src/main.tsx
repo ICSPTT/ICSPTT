@@ -3,9 +3,10 @@ import { createRoot } from 'react-dom/client';
 import App from './App.tsx';
 import { ThinkTankBrochurePage } from './pages/ThinkTankBrochurePage.tsx';
 import { ResearchCenterPage } from './pages/ResearchCenterPage.tsx';
+import { StrategicCalendarPage } from './pages/StrategicCalendarPage.tsx';
 import './index.css';
 
-type ActiveRoute = 'brochure' | 'yalda' | 'research-center';
+type ActiveRoute = 'brochure' | 'yalda' | 'calendar' | 'research-center';
 
 function resolveRoute(): ActiveRoute {
   if (typeof window === 'undefined') return 'brochure';
@@ -22,6 +23,9 @@ function resolveRoute(): ActiveRoute {
   }
   if (page === 'yalda' || hash === '#/yalda' || hash === '#yalda') {
     return 'yalda';
+  }
+  if (page === 'calendar' || hash === '#/calendar' || hash === '#calendar') {
+    return 'calendar';
   }
   return 'brochure';
 }
@@ -40,6 +44,7 @@ function Root() {
   }, []);
 
   if (route === 'research-center') return <ResearchCenterPage />;
+  if (route === 'calendar') return <StrategicCalendarPage />;
   if (route === 'yalda') return <App />;
   return <ThinkTankBrochurePage />;
 }

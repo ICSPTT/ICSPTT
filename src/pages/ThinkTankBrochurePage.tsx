@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
-  CalendarDays,
+  CalendarRange,
   FileDown,
   Globe,
   Mail,
@@ -17,6 +17,7 @@ import {
   BROCHURE_META,
   BROCHURE_NAV,
   BrochureLang,
+  CALENDAR_BRIDGE_SECTION,
   CONTACT_SECTION,
   CULTURE_SECTION,
   EMPOWERMENT_SECTION,
@@ -52,6 +53,19 @@ export function ThinkTankBrochurePage() {
 
   const rtl = lang === 'fa';
   const yaldaHref = `./yalda.html?lang=${lang}`;
+  const calendarHref = `./calendar.html?lang=${lang}`;
+  const shenzhenHref =
+    lang === 'fa' ? BROCHURE_ASSETS.shenzhenPdfFa : BROCHURE_ASSETS.shenzhenPdfEn;
+  const shenzhenDownloadName =
+    lang === 'fa'
+      ? 'Shenzhen-Special-Issue-Editorial-Review-FA.pdf'
+      : 'Shenzhen-Special-Issue-Editorial-Review-EN.pdf';
+  const shenzhenAltHref =
+    lang === 'fa' ? BROCHURE_ASSETS.shenzhenPdfEn : BROCHURE_ASSETS.shenzhenPdfFa;
+  const shenzhenAltDownloadName =
+    lang === 'fa'
+      ? 'Shenzhen-Special-Issue-Editorial-Review-EN.pdf'
+      : 'Shenzhen-Special-Issue-Editorial-Review-FA.pdf';
   const ArrowIcon = rtl ? ArrowLeft : ArrowRight;
 
   useEffect(() => {
@@ -249,11 +263,20 @@ export function ThinkTankBrochurePage() {
                 </a>
               ))}
               <a
-                href={yaldaHref}
+                href={shenzhenHref}
+                download={shenzhenDownloadName}
                 onClick={() => setMenuOpen(false)}
                 className="py-3.5 text-base font-display font-bold text-[#8C1822] flex items-center justify-between"
               >
-                <span>{BROCHURE_META.primaryEventCta[lang]}</span>
+                <span>{BROCHURE_META.editorialReviewCta[lang]}</span>
+                <FileDown className="w-4 h-4 shrink-0" />
+              </a>
+              <a
+                href={calendarHref}
+                onClick={() => setMenuOpen(false)}
+                className="py-3.5 text-base font-display font-bold text-[#29473E] flex items-center justify-between"
+              >
+                <span>{BROCHURE_META.calendarCta[lang]}</span>
                 <ArrowIcon className="w-4 h-4" />
               </a>
             </nav>
@@ -295,12 +318,20 @@ export function ThinkTankBrochurePage() {
               {/* Action Row */}
               <div className="pt-2 flex flex-wrap items-center gap-3">
                 <a
-                  href={yaldaHref}
+                  href={shenzhenHref}
+                  download={shenzhenDownloadName}
                   className="font-ui inline-flex items-center justify-center gap-2 min-h-[46px] px-6 bg-[#8C1822] text-[#F6F1E7] text-sm font-semibold hover:bg-[#29473E] transition-colors rounded-xs whitespace-nowrap"
                 >
-                  <CalendarDays className="w-4 h-4 shrink-0" />
-                  <span>{BROCHURE_META.primaryEventCta[lang]}</span>
-                  <ArrowIcon className="w-4 h-4 shrink-0" />
+                  <FileDown className="w-4 h-4 shrink-0" />
+                  <span>{BROCHURE_META.editorialReviewCta[lang]}</span>
+                </a>
+
+                <a
+                  href={calendarHref}
+                  className="font-ui inline-flex items-center justify-center gap-2 min-h-[46px] px-5 bg-[#29473E] text-[#F6F1E7] text-sm font-semibold hover:bg-[#1E352E] transition-colors rounded-xs whitespace-nowrap"
+                >
+                  <CalendarRange className="w-4 h-4 shrink-0 text-[#D4B57B]" />
+                  <span>{BROCHURE_META.calendarCta[lang]}</span>
                 </a>
 
                 <a
@@ -313,6 +344,17 @@ export function ThinkTankBrochurePage() {
 
               {/* Clean unboxed utility metadata row */}
               <div className="pt-4 border-t border-[#D8CFC0] flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-[#565B57] no-print">
+                <a
+                  href={shenzhenAltHref}
+                  download={shenzhenAltDownloadName}
+                  className="font-ui inline-flex items-center gap-1.5 font-medium text-[#29473E] hover:text-[#7B1C24] transition-colors whitespace-nowrap"
+                >
+                  <FileDown className="w-3.5 h-3.5" />
+                  <span>{BROCHURE_META.editorialReviewOtherLang[lang]}</span>
+                </a>
+                <span aria-hidden="true" className="text-[#C2B6A3]">
+                  ·
+                </span>
                 <a
                   href={BROCHURE_ASSETS.pdf}
                   download
@@ -645,34 +687,71 @@ export function ThinkTankBrochurePage() {
           </div>
         </section>
 
-        {/* ── 6. EVENT PROGRAMME BRIDGE (Links directly to ./yalda.html) ── */}
+        {/* ── 6. EVENT PROGRAMME & 2027 STRATEGIC CALENDAR BRIDGE ── */}
         <section
           id="event-bridge"
           className="bg-[#29473E] text-[#F6F1E7] py-14 md:py-18 px-4 sm:px-8"
         >
-          <div className="max-w-5xl mx-auto border border-[#B08D57]/75 p-7 sm:p-10 md:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            <div className="lg:col-span-8 space-y-3">
-              <p className="font-ui text-xs font-semibold text-[#D4B57B]">
-                {EVENT_BRIDGE_SECTION.kicker[lang]}
-              </p>
-              <h2 className="font-display text-2xl md:text-[2.1rem] font-bold text-[#F6F1E7] leading-[1.28] text-balance">
-                {EVENT_BRIDGE_SECTION.title[lang]}
-              </h2>
-              <p className="text-[14.5px] md:text-[15.5px] leading-[1.82] text-[#F6F1E7]/88 max-w-[62ch]">
-                {EVENT_BRIDGE_SECTION.body[lang]}
-              </p>
-              <p className="font-ui text-xs text-[#D4B57B] pt-1">
-                {EVENT_BRIDGE_SECTION.detailsLine[lang]}
-              </p>
+          <div className="max-w-5xl mx-auto space-y-6">
+            <div className="border border-[#B08D57]/75 p-7 sm:p-10 md:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+              <div className="lg:col-span-8 space-y-3">
+                <p className="font-ui text-xs font-semibold text-[#D4B57B]">
+                  {EVENT_BRIDGE_SECTION.kicker[lang]}
+                </p>
+                <h2 className="font-display text-2xl md:text-[2.1rem] font-bold text-[#F6F1E7] leading-[1.28] text-balance">
+                  {EVENT_BRIDGE_SECTION.title[lang]}
+                </h2>
+                <p className="text-[14.5px] md:text-[15.5px] leading-[1.82] text-[#F6F1E7]/88 max-w-[62ch]">
+                  {EVENT_BRIDGE_SECTION.body[lang]}
+                </p>
+                <p className="font-ui text-xs text-[#D4B57B] pt-1">
+                  {EVENT_BRIDGE_SECTION.detailsLine[lang]}
+                </p>
+              </div>
+              <div className="lg:col-span-4 flex lg:justify-end">
+                <a
+                  href={yaldaHref}
+                  className="font-ui inline-flex items-center justify-center gap-2 min-h-[50px] px-6 bg-[#D4B57B] text-[#1F2421] text-sm font-bold hover:bg-[#F6F1E7] transition-colors rounded-xs whitespace-nowrap w-full sm:w-auto"
+                >
+                  <span>{EVENT_BRIDGE_SECTION.cta[lang]}</span>
+                  <ArrowIcon className="w-4 h-4 shrink-0" />
+                </a>
+              </div>
             </div>
-            <div className="lg:col-span-4 flex lg:justify-end">
-              <a
-                href={yaldaHref}
-                className="font-ui inline-flex items-center justify-center gap-2 min-h-[50px] px-6 bg-[#D4B57B] text-[#1F2421] text-sm font-bold hover:bg-[#F6F1E7] transition-colors rounded-xs whitespace-nowrap w-full sm:w-auto"
-              >
-                <span>{EVENT_BRIDGE_SECTION.cta[lang]}</span>
-                <ArrowIcon className="w-4 h-4 shrink-0" />
-              </a>
+
+            <div className="border border-[#D4B57B]/45 bg-[#183933]/65 p-7 sm:p-9 md:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+              <div className="lg:col-span-8 space-y-2.5">
+                <p className="font-ui text-xs font-semibold text-[#D4B57B]">
+                  {CALENDAR_BRIDGE_SECTION.kicker[lang]}
+                </p>
+                <h3 className="font-display text-xl md:text-[1.8rem] font-bold text-[#F6F1E7] leading-[1.3] text-balance">
+                  {CALENDAR_BRIDGE_SECTION.title[lang]}
+                </h3>
+                <p className="text-[14.5px] leading-[1.82] text-[#F6F1E7]/85 max-w-[62ch]">
+                  {CALENDAR_BRIDGE_SECTION.body[lang]}
+                </p>
+                <p className="font-ui text-xs text-[#D4B57B] pt-1">
+                  {CALENDAR_BRIDGE_SECTION.detailsLine[lang]}
+                </p>
+              </div>
+              <div className="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col items-stretch sm:items-center lg:items-end gap-3">
+                <a
+                  href={calendarHref}
+                  className="font-ui inline-flex items-center justify-center gap-2 min-h-[46px] px-6 bg-[#D4B57B] text-[#183933] text-sm font-bold hover:bg-[#F6F1E7] transition-colors rounded-xs whitespace-nowrap"
+                >
+                  <CalendarRange className="w-4 h-4 shrink-0" />
+                  <span>{CALENDAR_BRIDGE_SECTION.openCta[lang]}</span>
+                  <ArrowIcon className="w-4 h-4 shrink-0" />
+                </a>
+                <a
+                  href={BROCHURE_ASSETS.calendarPdf}
+                  download="Iran-China-2027-Strategic-Calendar-Yalda-Press-Edition.pdf"
+                  className="font-ui inline-flex items-center justify-center gap-2 min-h-[44px] px-5 border border-[#D4B57B]/70 text-[#F6F1E7] text-sm font-semibold hover:bg-[#D4B57B]/15 transition-colors rounded-xs whitespace-nowrap"
+                >
+                  <FileDown className="w-4 h-4 shrink-0 text-[#D4B57B]" />
+                  <span>{CALENDAR_BRIDGE_SECTION.downloadCta[lang]}</span>
+                </a>
+              </div>
             </div>
           </div>
         </section>
@@ -832,10 +911,21 @@ export function ThinkTankBrochurePage() {
           </div>
           <div className="flex flex-wrap items-center justify-center gap-4 no-print">
             <a
-              href={yaldaHref}
+              href={shenzhenHref}
+              download={shenzhenDownloadName}
+              className="font-ui inline-flex items-center gap-1.5 font-semibold text-[#D4B57B] hover:text-white transition-colors whitespace-nowrap"
+            >
+              <FileDown className="w-3.5 h-3.5 shrink-0" />
+              <span>{BROCHURE_META.editorialReviewCta[lang]}</span>
+            </a>
+            <span aria-hidden="true" className="text-[#B08D57]/50">
+              ·
+            </span>
+            <a
+              href={calendarHref}
               className="font-ui font-semibold text-[#D4B57B] hover:text-white transition-colors whitespace-nowrap"
             >
-              {BROCHURE_META.primaryEventCta[lang]}
+              {BROCHURE_META.calendarCta[lang]}
             </a>
             <span aria-hidden="true" className="text-[#B08D57]/50">
               ·

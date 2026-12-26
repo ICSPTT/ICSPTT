@@ -7,6 +7,9 @@ const ASSET_BASE = import.meta.env.BASE_URL;
 export const BROCHURE_ASSETS = {
   logo: `${ASSET_BASE}assets/images/ictt_logo.png`,
   pdf: `${ASSET_BASE}assets/aistudio/Yalda_Ceremony_second_step_e116bf57.pdf`,
+  calendarPdf: `${ASSET_BASE}assets/aistudio/Iran-China-2027-Strategic-Calendar-Yalda-Press-Edition_fbaebe98.pdf`,
+  shenzhenPdfEn: `${ASSET_BASE}assets/aistudio/Shenzhen-EN-Reviewed-With-Original-Covers__1__73ac3979.pdf`,
+  shenzhenPdfFa: `${ASSET_BASE}assets/aistudio/Shenzhen-FA-Academic-Editorial-Review_c74daa84.pdf`,
   pomegranateSmall: `${ASSET_BASE}assets/images/brochure/yalda_pomegranate_small.png`,
   pomegranateBranch: `${ASSET_BASE}assets/images/brochure/yalda_pomegranate_branch.png`,
   hare: `${ASSET_BASE}assets/images/brochure/yalda_hare.png`,
@@ -51,9 +54,17 @@ export const BROCHURE_META = {
     en: 'Baharestan Think Tank · GAMA · Café Tarikh · Center for Middle East Strategic Studies · Andisheh Moein Institute of Higher Education · NouNama Cultural & Art Studio',
     fa: 'اندیشکده بهارستان · گاما · کافه تاریخ · مرکز مطالعات استراتژیک خاورمیانه · مؤسسه آموزش آزاد اندیشه معین · استودیو فرهنگی و هنری نونما',
   } as BiStr,
-  primaryEventCta: {
-    en: 'Yalda 2026 Event Programme',
-    fa: 'مشاهده برنامه جشن یلدا ۱۴۰۵',
+  editorialReviewCta: {
+    en: 'Download Shenzhen Editorial Review',
+    fa: 'دریافت ویژه‌نامه شنژن (ویرایش علمی)',
+  } as BiStr,
+  editorialReviewOtherLang: {
+    en: 'Shenzhen Review (FA)',
+    fa: 'نسخه انگلیسی ویژه‌نامه (EN)',
+  } as BiStr,
+  calendarCta: {
+    en: '2027 Strategic Calendar',
+    fa: 'تقویم راهبردی ۲۰۲۷',
   } as BiStr,
   secondaryAnchorCta: {
     en: 'Read the Brochure',
@@ -351,6 +362,33 @@ export const EVENT_BRIDGE_SECTION = {
   cta: {
     en: 'Open Yalda 2026 Event Page',
     fa: 'ورود به صفحه جشن یلدا ۱۴۰۵',
+  } as BiStr,
+};
+
+export const CALENDAR_BRIDGE_SECTION = {
+  kicker: {
+    en: 'Annual Planning Framework · 2027',
+    fa: 'چارچوب برنامه‌ریزی سالانه · ۲۰۲۷',
+  } as BiStr,
+  title: {
+    en: '2027 Iran–China Joint Strategic Calendar',
+    fa: 'تقویم مشترک راهبردی ایران و چین — ۲۰۲۷',
+  } as BiStr,
+  body: {
+    en: 'Explore the bilingual annual calendar covering culture, economy, trade, finance, and banking—combining documented observances, announced trade exhibitions, and proposed research or cooperation milestones with Gregorian and Solar Hijri dates.',
+    fa: 'تقویم دوزبانه سالانه در محورهای فرهنگ، اقتصاد، تجارت، امور مالی و بانکی را مرور کنید؛ شامل مناسبت‌های مستند، موعدهای اعلام‌شدهٔ نمایشگاه‌ها و برنامه‌های پیشنهادی پژوهشی و همکاری با تاریخ‌های میلادی و هجری شمسی.',
+  } as BiStr,
+  detailsLine: {
+    en: '24 Milestones · 12 Months · 4 Quarters · 7 Official Sources',
+    fa: '۲۴ نقطهٔ عطف · ۱۲ ماه · ۴ فصل · ۷ مأخذ رسمی',
+  } as BiStr,
+  openCta: {
+    en: 'Open 2027 Calendar',
+    fa: 'مشاهده تقویم ۲۰۲۷',
+  } as BiStr,
+  downloadCta: {
+    en: 'Download PDF',
+    fa: 'دریافت PDF',
   } as BiStr,
 };
 

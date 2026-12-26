@@ -45,6 +45,7 @@ export default defineConfig(() => {
         input: {
           main: path.resolve(__dirname, 'index.html'),
           yalda: path.resolve(__dirname, 'yalda.html'),
+          calendar: path.resolve(__dirname, 'calendar.html'),
           researchCenter: path.resolve(__dirname, 'research-center.html'),
         },
       },
