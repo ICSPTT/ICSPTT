@@ -1,9 +1,9 @@
 import { GuestEntry } from './guestsPart1';
 
 export const GUESTS_PART_2: GuestEntry[] = [
-  // ── Higher Education, Research and Basic Sciences (42–65) ──
+  // ── Higher Education, Research and Basic Sciences (40–63) ──
   {
-    no: 42,
+    no: 40,
     category: 'academia',
     name: {
       fa: 'دکتر امیر اکبری قمصری',
@@ -21,7 +21,7 @@ export const GUESTS_PART_2: GuestEntry[] = [
     },
   },
   {
-    no: 43,
+    no: 41,
     category: 'academia',
     name: {
       fa: 'دکتر احمد شکرچی',
@@ -39,7 +39,7 @@ export const GUESTS_PART_2: GuestEntry[] = [
     },
   },
   {
-    no: 44,
+    no: 42,
     category: 'academia',
     name: {
       fa: 'دکتر پرچمی',
@@ -57,7 +57,7 @@ export const GUESTS_PART_2: GuestEntry[] = [
     },
   },
   {
-    no: 45,
+    no: 43,
     category: 'academia',
     name: {
       fa: 'دکتر کورش محمدخانی',
@@ -75,7 +75,7 @@ export const GUESTS_PART_2: GuestEntry[] = [
     },
   },
   {
-    no: 46,
+    no: 44,
     category: 'academia',
     name: {
       fa: 'تابان صیقلی',
@@ -93,7 +93,7 @@ export const GUESTS_PART_2: GuestEntry[] = [
     },
   },
   {
-    no: 47,
+    no: 45,
     category: 'academia',
     name: {
       fa: 'دکتر ژاله آموزگار',
@@ -111,7 +111,7 @@ export const GUESTS_PART_2: GuestEntry[] = [
     },
   },
   {
-    no: 48,
+    no: 46,
     category: 'academia',
     name: {
       fa: 'دکتر فلاحی',
@@ -129,7 +129,7 @@ export const GUESTS_PART_2: GuestEntry[] = [
     },
   },
   {
-    no: 49,
+    no: 47,
     category: 'academia',
     name: {
       fa: 'دکتر ابراهیم آزادگان',
@@ -147,7 +147,7 @@ export const GUESTS_PART_2: GuestEntry[] = [
     },
   },
   {
-    no: 50,
+    no: 48,
     category: 'academia',
     name: {
       fa: 'دکتر نیما نریمانی',
@@ -165,7 +165,7 @@ export const GUESTS_PART_2: GuestEntry[] = [
     },
   },
   {
-    no: 51,
+    no: 49,
     category: 'academia',
     name: {
       fa: 'دکتر حامد ارضایی',
@@ -183,7 +183,7 @@ export const GUESTS_PART_2: GuestEntry[] = [
     },
   },
   {
-    no: 52,
+    no: 50,
     category: 'academia',
     name: {
       fa: 'دکتر حمیدرضا نمازی',
@@ -201,7 +201,7 @@ export const GUESTS_PART_2: GuestEntry[] = [
     },
   },
   {
-    no: 53,
+    no: 51,
     category: 'academia',
     name: {
       fa: 'دکتر اکبر سلطانی',
@@ -219,7 +219,7 @@ export const GUESTS_PART_2: GuestEntry[] = [
     },
   },
   {
-    no: 54,
+    no: 52,
     category: 'academia',
     name: {
       fa: 'دکتر آذرخش مکری',
@@ -237,7 +237,7 @@ export const GUESTS_PART_2: GuestEntry[] = [
     },
   },
   {
-    no: 55,
+    no: 53,
     category: 'academia',
     name: {
       fa: 'دکتر شاهین روحانی',
@@ -255,7 +255,7 @@ export const GUESTS_PART_2: GuestEntry[] = [
     },
   },
   {
-    no: 56,
+    no: 54,
     category: 'academia',
     name: {
       fa: 'دکتر کاظم عزیزی',
@@ -273,7 +273,7 @@ export const GUESTS_PART_2: GuestEntry[] = [
     },
   },
   {
-    no: 57,
+    no: 55,
     category: 'academia',
     name: {
       fa: 'دکتر علی طایفه رضاخانی',
@@ -291,7 +291,7 @@ export const GUESTS_PART_2: GuestEntry[] = [
     },
   },
   {
-    no: 58,
+    no: 56,
     category: 'academia',
     name: {
       fa: 'دکتر امین فرجی آستانه',
@@ -309,7 +309,7 @@ export const GUESTS_PART_2: GuestEntry[] = [
     },
   },
   {
-    no: 59,
+    no: 57,
     category: 'academia',
     name: {
       fa: 'دکتر شانت باغرام',
@@ -327,7 +327,7 @@ export const GUESTS_PART_2: GuestEntry[] = [
     },
   },
   {
-    no: 60,
+    no: 58,
     category: 'academia',
     name: {
       fa: 'دکتر احمد رجبی',
@@ -345,7 +345,7 @@ export const GUESTS_PART_2: GuestEntry[] = [
     },
   },
   {
-    no: 61,
+    no: 59,
     category: 'academia',
     name: {
       fa: 'دکتر محسن باقریان فرخ‌آبادی',
@@ -363,7 +363,7 @@ export const GUESTS_PART_2: GuestEntry[] = [
     },
   },
   {
-    no: 62,
+    no: 60,
     category: 'academia',
     name: {
       fa: 'دکتر حسین محمدپور زرندی',
@@ -381,7 +381,7 @@ export const GUESTS_PART_2: GuestEntry[] = [
     },
   },
   {
-    no: 63,
+    no: 61,
     category: 'academia',
     name: {
       fa: 'دکتر کیمیا تخت‌روانچی',
@@ -399,7 +399,7 @@ export const GUESTS_PART_2: GuestEntry[] = [
     },
   },
   {
-    no: 64,
+    no: 62,
     category: 'academia',
     name: {
       fa: 'حسین صالحی',
@@ -417,7 +417,7 @@ export const GUESTS_PART_2: GuestEntry[] = [
     },
   },
   {
-    no: 65,
+    no: 63,
     category: 'academia',
     name: {
       fa: 'آقای واعظی',
@@ -435,9 +435,9 @@ export const GUESTS_PART_2: GuestEntry[] = [
     },
   },
 
-  // ── Industry, Technology and Trade (66–85) ──
+  // ── Industry, Technology and Trade (64–83) ──
   {
-    no: 66,
+    no: 64,
     category: 'industry',
     name: {
       fa: 'پوریا دادلویی',
@@ -455,7 +455,7 @@ export const GUESTS_PART_2: GuestEntry[] = [
     },
   },
   {
-    no: 67,
+    no: 65,
     category: 'industry',
     name: {
       fa: 'مهران حاجیلو',
@@ -473,7 +473,7 @@ export const GUESTS_PART_2: GuestEntry[] = [
     },
   },
   {
-    no: 68,
+    no: 66,
     category: 'industry',
     name: {
       fa: 'ملیکا صبح‌گل',
@@ -491,7 +491,7 @@ export const GUESTS_PART_2: GuestEntry[] = [
     },
   },
   {
-    no: 69,
+    no: 67,
     category: 'industry',
     name: {
       fa: 'حانیه فارسی',
@@ -509,7 +509,7 @@ export const GUESTS_PART_2: GuestEntry[] = [
     },
   },
   {
-    no: 70,
+    no: 68,
     category: 'industry',
     name: {
       fa: 'طیبه باتمانی',
@@ -527,7 +527,7 @@ export const GUESTS_PART_2: GuestEntry[] = [
     },
   },
   {
-    no: 71,
+    no: 69,
     category: 'industry',
     name: {
       fa: 'محمدسعید سعادتمند',
@@ -545,7 +545,7 @@ export const GUESTS_PART_2: GuestEntry[] = [
     },
   },
   {
-    no: 72,
+    no: 70,
     category: 'industry',
     name: {
       fa: 'محمد پوریانی',
@@ -563,7 +563,7 @@ export const GUESTS_PART_2: GuestEntry[] = [
     },
   },
   {
-    no: 73,
+    no: 71,
     category: 'industry',
     name: {
       fa: 'آقای حق‌دل',
@@ -581,7 +581,7 @@ export const GUESTS_PART_2: GuestEntry[] = [
     },
   },
   {
-    no: 74,
+    no: 72,
     category: 'industry',
     name: {
       fa: 'آقای تباور',
@@ -599,7 +599,7 @@ export const GUESTS_PART_2: GuestEntry[] = [
     },
   },
   {
-    no: 75,
+    no: 73,
     category: 'industry',
     name: {
       fa: 'مهندس عماد ثانی',
@@ -617,7 +617,7 @@ export const GUESTS_PART_2: GuestEntry[] = [
     },
   },
   {
-    no: 76,
+    no: 74,
     category: 'industry',
     name: {
       fa: 'مهدیس وفایی‌نژاد',
@@ -635,7 +635,7 @@ export const GUESTS_PART_2: GuestEntry[] = [
     },
   },
   {
-    no: 77,
+    no: 75,
     category: 'industry',
     name: {
       fa: 'دکتر قلی‌پور',
@@ -653,7 +653,7 @@ export const GUESTS_PART_2: GuestEntry[] = [
     },
   },
   {
-    no: 78,
+    no: 76,
     category: 'industry',
     name: {
       fa: 'مهندس نادر نجاریان',
@@ -671,7 +671,7 @@ export const GUESTS_PART_2: GuestEntry[] = [
     },
   },
   {
-    no: 79,
+    no: 77,
     category: 'industry',
     name: {
       fa: 'دکتر نقوی',
@@ -689,7 +689,7 @@ export const GUESTS_PART_2: GuestEntry[] = [
     },
   },
   {
-    no: 80,
+    no: 78,
     category: 'industry',
     name: {
       fa: 'مهندس علی جلالیان',
@@ -707,7 +707,7 @@ export const GUESTS_PART_2: GuestEntry[] = [
     },
   },
   {
-    no: 81,
+    no: 79,
     category: 'industry',
     name: {
       fa: 'محمدعرفان معینی',
@@ -725,7 +725,7 @@ export const GUESTS_PART_2: GuestEntry[] = [
     },
   },
   {
-    no: 82,
+    no: 80,
     category: 'industry',
     name: {
       fa: 'محسن شریف',
@@ -743,7 +743,7 @@ export const GUESTS_PART_2: GuestEntry[] = [
     },
   },
   {
-    no: 83,
+    no: 81,
     category: 'industry',
     name: {
       fa: 'سیامک شادافزا',
@@ -761,7 +761,7 @@ export const GUESTS_PART_2: GuestEntry[] = [
     },
   },
   {
-    no: 84,
+    no: 82,
     category: 'industry',
     name: {
       fa: 'مدیریت لامور',
@@ -779,7 +779,7 @@ export const GUESTS_PART_2: GuestEntry[] = [
     },
   },
   {
-    no: 85,
+    no: 83,
     category: 'industry',
     name: {
       fa: 'مدیریت شیرینی فرانسه',

@@ -2,9 +2,11 @@ import { LocalizedText } from './yaldaTypes';
 import { GUESTS_PART_1, GuestCategoryId, GuestEntry } from './guestsPart1';
 import { GUESTS_PART_2 } from './guestsPart2';
 import { GUESTS_PART_3 } from './guestsPart3';
+import { GUESTS_SUPPLEMENTARY, SUPPLEMENTARY_META } from './guestsSupplementary';
 
 export type { Language, LocalizedText } from './yaldaTypes';
 export type { GuestCategoryId, GuestEntry } from './guestsPart1';
+export { SUPPLEMENTARY_META };
 
 export const GUEST_CATEGORIES: Array<{
   id: GuestCategoryId;
@@ -13,11 +15,11 @@ export const GUEST_CATEGORIES: Array<{
   {
     id: 'all',
     label: {
-      fa: 'همه (۱۱۳)',
-      en: 'All (113)',
-      zh: '全部 (113)',
-      ur: 'تمام (۱۱۳)',
-      tg: 'Ҳама (113)',
+      fa: 'همه (۱۳۱)',
+      en: 'All (131)',
+      zh: '全部 (131)',
+      ur: 'تمام (۱۳۱)',
+      tg: 'Ҳама (131)',
     },
   },
   {
@@ -80,10 +82,21 @@ export const GUEST_CATEGORIES: Array<{
       tg: 'Мизбонон ва ҳамкорон',
     },
   },
+  {
+    id: 'supplementary',
+    label: {
+      fa: 'فهرست تکمیلی (۱۸-الف)',
+      en: 'Supplementary (18A)',
+      zh: '补充名录 (18A)',
+      ur: 'اضافی فہرست (۱۸-الف)',
+      tg: 'Иловагӣ (18A)',
+    },
+  },
 ];
 
 export const CONFIRMED_GUESTS: GuestEntry[] = [
   ...GUESTS_PART_1,
   ...GUESTS_PART_2,
   ...GUESTS_PART_3,
+  ...GUESTS_SUPPLEMENTARY,
 ];

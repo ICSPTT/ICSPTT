@@ -341,8 +341,8 @@ export const EVENT_BRIDGE_SECTION = {
     fa: 'جشن یلدا ۱۴۰۵: پیوند آینده، فرهنگ و زنان',
   } as BiStr,
   body: {
-    en: 'Open the full five-language event programme (English, Persian, Chinese, Urdu, Tajik) featuring the timed schedule at Café Tarikh, speakers, 113-guest directory, 16 cooperation initiatives, and the Business Club cooperation request form.',
-    fa: 'برای مشاهده دفترچه کامل پنج‌زبانه (فارسی، انگلیسی، چینی، اردو و تاجیکی) شامل جدول زمان‌بندی در کافه تاریخ، سخنرانان، فهرست ۱۱۳ مهمان، ۱۶ طرح پیشنهادی همکاری و فرم درخواست همکاری تجاری وارد صفحه رویداد شوید.',
+    en: 'Open the full five-language event programme (English, Persian, Chinese, Urdu, Tajik) featuring the timed schedule at Café Tarikh, speakers, 131-guest directory (111 main + 20 supplementary), 16 cooperation initiatives, and the Business Club cooperation request form.',
+    fa: 'برای مشاهده دفترچه کامل پنج‌زبانه (فارسی، انگلیسی، چینی، اردو و تاجیکی) شامل جدول زمان‌بندی در کافه تاریخ، سخنرانان، فهرست ۱۳۱ مهمان (۱۱۱ اصلی + ۲۰ تکمیلی)، ۱۶ طرح پیشنهادی همکاری و فرم درخواست همکاری تجاری وارد صفحه رویداد شوید.',
   } as BiStr,
   detailsLine: {
     en: 'Saturday, December 26, 2026 · 17:00–19:00 Tehran Time · Café Tarikh, Tehran',

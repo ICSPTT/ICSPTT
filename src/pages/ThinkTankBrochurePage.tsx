@@ -24,6 +24,7 @@ import {
   VISION_SECTION,
 } from '../data/thinkTankBrochure';
 import { ShareModal } from '../components/ShareModal';
+import { LoadingScreen } from '../components/LoadingScreen';
 
 const STORAGE_LANG_KEY = 'ictt_brochure_lang';
 
@@ -121,6 +122,7 @@ export function ThinkTankBrochurePage() {
 
   return (
     <div id="top" className="min-h-screen bg-[#F6F1E7] text-[#1F2421]">
+      <LoadingScreen lang={lang} />
       {/* ── Top Bar (3-zone contract: Wordmark — 5 links — Language switch) ── */}
       <header className="sticky top-0 z-40 h-14 bg-[#F6F1E7]/95 backdrop-blur-md border-b border-[#D8CFC0] no-print">
         <div className="h-[3px] w-full bg-[#8C1822]" aria-hidden="true" />

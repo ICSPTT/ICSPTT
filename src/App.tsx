@@ -13,6 +13,7 @@ import {
   CONFIRMED_GUESTS,
   GUEST_CATEGORIES,
   GuestCategoryId,
+  SUPPLEMENTARY_META,
 } from './data/yaldaGuests';
 import {
   LANG_META,
@@ -36,6 +37,7 @@ import { Header } from './components/Header';
 import { YaldaBackRosette, YaldaMotif } from './components/YaldaMotif';
 import { ClubFormSection } from './components/ClubFormSection';
 import { ShareModal } from './components/ShareModal';
+import { LoadingScreen } from './components/LoadingScreen';
 import { copyToClipboard, downloadVCard } from './utils/vcard';
 
 const STORAGE_LANG_KEY = 'ictt_yalda_lang';
@@ -157,6 +159,7 @@ export default function App() {
 
   return (
     <div id="top" className="min-h-screen bg-[#F6F1E7] text-[#1F2421]">
+      <LoadingScreen lang={lang} />
       <Header
         lang={lang}
         onToggleLang={handleToggleLang}
@@ -371,6 +374,18 @@ export default function App() {
                   <li key={item.href}>
                     <a
                       href={item.href}
+                      onClick={
+                        item.pages === '18A'
+                          ? (e) => {
+                              e.preventDefault();
+                              setGuestCategory('supplementary');
+                              setGuestQuery('');
+                              document
+                                .getElementById('guests')
+                                ?.scrollIntoView({ behavior: 'smooth' });
+                            }
+                          : undefined
+                      }
                       className="py-3 flex items-center justify-between gap-4 group"
                     >
                       <span className="text-sm md:text-[15px] text-[#1F2421] group-hover:text-[#7B1C24] transition-colors">
@@ -681,7 +696,7 @@ export default function App() {
           </div>
         </section>
 
-        {/* ── PAGES 07–18 | 113 GUEST, INSTITUTION & HOST DIRECTORY ── */}
+        {/* ── PAGES 07–18 & 18A | 131 GUEST, INSTITUTION & HOST DIRECTORY (111 main + 20 supplementary) ── */}
         <section
           id="guests"
           className="scroll-mt-16 bg-[#F6F1E7] border-b border-[#D8CFC0]"
@@ -756,7 +771,16 @@ export default function App() {
               </div>
             </div>
 
-            {/* 3-Column Directory Table matching new 120-page PDF */}
+            {guestCategory === 'supplementary' && (
+              <div
+                id="guests-supplementary"
+                className="bg-[#EFE6D5] border-s-2 border-[#B08D57] px-5 py-4 text-xs md:text-sm leading-relaxed text-[#2F3531]"
+              >
+                {SUPPLEMENTARY_META.disclaimer[lang]}
+              </div>
+            )}
+
+            {/* 3-Column Directory Table matching 125-page Final Reviewed PDF */}
             <div className="border border-[#D8CFC0] rounded-xs overflow-hidden">
               <div className="hidden md:grid grid-cols-12 bg-[#29473E] text-[#F6F1E7] font-ui text-xs font-semibold px-4 py-3 gap-4">
                 <div className="col-span-1 text-center">
@@ -786,10 +810,7 @@ export default function App() {
                       <div className="hidden md:block col-span-1 text-center font-ui text-xs font-bold text-[#7B1C24] tabular-nums">
                         {formatDigits(guest.no, lang)}
                       </div>
-                      <div
-                        className="md:col-span-4 flex items-baseline gap-2 flex-wrap"
-                        dir={guest.highlight ? 'ltr' : undefined}
-                      >
+                      <div className="md:col-span-4 flex items-baseline gap-2 flex-wrap">
                         <span className="md:hidden font-ui text-xs font-bold text-[#7B1C24] tabular-nums shrink-0">
                           {formatDigits(guest.no, lang)}.
                         </span>
@@ -802,10 +823,7 @@ export default function App() {
                           </span>
                         )}
                       </div>
-                      <div
-                        className="md:col-span-7 text-xs md:text-[13.5px] text-[#2F3531] leading-relaxed"
-                        dir={guest.highlight ? 'ltr' : undefined}
-                      >
+                      <div className="md:col-span-7 text-xs md:text-[13.5px] text-[#2F3531] leading-relaxed">
                         {guest.role[lang]}
                       </div>
                     </div>
@@ -830,8 +848,37 @@ export default function App() {
                 </div>
               )}
 
-            <div className="bg-[#EFE6D5] border-s-2 border-[#B08D57] px-5 py-4 text-xs md:text-sm leading-relaxed text-[#2F3531]">
-              {UTILITY_COPY.hostTeamFootnote[lang]}
+            <div className="space-y-3">
+              {(guestCategory === 'diplomacy' || guestCategory === 'all') && (
+                <div className="bg-[#EFE6D5] border-s-2 border-[#B08D57] px-5 py-4 text-xs md:text-sm leading-relaxed text-[#2F3531] flex flex-wrap items-center justify-between gap-3">
+                  <span>{SUPPLEMENTARY_META.diplomacyFootnote[lang]}</span>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setGuestCategory('supplementary');
+                      setGuestQuery('');
+                      document
+                        .getElementById('guests')
+                        ?.scrollIntoView({ behavior: 'smooth' });
+                    }}
+                    className="font-ui text-xs font-semibold text-[#7B1C24] underline underline-offset-4 hover:text-[#29473E] whitespace-nowrap shrink-0 no-print"
+                  >
+                    {SUPPLEMENTARY_META.heading[lang]} ({formatDigits('18A', lang)})
+                  </button>
+                </div>
+              )}
+
+              {guestCategory === 'supplementary' && (
+                <div className="bg-[#EFE6D5] border-s-2 border-[#B08D57] px-5 py-4 text-xs md:text-sm leading-relaxed text-[#2F3531]">
+                  {SUPPLEMENTARY_META.additionalOrgs[lang]}
+                </div>
+              )}
+
+              {(guestCategory === 'all' || guestCategory === 'hosts') && (
+                <div className="bg-[#EFE6D5] border-s-2 border-[#B08D57] px-5 py-4 text-xs md:text-sm leading-relaxed text-[#2F3531]">
+                  {UTILITY_COPY.hostTeamFootnote[lang]}
+                </div>
+              )}
             </div>
           </div>
         </section>

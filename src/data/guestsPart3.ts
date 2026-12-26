@@ -1,9 +1,9 @@
 import { GuestEntry } from './guestsPart1';
 
 export const GUESTS_PART_3: GuestEntry[] = [
-  // ── Women, Art and Society (86–99) ──
+  // ── Women, Art and Society (84–97) ──
   {
-    no: 86,
+    no: 84,
     category: 'women',
     name: {
       fa: 'فرزانه خاکپاش',
@@ -21,7 +21,7 @@ export const GUESTS_PART_3: GuestEntry[] = [
     },
   },
   {
-    no: 87,
+    no: 85,
     category: 'women',
     name: {
       fa: 'فائزه خاکپاش',
@@ -39,7 +39,7 @@ export const GUESTS_PART_3: GuestEntry[] = [
     },
   },
   {
-    no: 88,
+    no: 86,
     category: 'women',
     name: {
       fa: 'آرش فتحی',
@@ -57,7 +57,7 @@ export const GUESTS_PART_3: GuestEntry[] = [
     },
   },
   {
-    no: 89,
+    no: 87,
     category: 'women',
     name: {
       fa: 'منصوره پورسنگری',
@@ -75,7 +75,7 @@ export const GUESTS_PART_3: GuestEntry[] = [
     },
   },
   {
-    no: 90,
+    no: 88,
     category: 'women',
     name: {
       fa: 'هامون وفاداری',
@@ -93,7 +93,7 @@ export const GUESTS_PART_3: GuestEntry[] = [
     },
   },
   {
-    no: 91,
+    no: 89,
     category: 'women',
     name: {
       fa: 'پروانه رزاقی',
@@ -111,7 +111,7 @@ export const GUESTS_PART_3: GuestEntry[] = [
     },
   },
   {
-    no: 92,
+    no: 90,
     category: 'women',
     name: {
       fa: 'مبینا منصوری',
@@ -129,7 +129,7 @@ export const GUESTS_PART_3: GuestEntry[] = [
     },
   },
   {
-    no: 93,
+    no: 91,
     category: 'women',
     name: {
       fa: 'یاسمین صدری',
@@ -147,7 +147,7 @@ export const GUESTS_PART_3: GuestEntry[] = [
     },
   },
   {
-    no: 94,
+    no: 92,
     category: 'women',
     name: {
       fa: 'آنیتا صفریان',
@@ -165,7 +165,7 @@ export const GUESTS_PART_3: GuestEntry[] = [
     },
   },
   {
-    no: 95,
+    no: 93,
     category: 'women',
     name: {
       fa: 'مدیریت خیریهٔ پاموج',
@@ -183,7 +183,7 @@ export const GUESTS_PART_3: GuestEntry[] = [
     },
   },
   {
-    no: 96,
+    no: 94,
     category: 'women',
     name: {
       fa: 'پریماه آقایی',
@@ -201,7 +201,7 @@ export const GUESTS_PART_3: GuestEntry[] = [
     },
   },
   {
-    no: 97,
+    no: 95,
     category: 'women',
     name: {
       fa: 'پیروز ارجمند',
@@ -219,7 +219,7 @@ export const GUESTS_PART_3: GuestEntry[] = [
     },
   },
   {
-    no: 98,
+    no: 96,
     category: 'women',
     name: {
       fa: 'سامان طاهری',
@@ -237,7 +237,7 @@ export const GUESTS_PART_3: GuestEntry[] = [
     },
   },
   {
-    no: 99,
+    no: 97,
     category: 'women',
     name: {
       fa: 'عاطفه نامداری',
@@ -255,9 +255,9 @@ export const GUESTS_PART_3: GuestEntry[] = [
     },
   },
 
-  // ── Hosts and Event Collaborators (100–113) ──
+  // ── Hosts and Event Collaborators (98–111) ──
   {
-    no: 100,
+    no: 98,
     category: 'hosts',
     name: {
       fa: 'حسین قاهری',
@@ -275,7 +275,7 @@ export const GUESTS_PART_3: GuestEntry[] = [
     },
   },
   {
-    no: 101,
+    no: 99,
     category: 'hosts',
     name: {
       fa: 'دکتر حسین دهباشی',
@@ -293,7 +293,7 @@ export const GUESTS_PART_3: GuestEntry[] = [
     },
   },
   {
-    no: 102,
+    no: 100,
     category: 'hosts',
     name: {
       fa: 'خانم بهنام',
@@ -311,7 +311,7 @@ export const GUESTS_PART_3: GuestEntry[] = [
     },
   },
   {
-    no: 103,
+    no: 101,
     category: 'hosts',
     name: {
       fa: 'دکتر فرشاد عادل',
@@ -329,7 +329,7 @@ export const GUESTS_PART_3: GuestEntry[] = [
     },
   },
   {
-    no: 104,
+    no: 102,
     category: 'hosts',
     name: {
       fa: 'خانم فتوحی',
@@ -347,7 +347,7 @@ export const GUESTS_PART_3: GuestEntry[] = [
     },
   },
   {
-    no: 105,
+    no: 103,
     category: 'hosts',
     name: {
       fa: 'عرفان حمزه',
@@ -365,7 +365,7 @@ export const GUESTS_PART_3: GuestEntry[] = [
     },
   },
   {
-    no: 106,
+    no: 104,
     category: 'hosts',
     name: {
       fa: 'یزدان شادافزا',
@@ -383,7 +383,7 @@ export const GUESTS_PART_3: GuestEntry[] = [
     },
   },
   {
-    no: 107,
+    no: 105,
     category: 'hosts',
     name: {
       fa: 'آقای شیرزی',
@@ -401,7 +401,7 @@ export const GUESTS_PART_3: GuestEntry[] = [
     },
   },
   {
-    no: 108,
+    no: 106,
     category: 'hosts',
     name: {
       fa: 'حسین زمانی',
@@ -419,7 +419,7 @@ export const GUESTS_PART_3: GuestEntry[] = [
     },
   },
   {
-    no: 109,
+    no: 107,
     category: 'hosts',
     name: {
       fa: 'امیرمحمد حمداللهی',
@@ -437,7 +437,7 @@ export const GUESTS_PART_3: GuestEntry[] = [
     },
   },
   {
-    no: 110,
+    no: 108,
     category: 'hosts',
     name: {
       fa: 'دانیال رادفر',
@@ -455,7 +455,7 @@ export const GUESTS_PART_3: GuestEntry[] = [
     },
   },
   {
-    no: 111,
+    no: 109,
     category: 'hosts',
     name: {
       fa: 'امیرحسین اردستانی',
@@ -473,7 +473,7 @@ export const GUESTS_PART_3: GuestEntry[] = [
     },
   },
   {
-    no: 112,
+    no: 110,
     category: 'hosts',
     name: {
       fa: 'امیر عربی',
@@ -491,7 +491,7 @@ export const GUESTS_PART_3: GuestEntry[] = [
     },
   },
   {
-    no: 113,
+    no: 111,
     category: 'hosts',
     name: {
       fa: 'آرتین دریکوندی',

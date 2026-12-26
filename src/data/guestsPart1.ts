@@ -7,7 +7,8 @@ export type GuestCategoryId =
   | 'academia'
   | 'industry'
   | 'women'
-  | 'hosts';
+  | 'hosts'
+  | 'supplementary';
 
 export interface GuestEntry {
   no: number;
@@ -18,7 +19,7 @@ export interface GuestEntry {
 }
 
 export const GUESTS_PART_1: GuestEntry[] = [
-  // ── Diplomacy and Regional Cooperation (1–24) ──
+  // ── Diplomacy and Regional Cooperation (1–22) ──
   {
     no: 1,
     category: 'diplomacy',
@@ -94,44 +95,6 @@ export const GUESTS_PART_1: GuestEntry[] = [
   {
     no: 5,
     category: 'diplomacy',
-    highlight: true,
-    name: {
-      fa: 'Yu Qiqi',
-      en: 'Yu Qiqi',
-      zh: 'Yu Qiqi',
-      ur: 'Yu Qiqi',
-      tg: 'Yu Qiqi',
-    },
-    role: {
-      fa: 'Third Secretary, Embassy of China in Iran',
-      en: 'Third Secretary, Embassy of China in Iran',
-      zh: 'Third Secretary, Embassy of China in Iran',
-      ur: 'Third Secretary, Embassy of China in Iran',
-      tg: 'Third Secretary, Embassy of China in Iran',
-    },
-  },
-  {
-    no: 6,
-    category: 'diplomacy',
-    highlight: true,
-    name: {
-      fa: 'Zheng Hongtao',
-      en: 'Zheng Hongtao',
-      zh: 'Zheng Hongtao',
-      ur: 'Zheng Hongtao',
-      tg: 'Zheng Hongtao',
-    },
-    role: {
-      fa: 'Attaché, Embassy of China in Iran',
-      en: 'Attaché, Embassy of China in Iran',
-      zh: 'Attaché, Embassy of China in Iran',
-      ur: 'Attaché, Embassy of China in Iran',
-      tg: 'Attaché, Embassy of China in Iran',
-    },
-  },
-  {
-    no: 7,
-    category: 'diplomacy',
     name: {
       fa: 'یو هان',
       en: 'Yu Han',
@@ -148,7 +111,7 @@ export const GUESTS_PART_1: GuestEntry[] = [
     },
   },
   {
-    no: 8,
+    no: 6,
     category: 'diplomacy',
     name: {
       fa: 'بیل لی',
@@ -166,7 +129,7 @@ export const GUESTS_PART_1: GuestEntry[] = [
     },
   },
   {
-    no: 9,
+    no: 7,
     category: 'diplomacy',
     name: {
       fa: 'پروفسور لی',
@@ -184,7 +147,7 @@ export const GUESTS_PART_1: GuestEntry[] = [
     },
   },
   {
-    no: 10,
+    no: 8,
     category: 'diplomacy',
     name: {
       fa: 'سفارت جمهوری اسلامی پاکستان',
@@ -202,7 +165,7 @@ export const GUESTS_PART_1: GuestEntry[] = [
     },
   },
   {
-    no: 11,
+    no: 9,
     category: 'diplomacy',
     name: {
       fa: 'عمران احمد صدیقی',
@@ -220,7 +183,7 @@ export const GUESTS_PART_1: GuestEntry[] = [
     },
   },
   {
-    no: 12,
+    no: 10,
     category: 'diplomacy',
     name: {
       fa: 'فرحت جبین',
@@ -238,7 +201,7 @@ export const GUESTS_PART_1: GuestEntry[] = [
     },
   },
   {
-    no: 13,
+    no: 11,
     category: 'diplomacy',
     name: {
       fa: 'ایمن جاویریا',
@@ -256,7 +219,7 @@ export const GUESTS_PART_1: GuestEntry[] = [
     },
   },
   {
-    no: 14,
+    no: 12,
     category: 'diplomacy',
     name: {
       fa: 'الهام رئیسی',
@@ -274,7 +237,7 @@ export const GUESTS_PART_1: GuestEntry[] = [
     },
   },
   {
-    no: 15,
+    no: 13,
     category: 'diplomacy',
     name: {
       fa: 'رحمت‌الله بلوچ',
@@ -292,7 +255,7 @@ export const GUESTS_PART_1: GuestEntry[] = [
     },
   },
   {
-    no: 16,
+    no: 14,
     category: 'diplomacy',
     name: {
       fa: 'سفارت افغانستان',
@@ -310,7 +273,7 @@ export const GUESTS_PART_1: GuestEntry[] = [
     },
   },
   {
-    no: 17,
+    no: 15,
     category: 'diplomacy',
     name: {
       fa: 'مولوی فضل محمد حقانی',
@@ -320,15 +283,15 @@ export const GUESTS_PART_1: GuestEntry[] = [
       tg: 'Мавлавӣ Фазлмуҳаммад Ҳаққонӣ',
     },
     role: {
-      fa: 'سرپرست سفارت افغانستان در تهران',
-      en: 'Head of the Afghan Embassy in Tehran',
-      zh: '阿富汗驻伊朗使馆负责人',
-      ur: 'تہران میں افغان سفارت خانے کے سربراہ',
-      tg: 'Сарпарасти Сафорати Афғонистон дар Теҳрон',
+      fa: 'کاردار سفارت افغانستان در تهران',
+      en: "Chargé d'affaires, Embassy of Afghanistan in Tehran",
+      zh: '阿富汗驻伊朗使馆代办',
+      ur: 'تہران میں افغان سفارت خانے کے ناظم الامور',
+      tg: 'Кордори Сафорати Афғонистон дар Теҳрон',
     },
   },
   {
-    no: 18,
+    no: 16,
     category: 'diplomacy',
     name: {
       fa: 'مسئول امور فرهنگی افغانستان',
@@ -346,7 +309,7 @@ export const GUESTS_PART_1: GuestEntry[] = [
     },
   },
   {
-    no: 19,
+    no: 17,
     category: 'diplomacy',
     name: {
       fa: 'معین خوافی',
@@ -364,7 +327,7 @@ export const GUESTS_PART_1: GuestEntry[] = [
     },
   },
   {
-    no: 20,
+    no: 18,
     category: 'diplomacy',
     name: {
       fa: 'دکتر فضل‌الرحمان سلیمانی',
@@ -382,7 +345,7 @@ export const GUESTS_PART_1: GuestEntry[] = [
     },
   },
   {
-    no: 21,
+    no: 19,
     category: 'diplomacy',
     name: {
       fa: 'سفارت جمهوری تاجیکستان',
@@ -400,7 +363,7 @@ export const GUESTS_PART_1: GuestEntry[] = [
     },
   },
   {
-    no: 22,
+    no: 20,
     category: 'diplomacy',
     name: {
       fa: 'نظام‌الدین زاهدی',
@@ -418,7 +381,7 @@ export const GUESTS_PART_1: GuestEntry[] = [
     },
   },
   {
-    no: 23,
+    no: 21,
     category: 'diplomacy',
     name: {
       fa: 'مسئول امور فرهنگی تاجیکستان',
@@ -436,7 +399,7 @@ export const GUESTS_PART_1: GuestEntry[] = [
     },
   },
   {
-    no: 24,
+    no: 22,
     category: 'diplomacy',
     name: {
       fa: 'مسئول امور اقتصادی و تجاری تاجیکستان',
@@ -454,9 +417,9 @@ export const GUESTS_PART_1: GuestEntry[] = [
     },
   },
 
-  // ── Policy Research and International Relations (25–41) ──
+  // ── Policy Research and International Relations (23–39) ──
   {
-    no: 25,
+    no: 23,
     category: 'policy',
     name: {
       fa: 'دکتر سعید خطیب‌زاده',
@@ -474,7 +437,7 @@ export const GUESTS_PART_1: GuestEntry[] = [
     },
   },
   {
-    no: 26,
+    no: 24,
     category: 'policy',
     name: {
       fa: 'دکتر علیرضا خداقلی‌پور',
@@ -492,7 +455,7 @@ export const GUESTS_PART_1: GuestEntry[] = [
     },
   },
   {
-    no: 27,
+    no: 25,
     category: 'policy',
     name: {
       fa: 'دکتر عطارزاده',
@@ -510,7 +473,7 @@ export const GUESTS_PART_1: GuestEntry[] = [
     },
   },
   {
-    no: 28,
+    no: 26,
     category: 'policy',
     name: {
       fa: 'دکتر مسعود کرباسیان',
@@ -528,7 +491,7 @@ export const GUESTS_PART_1: GuestEntry[] = [
     },
   },
   {
-    no: 29,
+    no: 27,
     category: 'policy',
     name: {
       fa: 'معین‌الدین سعیدی',
@@ -546,7 +509,7 @@ export const GUESTS_PART_1: GuestEntry[] = [
     },
   },
   {
-    no: 30,
+    no: 28,
     category: 'policy',
     name: {
       fa: 'سعیده خاشی',
@@ -564,7 +527,7 @@ export const GUESTS_PART_1: GuestEntry[] = [
     },
   },
   {
-    no: 31,
+    no: 29,
     category: 'policy',
     name: {
       fa: 'مطیع‌الله نورزهی',
@@ -582,7 +545,7 @@ export const GUESTS_PART_1: GuestEntry[] = [
     },
   },
   {
-    no: 32,
+    no: 30,
     category: 'policy',
     name: {
       fa: 'دکتر سیدحسین موسوی',
@@ -600,7 +563,7 @@ export const GUESTS_PART_1: GuestEntry[] = [
     },
   },
   {
-    no: 33,
+    no: 31,
     category: 'policy',
     name: {
       fa: 'سپهر صبوری',
@@ -618,7 +581,7 @@ export const GUESTS_PART_1: GuestEntry[] = [
     },
   },
   {
-    no: 34,
+    no: 32,
     category: 'policy',
     name: {
       fa: 'آقای خسروی',
@@ -636,7 +599,7 @@ export const GUESTS_PART_1: GuestEntry[] = [
     },
   },
   {
-    no: 35,
+    no: 33,
     category: 'policy',
     name: {
       fa: 'دکتر حمزه صفوی',
@@ -654,7 +617,7 @@ export const GUESTS_PART_1: GuestEntry[] = [
     },
   },
   {
-    no: 36,
+    no: 34,
     category: 'policy',
     name: {
       fa: 'دکتر حامد وفایی',
@@ -672,7 +635,7 @@ export const GUESTS_PART_1: GuestEntry[] = [
     },
   },
   {
-    no: 37,
+    no: 35,
     category: 'policy',
     name: {
       fa: 'دکتر زاکیانی',
@@ -690,7 +653,7 @@ export const GUESTS_PART_1: GuestEntry[] = [
     },
   },
   {
-    no: 38,
+    no: 36,
     category: 'policy',
     name: {
       fa: 'احمد جان‌جان',
@@ -708,7 +671,7 @@ export const GUESTS_PART_1: GuestEntry[] = [
     },
   },
   {
-    no: 39,
+    no: 37,
     category: 'policy',
     name: {
       fa: 'دکتر علیرضا مکی',
@@ -726,7 +689,7 @@ export const GUESTS_PART_1: GuestEntry[] = [
     },
   },
   {
-    no: 40,
+    no: 38,
     category: 'policy',
     name: {
       fa: 'نازنین جان‌فدا',
@@ -744,7 +707,7 @@ export const GUESTS_PART_1: GuestEntry[] = [
     },
   },
   {
-    no: 41,
+    no: 39,
     category: 'policy',
     name: {
       fa: 'پویا احمدی',
